@@ -10,6 +10,7 @@ require_relative 'round/stock'
 require_relative 'step/buy_train'
 require_relative 'step/dividend'
 require_relative 'step/track'
+require_relative 'step/special_track'
 require_relative 'step/first_turn_housekeeping'
 require_relative 'step/industry_auction'
 require_relative 'step/minor_acquisition'
@@ -226,7 +227,20 @@ module Engine
           super
         end
 
+        attr_reader :water_edges
+
         def setup_game_specific
+          # The board removes paid border markers. P12 refers to the printed water border.
+          @water_edges = Hash.new { |h, k| h[k] = [] }
+          @hexes.each do |hex|
+            hex.tile.borders.each do |border|
+              neighbor = hex.neighbors[border.edge]
+              next unless neighbor && border.type == :water
+
+              @water_edges[hex] |= [border.edge]
+              @water_edges[neighbor] |= [hex.invert(border.edge)]
+            end
+          end
           price = @stock_market.market.first.find { |space| space&.price == self.class::INDUSTRY_PAR_PRICE }
           @auction_industries.each { |company| par_corporation(find_corporation(company), price) }
         end
@@ -281,7 +295,7 @@ module Engine
             G1887::Step::FirstTurnHousekeeping,
             G1822::Step::AcquireCompany,
             G1822::Step::SpecialChoose,
-            G1822::Step::SpecialTrack,
+            G1887::Step::SpecialTrack,
             G1822::Step::SpecialToken,
             G1887::Step::Track,
             G1822::Step::DestinationToken,
