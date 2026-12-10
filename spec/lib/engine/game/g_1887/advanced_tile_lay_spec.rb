@@ -61,17 +61,26 @@ describe '1887 P11 Advanced Tile Lay' do
     expect { upgrade(brown.name, 0) }.to raise_error(Engine::GameError, /next color/)
   end
 
-  context 'when the regular lay goes first and the minor is about to run' do
+  context 'when the regular lay goes first and the trainless minor would skip routes' do
     let(:existing_rail) { false }
 
-    it 'can upgrade the yellow track just laid by its owner' do
-      game.buy_train(minor, game.depot.upcoming.first, :free)
+    before do
       tile = game.tiles.find { |t| t.name == '9' }
       game.process_action(Engine::Action::LayTile.new(minor, hex: track_hex, tile: tile, rotation: 1)).maybe_raise!
+    end
+
+    it 'can upgrade the yellow track just laid by its owner' do
       expect(game.round.num_laid_track).to eq(1)
       upgrade('83', 4)
       expect(track_hex.tile.color).to eq(:green)
       expect(game.round.num_laid_track).to eq(1)
+    end
+
+    it 'can save the extra upgrade and advance to trains' do
+      action = Engine::Action::Choose.new(minor, choice: 'finish_track')
+      game.process_action(action).maybe_raise!
+      expect(game.round.active_step).to be_a(Engine::Game::G1887::Step::BuyTrain)
+      expect(company.all_abilities.first.count).to eq(1)
     end
   end
 
