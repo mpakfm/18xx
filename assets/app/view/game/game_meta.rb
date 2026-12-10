@@ -15,6 +15,9 @@ module View
         children.concat(render_implementer)
         children.concat(render_rule_links)
         children.concat(render_optional_rules) if @game.game_instance?
+        if (url = @game.meta::GAME_BUG_REPORT_URL)
+          children << h(:p, [h(:a, { attrs: { href: url, target: '_blank', rel: 'noopener' } }, 'Bug report')])
+        end
         children.concat(render_known_issues)
         children.concat(render_more_info)
 

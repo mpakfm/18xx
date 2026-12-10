@@ -370,6 +370,9 @@ module View
 
       enabled = !@game.programmed_actions[@game.player_by_id(@user['id'])].empty? if @user
       menu_items << item("A|uto#{' ✅' if enabled}", '#auto') if @game_data[:mode] != :hotseat && !cursor
+      if (url = @game.meta::GAME_BUG_REPORT_URL)
+        menu_items << menu_item(h(:a, { attrs: { href: url, target: '_blank', rel: 'noopener' } }, 'Bug report'))
+      end
 
       h('nav#game_menu', nav_props, [
         h('ul.no_margin.no_padding', { style: { width: 'max-content' } }, menu_items),
@@ -395,6 +398,10 @@ module View
         style: { textDecoration: route_anchor == anchor[1..-1] ? 'underline' : 'none' },
         on: { click: ->(_event) { change_anchor(anchor) } },
       }
+      menu_item(h(:a, a_props, name))
+    end
+
+    def menu_item(link)
       li_props = {
         style: {
           float: 'left',
@@ -403,7 +410,7 @@ module View
         },
       }
 
-      h(:li, li_props, [h(:a, a_props, name)])
+      h(:li, li_props, [link])
     end
 
     def route_anchor

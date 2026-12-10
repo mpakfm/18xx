@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1887 · Баг-репорт / Bug report</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fbfaf6; --ink: #202a26; --muted: #52635b; --link: #126044; --line: #c7d1ca;
+      background: var(--paper); color: var(--ink);
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #19201d; --ink: #edf2eb; --muted: #b4c3b9; --link: #91ddbb; --line: #45554c; }
+    }
+    body { max-width: 52rem; margin: auto; padding: 1.25rem clamp(1rem, 4vw, 3rem) 4rem; }
+    nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+    nav strong { flex: 1 1 14rem; }
+    h1, h2 { font-family: Georgia, ui-serif, serif; line-height: 1.15; }
+    h1 { margin: 1.5rem 0 .45rem; font-size: clamp(2.1rem, 6vw, 3.2rem); }
+    h2 { margin: 2rem 0 .7rem; font-size: 1.55rem; }
+    header p { color: var(--muted); margin: .4rem 0; }
+    a { color: var(--link); text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    ol, ul { padding-inline-start: 1.45rem; }
+    li { margin-block: .6rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .5rem .3rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th:first-child { white-space: nowrap; padding-right: .9rem; }
+    body [lang="en"], body:has(#en:target) [lang="ru"] { display: none; }
+    body:has(#en:target) [lang="en"] { display: revert; }
+    body:not(:has(#en:target)) #ru, #en:target { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav aria-label="1887">
+    <strong>1887 · The Sound and the Ferry</strong>
+    <a id="ru" href="#ru" hreflang="ru">Русский</a>
+    <a id="en" href="#en" hreflang="en">English</a>
+  </nav>
+  <main>
+    <header>
+      <h1><span lang="ru">Баг-репорт 1887</span><span lang="en">1887 bug report</span></h1>
+      <p><span lang="ru">Клубная версия · Плейтест 10 декабря 2026 · Сравнение с правилами v1.15</span>
+         <span lang="en">Club implementation · Playtest on 10 December 2026 · Rules v1.15</span></p>
+      <a href="/game/3"><span lang="ru">Партия №3</span><span lang="en">Game #3</span></a> ·
+      <a href="https://docs.google.com/document/d/1pJJ8blN9kLBFVc7r_c-HANR74WEo5TQS-k3ayXAgCGI/edit"><span lang="ru">Правила v1.15</span><span lang="en">Rulebook v1.15</span></a> ·
+      <a href="https://github.com/mpakfm/18xx/tree/b551707a3/lib/engine/game/g_1887"><span lang="ru">Проверенная версия движка</span><span lang="en">Engine version tested</span></a>
+    </header>
+
+    <section>
+      <h2><span lang="ru">Открытые ошибки</span><span lang="en">Open issues</span></h2>
+      <ol>
+        <li><span lang="ru"><strong>Ставки в SR.</strong> После $100 за железнодорожную минорку интерфейс предлагает $105. Следующая допустимая ставка по правилам — $120. На открытии торгов P8, P17 и P4 в SR1 сайт принял $0 при минимуме $20. У стартового аукциона предприятий в SR0 свои значения — от $60 с шагом $5.</span>
+            <span lang="en"><strong>Stock round bids.</strong> After a $100 railroad minor bid, the UI offers $105. The next legal bid is $120. In SR1, the site also accepted opening bids of $0 for P8, P17 and P4. The minimum for a private is $20. The separate SR0 industry auction starts at $60 with $5 increments.</span></li>
+        <li><span lang="ru"><strong>Доход приватки после передачи.</strong> Игроку полагается $10 за OR, а доход приватки во владении дороги равен $0. В копии партии после четырёх пасов в конце SR3 банк в начале OR 3.1 перечислил по $10 дорогам №19 за P11 и №12 за уже использованную P12. Сама партия завершилась в SR3.</span>
+            <span lang="en"><strong>Private revenue after acquisition.</strong> A player-owned private earns $10 per OR. A corporate-owned private earns $0. In a copy of the position, four passes ended SR3 and the bank paid $10 each to minor 19 for P11 and minor 12 for its spent P12. The live game ended in SR3.</span></li>
+        <li><span lang="ru"><strong>Первый поезд дороги (Rocketing).</strong> В OR 1.1 минорка №11 купила L за $60, затем положила тайл на F16 и поехала. На первом ходу железнодорожной минорки или большой компании правила ставят покупку между установкой жетона и проездом.</span>
+            <span lang="en"><strong>First train purchase (Rocketing).</strong> In OR 1.1 minor 11 bought an L for $60, laid track on F16, then ran. On a railroad minor’s or major’s first turn the purchase belongs after track and token placement, immediately before running.</span></li>
+        <li><span lang="ru"><strong>Super-pass.</strong> На копии начала SR1 игроку предложили ставку и обычный пас. По правилам один игрок может взять карту Super-pass, сразу получить $20 из банка и пасовать до конца SR, когда карта возвращается.</span>
+            <span lang="en"><strong>Super-pass.</strong> A replay of the start of SR1 offered the player a bid or a regular pass. One player should be able to take the Super-pass card, collect $20 from the bank immediately, then pass until the card is returned at the end of the SR.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span lang="ru">Приватки без особого действия</span><span lang="en">Missing private company powers</span></h2>
+      <p><span lang="ru">У 14 из 17 карт есть описание, но движок пока не выполняет указанное действие. Для проверки каждую карту передали дороге в указанной на ней фазе и сверили действия и код движка.</span>
+         <span lang="en">Fourteen of the 17 cards display a description but have no implementation of their power. Each card was transferred to a corporation in its stated phase and checked against the engine code and available actions.</span></p>
+      <table>
+        <thead><tr><th scope="col"><span lang="ru">Карта</span><span lang="en">Card</span></th><th scope="col"><span lang="ru">Что должно происходить</span><span lang="en">Expected power</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">P1</th><td><span lang="ru">Дорога получает постоянный поезд 4D и сбрасывает поезда сверх лимита.</span><span lang="en">Gain a permanent 4D and discard trains above the train limit.</span></td></tr>
+          <tr><th scope="row">P2</th><td><span lang="ru">Дорога получает непродаваемый постоянный 2D вне лимита поездов. Он участвует в выплатах дороги.</span><span lang="en">Gain an unsellable permanent 2D. It runs with the corporation and counts toward neither the train limit nor train ownership.</span></td></tr>
+          <tr><th scope="row">P3</th><td><span lang="ru">Скидка $300 на один E, в том числе при экстренной покупке.</span><span lang="en">Take $300 off one E, including during emergency fundraising.</span></td></tr>
+          <tr><th scope="row">P4</th><td><span lang="ru">Лесовозный вагон добавляет $20 при наличии лесопилки. Другая дорога может купить его за $0–100.</span><span lang="en">Gain a logging railcar worth an extra $20 with a lumber mill. Another corporation may buy it for $0–100.</span></td></tr>
+          <tr><th scope="row">P5</th><td><span lang="ru">Добавить в Aberdeen или Tri-Cities бонус $30 для всех дорог.</span><span lang="en">Add a $30 bonus at Aberdeen or Tri-Cities for all corporations.</span></td></tr>
+          <tr><th scope="row">P6</th><td><span lang="ru">Бесплатно поставить станцию на резервное место в Grand Coulee.</span><span lang="en">Place a free token in the reserved slot at Grand Coulee.</span></td></tr>
+          <tr><th scope="row">P7</th><td><span lang="ru">Бесплатно поставить станцию на пароме, даже если все места заняты.</span><span lang="en">Place a free ferry token, even in a full ferry hex.</span></td></tr>
+          <tr><th scope="row">P8</th><td><span lang="ru">Заменить предприятие парком. Банк выплачивает президенту текущий курс акции, президент сразу погашает долги сада или винодельни.</span><span lang="en">Replace an industry minor with a state park. The bank pays its president the current share price. The president immediately repays any orchard or winery loans.</span></td></tr>
+          <tr><th scope="row">P9</th><td><span lang="ru">Зарезервировать одну казначейскую акцию, либо до двух при наличии станции в Olympia. На передачу этих акций нужно согласие президента.</span><span lang="en">Reserve one treasury share, or up to two with a token in Olympia. These shares may leave the treasury only with the president’s approval.</span></td></tr>
+          <tr><th scope="row">P10</th><td><span lang="ru">Президент может внести в кассу дороги любую сумму личных денег.</span><span lang="en">The president may transfer any amount of personal cash to the owning corporation.</span></td></tr>
+          <tr><th scope="row">P13</th><td><span lang="ru">Дополнительно улучшить соседний город с углём, в том числе на один цвет впереди фазы. Расходы на тайл и местность покрывает приватка.</span><span lang="en">Upgrade an adjacent coal city as an extra lay, up to one phase ahead. Ignore tile and terrain costs.</span></td></tr>
+          <tr><th scope="row">P15</th><td><span lang="ru">Большая компания ставит бесплатную станцию и маркер $20 в национальном парке. Один её поезд может включать парки штата и национальные парки как бесплатные остановки.</span><span lang="en">A major places a free token and a $20 marker in a national park. One of its trains may count state and national parks as free stops.</span></td></tr>
+          <tr><th scope="row">P16</th><td><span lang="ru">Большая компания может приобрести отложенное предприятие. Игрок с P16 может открыть его в конце SR, вложив выбранную сумму личных денег.</span><span lang="en">An owning major may acquire an unopened industry. A player holding P16 may start one at the end of an SR with any amount of personal cash.</span></td></tr>
+          <tr><th scope="row">P17</th><td><span lang="ru">Скидка $150 на винодельню или курорт. Карта не даёт права на принудительную покупку.</span><span lang="en">Take $150 off a winery or resort. The grant does not authorize a forced purchase.</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><span lang="ru">Исправлено и проверено</span><span lang="en">Fixes verified</span></h2>
+      <ul>
+        <li><span lang="ru"><strong>Старт и ход предприятий.</strong> Шесть случайно выбранных предприятий выставляются первыми, их маркеры ставятся на $30 в порядке торгов. На копии партии проверены улучшение домашнего тайла, проезд сада и лесопилки, выплата владельцу и остаток в кассе.</span>
+            <span lang="en"><strong>Industry setup and operation.</strong> Six randomly selected industry minors are auctioned first, with their markers stacked at $30 in auction order. Replay tests covered home tile upgrades, orchard and mill revenue, the president’s share and retained cash.</span></li>
+        <li><span lang="ru"><strong>P11 Advanced Tile Lay.</strong> В Firefox на копии хода №19 жёлтый простой путь на J8 улучшился до зелёного №82 ещё в жёлтой фазе. Обычная укладка сохранилась.</span>
+            <span lang="en"><strong>P11 Advanced Tile Lay.</strong> In a Firefox replay of minor 19’s turn, the yellow plain track on J8 upgraded to green tile #82 during yellow phase. The regular lay remained available.</span></li>
+        <li><span lang="ru"><strong>P12 Puget Sound Dredging Company.</strong> В самой партии №12 положила WA26 на G13 (Seattle) и WA42 на F14 (Bellevue). Оба тайла образовали бесплатное соединение через воду. Ходы 425 и 426 сохранились в журнале.</span>
+            <span lang="en"><strong>P12 Puget Sound Dredging Company.</strong> In the live game, minor 12 laid WA26 on G13 (Seattle) and WA42 on F14 (Bellevue) to complete the free water crossing. Both lays are recorded as actions 425 and 426.</span></li>
+        <li><span lang="ru"><strong>P14 Twin Cities.</strong> В двух копиях позиции Firefox подтвердил первую укладку WA12 на C15 и улучшение ранее положенного WA12 до зелёного WA13 в жёлтой фазе. Обычной и специальной укладками нельзя дважды застроить один гекс за ход.</span>
+            <span lang="en"><strong>P14 Twin Cities.</strong> Two Firefox replays confirmed a first WA12 lay on C15 and an upgrade of a previously laid WA12 to green WA13 in yellow phase. The implementation prevents using both the regular lay and P14 on the same hex in one turn.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span lang="ru">Вопрос дизайнеру</span><span lang="en">Design question</span></h2>
+      <p><span lang="ru"><strong>Должен ли K15 (Mt. Vernon &amp; Burlington) улучшаться до зелёного?</strong> Жёлтый WA12 кладётся. У единственного зелёного OO-тайла WA13 пять выходов, а движок разрешает на K15 только четыре направления. Два других ведут в воду на K13 и L14. Нужна трактовка правил для этого гекса.</span>
+         <span lang="en"><strong>Should K15 (Mt. Vernon &amp; Burlington) upgrade to green?</strong> The yellow WA12 fits. The only green OO tile, WA13, has five exits. The engine allows four directions on K15. The other two face water on K13 and L14. A ruling on this hex is still needed.</span></p>
+    </section>
+  </main>
+</body>
+</html>
