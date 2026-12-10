@@ -543,7 +543,7 @@ module View
 
             h(:div, line_props, [
               h(:div, { style: cell_style(@box_style_2d, [type]) }, []),
-              h(:div, { style: { maxWidth: '24rem' } }, t(type_text[type])),
+              h(:div, { style: { maxWidth: '24rem' } }, step_label(type_text[type])),
             ])
           end
 
@@ -555,8 +555,8 @@ module View
 
           rows = chart.map do |r|
             h(:tr, [
-              h('td.padded_number', t(r[0])),
-              h(:td, r[1]),
+              h('td.padded_number', step_label(r[0])),
+              h(:td, t(r[1])),
             ])
           end
 

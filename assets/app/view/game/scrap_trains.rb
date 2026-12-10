@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class ScrapTrains < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
       needs :corporation, default: nil
 
@@ -24,7 +27,7 @@ module View
 
       def render_buttons(scrappable_trains)
         h(:div, generate_scrap_train_actions(scrappable_trains) do |scrap, train|
-          h(:button, { on: { click: scrap } }, @step.scrap_info(train))
+          h(:button, { on: { click: scrap } }, step_label(@step.scrap_info(train)))
         end)
       end
 
@@ -38,7 +41,7 @@ module View
           },
         }
         h(:div,
-          [h(:h3, scrap_trains_header_text),
+          [h(:h3, t(scrap_trains_header_text)),
            h(:div, div_props, scrap_trains(scrappable_trains))])
       end
 
@@ -50,8 +53,8 @@ module View
         generate_scrap_train_actions(scrappable_trains) do |scrap, train|
           [h(:div, train.name),
            h('div.nowrap', train.owner.name),
-           h('div.right', @step.scrap_info(train)),
-           h('button.no_margin', { on: { click: scrap } }, @step.scrap_button_text(train))]
+           h('div.right', step_label(@step.scrap_info(train))),
+           h('button.no_margin', { on: { click: scrap } }, t(@step.scrap_button_text(train)))]
         end
       end
 

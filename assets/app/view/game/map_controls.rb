@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 
 module View
   module Game
     class MapControls < Snabberb::Component
+      include Lib::I18n
+
       include Lib::Settings
       needs :show_starting_map, default: false, store: true
       needs :historical_routes, default: [], store: true
@@ -31,7 +34,7 @@ module View
           update
         end
 
-        render_button("#{label} #{setting_for(option, @game) ? '✅' : '❌'}", on_click)
+        render_button("#{t(label)} #{setting_for(option, @game) ? '✅' : '❌'}", on_click)
       end
 
       def starting_map_controls
@@ -39,7 +42,7 @@ module View
           store(:show_starting_map, !@show_starting_map)
         end
 
-        render_button("Starting Map #{@show_starting_map ? '✅' : '❌'}", on_click)
+        render_button("#{t('Starting Map')} #{@show_starting_map ? '✅' : '❌'}", on_click)
       end
 
       def generate_last_route(entity)
@@ -87,7 +90,7 @@ module View
         end
 
         attrs = {}
-        operators.unshift(h(:option, { attrs: attrs }, 'None'))
+        operators.unshift(h(:option, { attrs: attrs }, t('None')))
 
         route_change = lambda do
           operator_name = Native(@route_input).elm&.value
@@ -102,7 +105,7 @@ module View
         end
 
         @route_input = render_select(id: :route, on: { input: route_change }, children: operators)
-        h('label.inline-block', ['Show Last Route and Tile For:', @route_input])
+        h('label.inline-block', [t('Show Last Route and Tile For:'), @route_input])
       end
 
       def render_select(id:, on: {}, children: [])

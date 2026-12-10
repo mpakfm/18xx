@@ -164,7 +164,7 @@ module View
           children = [
             h(:div, { style: header_style }, t(@game.company_header(@company))),
             h(:div, company_name_str),
-            h(:div, { style: description_style }, @company.desc),
+            h(:div, { style: description_style }, company_description(@company)),
           ]
           company_value = @game.company_value(@company)
           children << h(:div, { style: value_style }, "#{t('Value')}: #{@game.format_currency(company_value)}") if company_value
@@ -247,7 +247,7 @@ module View
             fontSize: '80%',
           },
         }
-        @hidden_divs[company.sym] = h(:div, hidden_props, company.desc)
+        @hidden_divs[company.sym] = h(:div, hidden_props, company_description(company))
         revenue_str = if @game.respond_to?(:company_revenue_str)
                         @game.company_revenue_str(company)
                       else

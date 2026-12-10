@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class RestartTurnButton < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       def render
@@ -21,7 +24,7 @@ module View
 
         h('button',
           { style: { marginTop: :inherit }, on: { click: action }, attrs: { disabled: button_disabled? } },
-          button_text)
+          t(button_text))
       end
 
       def button_disabled?

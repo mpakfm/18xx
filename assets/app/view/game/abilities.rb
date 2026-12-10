@@ -1,11 +1,14 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/truncate'
 require 'view/game/actionable'
 
 module View
   module Game
     class Abilities < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :show_other_abilities, default: false, store: true
@@ -48,7 +51,7 @@ module View
         end
 
         if companies.include?(@selected_company)
-          children << h(:div, { style: { margin: '0.5rem 0 0 0', maxWidth: '60rem' } }, @selected_company.desc)
+          children << h(:div, { style: { margin: '0.5rem 0 0 0', maxWidth: '60rem' } }, company_description(@selected_company))
           children.concat(render_actions)
         end
 

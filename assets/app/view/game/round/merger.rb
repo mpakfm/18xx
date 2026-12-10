@@ -97,7 +97,7 @@ module View
             }
             hidden_corps = false
             mergeable_entities.each do |group_heading, mergeable_corporations|
-              children << h(:div, props, group_heading) if group_heading
+              children << h(:div, props, step_label(group_heading)) if group_heading
               mergeable_corporations.each do |target|
                 corp = @selected_corporation if corps_actionable
                 if @step.show_other_players || @show_other_players || target.player == merge_entity.player || !target.player
@@ -119,11 +119,11 @@ module View
             if hidden_corps
               children << h('button',
                             { on: { click: -> { store(:show_other_players, true) } }, **button_props },
-                            'Show corporations from other players')
+                            t('Show corporations from other players'))
             elsif @show_other_players
               children << h('button',
                             { on: { click: -> { store(:show_other_players, false) } }, **button_props },
-                            'Hide corporations from other players')
+                            t('Hide corporations from other players'))
             end
           end
 
@@ -158,7 +158,7 @@ module View
           h(
             :button,
             { on: { click: -> { process_action(Engine::Action::Convert.new(corporation)) } } },
-            'Convert',
+            t('Convert'),
           )
         end
 

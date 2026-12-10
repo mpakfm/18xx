@@ -56,7 +56,7 @@ module View
 
         children = [h(:h3, t('Timeline'))]
         children << h(Timeline, game: @game) if @game.show_progress_bar?
-        @game.timeline.each { |line| children << h(:p, line) }
+        @game.timeline.each { |line| children << h(:p, step_label(line)) }
 
         children
       end
@@ -74,7 +74,7 @@ module View
             row_events << @game.class::STATUS_TEXT[status] if @game.class::STATUS_TEXT[status]
           end
           phases_events.concat(row_events)
-          row_events = row_events.map(&:first).flat_map { |e| [h('span.nowrap', t(e)), ', '] }[0..-2]
+          row_events = row_events.map(&:first).flat_map { |e| [h('span.nowrap', step_label(e)), ', '] }[0..-2]
 
           phase_color = Array(phase[:tiles]).last
           bg_color = color_for(phase_color)
@@ -102,7 +102,7 @@ module View
         end
 
         status_text = phases_events.uniq.map do |short, long|
-          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, t(short)), h(:td, t(long))])
+          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, step_label(short)), h(:td, step_label(long))])
         end
 
         extra = []
@@ -234,7 +234,7 @@ module View
                             end
             end
           end
-          event_text = event_text.flat_map { |e| [h('span.nowrap', t(e)), ', '] }[0..-2]
+          event_text = event_text.flat_map { |e| [h('span.nowrap', step_label(e)), ', '] }[0..-2]
           name = (@game.info_available_train(first_train, train) ? '→' : '') + @game.info_train_name(train)
 
           remaining =
@@ -285,7 +285,7 @@ module View
 
         event_text = events.uniq.map do |sym|
           desc = @game.class::EVENTS_TEXT[sym]
-          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, desc[0]), h(:td, desc[1])])
+          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, t(desc[0])), h(:td, t(desc[1]))])
         end
 
         unless event_text.empty?

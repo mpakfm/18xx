@@ -38,7 +38,7 @@ module View
     end
 
     def language_button
-      language, label = store[:ui_language] == 'ru' ? %w[en English] : %w[ru Русский]
+      language, label = russian? ? %w[en English] : %w[ru Русский]
       click = lambda do
         Lib::Storage[Lib::I18n.storage_key(@user)] = language
         update

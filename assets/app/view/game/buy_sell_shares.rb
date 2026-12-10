@@ -338,14 +338,14 @@ module View
           process_action(Engine::Action::Choose.new(@current_entity, choice: @corporation.name))
         end
 
-        [h(:button, { on: { click: merge } }, 'Merge')]
+        [h(:button, { on: { click: merge } }, t('Merge'))]
       end
 
       def render_convert
         return [] unless @game.round.actions_for(@corporation).include?('convert')
 
         convert = -> { process_action(Engine::Action::Convert.new(@corporation)) }
-        [h(:button, { on: { click: convert } }, 'Convert')]
+        [h(:button, { on: { click: convert } }, t('Convert'))]
       end
     end
   end

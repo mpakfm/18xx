@@ -387,11 +387,11 @@ module View
           if hidden_corps
             children << h('button',
                           { on: { click: -> { store(:show_other_players, true) } }, **button_props },
-                          'Show corporations from other players')
+                          t('Show corporations from other players'))
           elsif @show_other_players
             children << h('button',
                           { on: { click: -> { store(:show_other_players, false) } }, **button_props },
-                          'Hide corporations from other players')
+                          t('Hide corporations from other players'))
           end
 
           children
@@ -596,14 +596,14 @@ module View
           take_loan = lambda do
             process_action(Engine::Action::TakeLoan.new(@current_entity, loan: nil))
           end
-          [h(:button, { on: { click: take_loan } }, "Take Loan (#{@game.format_currency(@game.loan_amount)})")]
+          [h(:button, { on: { click: take_loan } }, "#{t('Take Loan')} (#{@game.format_currency(@game.loan_amount)})")]
         end
 
         def render_payoff_loan
           payoff_loan = lambda do
             process_action(Engine::Action::PayoffLoan.new(@current_entity, loan: nil))
           end
-          [h(:button, { on: { click: payoff_loan } }, "Payoff Loan (#{@game.format_currency(@game.loan_amount)})")]
+          [h(:button, { on: { click: payoff_loan } }, "#{t('Payoff Loan')} (#{@game.format_currency(@game.loan_amount)})")]
         end
 
         def render_bid

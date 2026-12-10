@@ -383,7 +383,7 @@ module View
     end
 
     def item(name, anchor)
-      if store[:ui_language] == 'ru'
+      if russian?
         label = name.delete('|')
         label = label.sub(/^[A-Za-z]+/) { |word| t(word == 'Auto' ? 'Automation' : word) }
         name = label
@@ -430,7 +430,8 @@ module View
       description += "#{@game.class.display_title}: "
       description += "#{@game.round_phase_string.sub(/^Phase/) { t('Phase') }} - "
       name = @round.class.name.split(':').last
-      description += @game.round_description(name).sub(/\A(.+? Round)\b/) { |round| t(round) }
+      round = @game.round_description(name).sub(/\A(.+? Round)\b/) { |label| t(label) }
+      description += round.sub(/\(of (\d+)\)/) { t('(of %{total})', total: Regexp.last_match(1)) }
       description += @game.finished ? ' - Game Over' : " - #{step_label(@round.description)}"
 
       if @game.manually_ended

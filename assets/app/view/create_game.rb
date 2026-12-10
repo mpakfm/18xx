@@ -269,7 +269,7 @@ module View
       optional_rules = selected_game_or_variant::OPTIONAL_RULES.map do |o_r|
         next if o_r[:hidden]
 
-        desc_text = o_r[:desc] ? ": #{o_r[:desc]}" : ''
+        desc_text = o_r[:desc] ? ": #{t(o_r[:desc])}" : ''
         parenthetical = ''
         if o_r[:players] == [1]
           parenthetical = 'solo'
@@ -284,7 +284,7 @@ module View
         end
         desc_text += " (#{parenthetical})" if parenthetical != ''
 
-        label_text = "#{o_r[:short_name]}#{desc_text}"
+        label_text = "#{t(o_r[:short_name])}#{desc_text}"
         h(:li, [render_input(
           label_text,
           type: 'checkbox',
