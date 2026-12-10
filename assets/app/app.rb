@@ -7,6 +7,7 @@ require 'index'
 require 'game_manager'
 require 'user_manager'
 require 'lib/connection'
+require 'lib/club_presence'
 require 'lib/params'
 require 'lib/i18n'
 require 'lib/settings'
@@ -32,6 +33,7 @@ class App < Snabberb::Component
   include UserManager
   include Lib::Settings
 
+  needs :online_players, default: nil, store: true
   needs :ui_language, default: nil, store: true
   needs :pin, default: nil
   needs :title, default: nil
@@ -66,6 +68,11 @@ class App < Snabberb::Component
 
   def render_content
     store(:connection, Lib::Connection.new(root), skip: true) unless @connection
+
+    if `typeof fetch === 'function' && typeof document !== 'undefined' && document.addEventListener`
+      @club_presence ||= Lib::ClubPresence.new(self, @connection)
+      @club_presence.visit(@user&.dig('id'), @app_route)
+    end
 
     js_handlers
 

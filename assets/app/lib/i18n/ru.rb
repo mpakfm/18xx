@@ -3,6 +3,11 @@
 module Lib
   module I18n
     RU = {
+      'Players online' => 'Игроки онлайн',
+      'Checking…' => 'Проверяем…',
+      'Temporarily unavailable' => 'Список временно недоступен',
+      'Nobody online' => 'Никого онлайн',
+      'Playing a live game' => 'Играет в Live-партии',
       'About' => 'О сайте',
       'Admin' => 'Управление',
       'Profile (%{name})' => 'Профиль (%{name})',

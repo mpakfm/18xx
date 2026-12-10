@@ -2,17 +2,20 @@
 
 require 'lib/i18n'
 require 'lib/publisher'
+require 'view/online_players'
 
 module View
   class Welcome < Snabberb::Component
     include Lib::I18n
 
+    needs :user, default: nil, store: true
     needs :app_route, default: nil, store: true
 
     def render
       children = [render_notification]
       children << render_introduction
       children << render_buttons
+      children << h(OnlinePlayers) if @user
 
       h('div#welcome.half', children)
     end

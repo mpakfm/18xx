@@ -428,3 +428,33 @@ div#game:focus {
     float: left;
   }
 }
+
+#online_players,
+.online_players__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+#online_players {
+  margin: 0 0 1rem;
+}
+
+.online_players__names {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.online_players__names li {
+  overflow-wrap: anywhere;
+}
+
+.online_players__live {
+  display: inline-block;
+  vertical-align: super;
+  font-size: 0.72em;
+  line-height: 1;
+  margin-right: 0.15rem;
+}
