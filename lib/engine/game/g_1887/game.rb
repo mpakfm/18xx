@@ -288,6 +288,17 @@ module Engine
           @log << "-- New player order: #{@players.map { |p| "#{p.name} (#{format_currency(p.cash)})" }.join(', ')}"
         end
 
+        # Older logs advance directly from the last normal lay to the next operating step.
+        # Only replay the optional prompt if the recorded decision uses or dismisses it.
+        def offer_extra_track_after?(lay)
+          next_id = next_action_id_from(lay.id)
+          return true unless next_id
+
+          action = @raw_all_actions.find { |a| a['id'] == next_id }
+          (action['type'] == 'choose' && action['choice'] == 'finish_track') ||
+            (action['type'] == 'lay_tile' && action['entity_type'] == 'company')
+        end
+
         def operating_round(round_num)
           Engine::Round::Operating.new(self, [
             G1822::Step::DiscardTrain,

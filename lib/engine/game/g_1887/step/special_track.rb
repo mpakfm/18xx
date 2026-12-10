@@ -7,8 +7,17 @@ module Engine
     module G1887
       module Step
         class SpecialTrack < G1822::Step::SpecialTrack
+          def round_state
+            super.merge(twin_cities_hex: nil)
+          end
+
+          def setup
+            super
+            @round.twin_cities_hex = nil
+          end
+
           def actions(entity)
-            return super unless entity&.company? && %w[P11 P12].include?(entity.id)
+            return super unless entity&.company? && %w[P11 P12 P14].include?(entity.id)
             return [] unless entity.owner == @round.current_operator && abilities(entity)
             return @company == entity ? ACTIONS : [] if @company
 
@@ -20,25 +29,29 @@ module Engine
 
           def available_hex(entity, hex)
             entity = Array(entity).first
-            if entity.id == 'P11'
-              return hex_neighbors(entity.owner, hex) if abilities(entity) && plain_track?(hex.tile)
-
-              return
+            case entity.id
+            when 'P11'
+              return unless abilities(entity) && plain_track?(hex.tile)
+            when 'P14'
+              return unless abilities(entity) && hex.tile.label.to_s == 'OO' && !@round.laid_hexes.include?(hex)
+            when 'P12'
+              return unless buildable?(hex) && !candidate_edges(hex).empty?
+            else
+              return super
             end
-            return super unless entity.id == 'P12'
-            return unless buildable?(hex)
-            return if candidate_edges(hex).empty?
 
             hex_neighbors(entity.owner, hex)
           end
 
           def potential_tiles(entity, hex)
             company = Array(entity).first
-            return super unless company.id == 'P11'
+            return super unless %w[P11 P14].include?(company.id)
             return [] unless available_hex(company, hex)
 
             @game.tiles.uniq(&:name).select do |tile|
-              plain_track?(tile) && !tile.blocks_lay && @game.upgrades_to?(hex.tile, tile)
+              next false if company.id == 'P11' && !plain_track?(tile)
+
+              !tile.blocks_lay && @game.upgrades_to?(hex.tile, tile)
             end
           end
 
@@ -51,7 +64,7 @@ module Engine
 
           def process_lay_tile(action)
             company = action.entity
-            return lay_advanced_track(action) if company.id == 'P11'
+            return lay_advanced_track(action) if %w[P11 P14].include?(company.id)
             return super unless company.id == 'P12'
 
             hex = action.hex
@@ -107,6 +120,8 @@ module Engine
             hex = action.hex
             tile = action.tile
             unless @game.tiles.include?(tile) && potential_tiles(company, hex).any? { |candidate| candidate.name == tile.name }
+              raise GameError, 'P14 needs a connected OO hex untouched this turn' if company.id == 'P14'
+
               raise GameError, 'P11 must upgrade connected plain track to its next color'
             end
 
@@ -115,7 +130,9 @@ module Engine
             lay_tile(action, spender: company.owner)
             @round.laid_hexes << hex
             @game.after_lay_tile(hex, old_tile, tile)
-            ability.use!(upgrade: true)
+            @round.twin_cities_hex = hex if company.id == 'P14'
+            @game.pay_lumber_bonus(company.owner) if tile.color == :yellow
+            ability.use!(upgrade: old_tile.color != :white)
           end
 
           def can_finish_crossing?(company, hex)
@@ -130,7 +147,7 @@ module Engine
           end
 
           def buildable?(hex)
-            !%i[blue gray red].include?(hex.tile.color) &&
+            hex != @round.twin_cities_hex && !%i[blue gray red].include?(hex.tile.color) &&
               !(hex.tile.towns.any? && %w[A L].include?(hex.tile.label.to_s))
           end
 

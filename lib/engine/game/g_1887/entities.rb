@@ -90,7 +90,7 @@ module Engine
           *PRIVATES.map do |sym, name, desc|
             abilities =
               case sym
-              when 'P11'
+              when 'P11', 'P14'
                 [{ type: 'tile_lay', owner_type: 'corporation', when: 'owning_corp_or_turn',
                    tiles: [], hexes: [], count: 1, special: false, reachable: true, consume_tile_lay: false }]
               when 'P12'
