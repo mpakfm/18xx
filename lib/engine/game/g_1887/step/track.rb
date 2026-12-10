@@ -47,12 +47,15 @@ module Engine
           end
 
           def available_hex(entity, hex)
+            return if hex == @round.twin_cities_hex
             return if %w[A L].include?(hex.tile.label.to_s) && hex.tile.towns.any?
 
             super
           end
 
           def process_lay_tile(action)
+            raise GameError, 'P14 already built here this turn' if action.hex == @round.twin_cities_hex
+
             if %w[A L].include?(action.hex.tile.label.to_s) && action.hex.tile.towns.any?
               raise GameError, 'Only the owning industry can upgrade its home'
             end
