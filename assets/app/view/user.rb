@@ -166,7 +166,7 @@ module View
     def render_signup
       return [h('h3', 'You are already logged in')] if @user
 
-      title = 'Join the 1887 playtest'
+      title = 'Join the 18xx club'
       invite = `typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.hash.slice(1)).get('invite') || '')`
       inputs = [
         render_input('Player name', id: :name, attrs: { autocomplete: 'username' }),

@@ -20,8 +20,8 @@ module View
       end
 
       message = <<~MESSAGE
-        <h2>1887 playtest</h2>
-        <p>This server hosts 1887: The Sound and the Ferry. It runs the open-source
+        <h2>18xx club</h2>
+        <p>This is an invitation-only club for playing railway games online. It runs the open-source
         <a href="https://github.com/tobymao/18xx">18xx.games engine</a> by Toby Mao and its contributors.</p>
 
         <p>Current version: <span id='version'>unknown</span> deployed at <span id='version_localtime'>unknown</span> (<a href="https://github.com/tobymao/18xx/commits/master">View all recent commits</a>)</p>
@@ -35,7 +35,7 @@ module View
         <h2>Privacy Policy</h2>
 
         <p>
-        This playtest stores your player name, password hash, game actions and messages. Sign in with the player name and password you chose for this server.
+        This server stores your player name, password hash, game actions and messages. Sign in with the player name and password you chose for this server.
         </p>
 
         <p>

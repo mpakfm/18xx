@@ -251,7 +251,6 @@ module View
         update_player_range(variant[:meta])
 
         stage = variant[:meta]::DEV_STAGE
-        next if stage == :prealpha && @production
 
         stage_str = stage == :production ? '' : "(#{stage}) "
 
@@ -507,11 +506,10 @@ module View
     end
 
     def visible_games
-      @visible_games ||= [Engine.meta_by_title('1887')]
+      @visible_games ||= Engine::GAME_METAS.sort
     end
 
     def selected_game
-      @title ||= '1887'
       @selected_game ||=
         if @title
           closest = Engine.meta_by_title(@title)
