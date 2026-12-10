@@ -8,9 +8,9 @@ module Engine
       module Step
         class SpecialTrack < G1822::Step::SpecialTrack
           def actions(entity)
-            return super unless entity&.company? && entity.id == 'P12'
+            return super unless entity&.company? && %w[P11 P12].include?(entity.id)
             return [] unless entity.owner == @round.current_operator && abilities(entity)
-            return ACTIONS if @company == entity
+            return @company == entity ? ACTIONS : [] if @company
 
             step = @round.active_step
             return [] unless step.is_a?(Track) || step.is_a?(G1822::Step::Token) || step.is_a?(G1822::Step::Route)
@@ -20,11 +20,26 @@ module Engine
 
           def available_hex(entity, hex)
             entity = Array(entity).first
+            if entity.id == 'P11'
+              return hex_neighbors(entity.owner, hex) if abilities(entity) && plain_track?(hex.tile)
+
+              return
+            end
             return super unless entity.id == 'P12'
             return unless buildable?(hex)
             return if candidate_edges(hex).empty?
 
             hex_neighbors(entity.owner, hex)
+          end
+
+          def potential_tiles(entity, hex)
+            company = Array(entity).first
+            return super unless company.id == 'P11'
+            return [] unless available_hex(company, hex)
+
+            @game.tiles.uniq(&:name).select do |tile|
+              plain_track?(tile) && !tile.blocks_lay && @game.upgrades_to?(hex.tile, tile)
+            end
           end
 
           def legal_tile_rotation?(entity, hex, tile)
@@ -36,6 +51,7 @@ module Engine
 
           def process_lay_tile(action)
             company = action.entity
+            return lay_advanced_track(action) if company.id == 'P11'
             return super unless company.id == 'P12'
 
             hex = action.hex
@@ -80,6 +96,27 @@ module Engine
           end
 
           private
+
+          def plain_track?(tile)
+            %i[yellow green brown gray].include?(tile.color) && tile.paths.any? &&
+              tile.city_towns.empty? && tile.offboards.empty? && tile.labels.empty?
+          end
+
+          def lay_advanced_track(action)
+            company = action.entity
+            hex = action.hex
+            tile = action.tile
+            unless @game.tiles.include?(tile) && potential_tiles(company, hex).any? { |candidate| candidate.name == tile.name }
+              raise GameError, 'P11 must upgrade connected plain track to its next color'
+            end
+
+            ability = abilities(company)
+            old_tile = hex.tile
+            lay_tile(action, spender: company.owner)
+            @round.laid_hexes << hex
+            @game.after_lay_tile(hex, old_tile, tile)
+            ability.use!(upgrade: true)
+          end
 
           def can_finish_crossing?(company, hex)
             potential_tiles(company, hex).any? do |tile|

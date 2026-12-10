@@ -88,13 +88,18 @@ module Engine
 
         COMPANIES = [
           *PRIVATES.map do |sym, name, desc|
-            abilities = if sym == 'P12'
-                          [{ type: 'tile_lay', owner_type: 'corporation', when: 'owning_corp_or_turn',
-                             tiles: [], hexes: [], count: 2, free: true, special: false, reachable: true,
-                             must_lay_together: true, must_lay_all: true, consume_tile_lay: false }]
-                        else
-                          []
-                        end
+            abilities =
+              case sym
+              when 'P11'
+                [{ type: 'tile_lay', owner_type: 'corporation', when: 'owning_corp_or_turn',
+                   tiles: [], hexes: [], count: 1, special: false, reachable: true, consume_tile_lay: false }]
+              when 'P12'
+                [{ type: 'tile_lay', owner_type: 'corporation', when: 'owning_corp_or_turn',
+                   tiles: [], hexes: [], count: 2, free: true, special: false, reachable: true,
+                   must_lay_together: true, must_lay_all: true, consume_tile_lay: false }]
+              else
+                []
+              end
             { name: "#{sym} #{name}", sym: sym, value: 0, revenue: 10, desc: desc, abilities: abilities, color: '#89CFF0' }
           end,
           *RAILROAD_MINORS.map do |id, name, hex, _city|
