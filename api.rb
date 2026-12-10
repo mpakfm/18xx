@@ -2,10 +2,6 @@
 
 PRODUCTION = ENV['RACK_ENV'] == 'production'
 
-# Invitation-only registration for this independent playtest.
-PLAYTEST_INVITE = ENV.fetch('PLAYTEST_INVITE')
-raise 'Set a random playtest invitation of at least 24 characters' if PLAYTEST_INVITE.size < 24
-
 require 'opal'
 require 'require_all'
 require 'roda'

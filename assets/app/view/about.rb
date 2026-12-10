@@ -21,7 +21,7 @@ module View
 
       message = <<~MESSAGE
         <h2>18xx club</h2>
-        <p>This is an invitation-only club for playing railway games online. It runs the open-source
+        <p>Anyone can register to play railway games in this club. It runs the open-source
         <a href="https://github.com/tobymao/18xx">18xx.games engine</a> by Toby Mao and its contributors.</p>
 
         <p>Current version: <span id='version'>unknown</span> deployed at <span id='version_localtime'>unknown</span> (<a href="https://github.com/tobymao/18xx/commits/master">View all recent commits</a>)</p>
@@ -51,7 +51,7 @@ module View
         </p>
 
         <p>
-        Contact the person who sent your invitation for account help or questions about this server.
+        Contact the club administrator for account help or questions about this server.
         </p>
 
         <H2>Special thanks to all the contributors.</H2>

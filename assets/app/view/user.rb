@@ -167,11 +167,9 @@ module View
       return [h('h3', 'You are already logged in')] if @user
 
       title = 'Join the 18xx club'
-      invite = `typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.hash.slice(1)).get('invite') || '')`
       inputs = [
         render_input('Player name', id: :name, attrs: { autocomplete: 'username' }),
         render_input('Password (at least 8 characters)', id: :password, type: :password, attrs: { autocomplete: 'new-password' }),
-        render_input('Invitation code', id: :invite, type: :password, attrs: { value: invite, autocomplete: 'off' }),
         h(:div, [render_button('Create Account') { submit }]),
       ]
 

@@ -25,8 +25,6 @@ class Api
         # POST '/api/user/'
         r.is do
           halt(403, 'Access denied') if Ban.banned_ip?(request.ip)
-          invite = r.params['invite'].to_s
-          halt(403, 'Use the signup link from the playtest host.') unless Rack::Utils.secure_compare(PLAYTEST_INVITE, invite)
           name = r.params['name'].to_s.strip
           halt(400, 'Enter a player name.') if name.empty?
           password = r.params['password'].to_s
