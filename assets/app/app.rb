@@ -8,6 +8,7 @@ require 'game_manager'
 require 'user_manager'
 require 'lib/connection'
 require 'lib/params'
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/storage'
 require 'view/about'
@@ -31,6 +32,7 @@ class App < Snabberb::Component
   include UserManager
   include Lib::Settings
 
+  needs :ui_language, default: nil, store: true
   needs :pin, default: nil
   needs :title, default: nil
   needs :production, default: nil
@@ -39,6 +41,9 @@ class App < Snabberb::Component
 
   def render
     setup_logger
+    language = Lib::I18n.preferred(@user)
+    store(:ui_language, language, skip: true) unless @ui_language == language
+    `if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = #{language}`
 
     props = {
       props: { id: 'app' },
