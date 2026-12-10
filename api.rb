@@ -2,15 +2,9 @@
 
 PRODUCTION = ENV['RACK_ENV'] == 'production'
 
-# Cloudflare Turnstile challenge for the auth endpoints. The site key is public;
-# outside production we use Cloudflare's always-pass test keys so local dev works
-# without registering a hostname. In production the real secret is required -- we
-# never fall back to the always-pass test secret.
-TURNSTILE_SITEKEY = PRODUCTION ? '0x4AAAAAADuTm2-bvPUtb2pz' : '1x00000000000000000000AA'
-raise 'TURNSTILE_SECRET must be set in production' if PRODUCTION && ENV['TURNSTILE_SECRET'].to_s.empty?
-
-TURNSTILE_SECRET = ENV['TURNSTILE_SECRET'] || '1x0000000000000000000000000000000AA'
-TURNSTILE_HOSTS = %w[18xx.games www.18xx.games].freeze
+# Invitation-only registration for this independent playtest.
+PLAYTEST_INVITE = ENV.fetch('PLAYTEST_INVITE')
+raise 'Set a random playtest invitation of at least 24 characters' if PLAYTEST_INVITE.size < 24
 
 require 'opal'
 require 'require_all'
@@ -124,10 +118,8 @@ class Api < Roda
   end
 
   route do |r|
-    unless PRODUCTION
-      r.assets
-      r.public
-    end
+    r.assets unless PRODUCTION
+    r.public
 
     r.hash_branches
 
@@ -250,7 +242,7 @@ class Api < Roda
     args = Snabberb.wrap(
       app_route: request.path,
       production: PRODUCTION,
-      turnstile_sitekey: TURNSTILE_SITEKEY,
+      turnstile_sitekey: nil,
       **needs,
     )
 
@@ -274,7 +266,6 @@ class Api < Roda
            <meta id=\"theme_ms\" rel=\"msapplication-navbutton-color\" name=\"msapplication-navbutton-color\" content=\"#ffffff\">
            <meta id=\"theme_apple\" rel=\"apple-mobile-web-app-status-bar-style\" name=\"apple-mobile-web-app-status-bar-style\" content=\"#ffffff\">
            <link rel=\"stylesheet\" href=\"/assets/main.css\">
-           <script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\" async defer></script>
         </head>
         <body>
           <div id="app"></div>

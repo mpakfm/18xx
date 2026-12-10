@@ -8,6 +8,7 @@ module Mail
   API_PATH = 'https://api.elasticemail.com/v2/email/send'
 
   def self.send(user, subject, html)
+    return if ENV['ELASTIC_KEY'].to_s.empty?
     return unless ENV['RACK_ENV'] == 'production'
 
     uri = URI.parse(API_PATH)

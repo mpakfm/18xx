@@ -20,12 +20,9 @@ module View
       end
 
       message = <<~MESSAGE
-        <h2>About 18xx.Games</h2>
-
-        <p>
-        18xx.Games is created and maintained by Toby Mao. It is an open source project, and you can find the
-        code on <a href='https://github.com/tobymao/18xx/issues'>GitHub</a>. All games are used with express written consent from their respective rights holders. You can find more information about the games on the <a href='https://github.com/tobymao/18xx/wiki'>wiki</a>.
-        </p>
+        <h2>1887 playtest</h2>
+        <p>This server hosts 1887: The Sound and the Ferry. It runs the open-source
+        <a href="https://github.com/tobymao/18xx">18xx.games engine</a> by Toby Mao and its contributors.</p>
 
         <p>Current version: <span id='version'>unknown</span> deployed at <span id='version_localtime'>unknown</span> (<a href="https://github.com/tobymao/18xx/commits/master">View all recent commits</a>)</p>
 
@@ -38,11 +35,7 @@ module View
         <h2>Privacy Policy</h2>
 
         <p>
-        Upon your request and expression of consent, we collect the following data for the purpose of providing services to you. It is removed upon your request to terminate these services.
-        </p>
-
-        <p>
-        <b>Email Addresses</b> are collected in order to send notifications. These notifications can be disabled in the #{@user ? "<a href=\"/profile/#{@user['id']}\">profile</a>" : 'profile'} page. Emails are not publicly available and not shared to any 3rd party except when email notifications are enabled. Emails are sent using the <a href='https://elasticemail.com'>Elastic Email</a> service.
+        This playtest stores your player name, password hash, game actions and messages. Sign in with the player name and password you chose for this server.
         </p>
 
         <p>
@@ -58,7 +51,7 @@ module View
         </p>
 
         <p>
-        For questions or requests please file an issue on <a href='https://github.com/tobymao/18xx/issues'>GitHub</a>.
+        Contact the person who sent your invitation for account help or questions about this server.
         </p>
 
         <H2>Special thanks to all the contributors.</H2>

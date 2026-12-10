@@ -507,10 +507,11 @@ module View
     end
 
     def visible_games
-      @visible_games ||= (@production ? Engine::VISIBLE_GAMES : Engine::GAME_METAS).sort
+      @visible_games ||= [Engine.meta_by_title('1887')]
     end
 
     def selected_game
+      @title ||= '1887'
       @selected_game ||=
         if @title
           closest = Engine.meta_by_title(@title)
@@ -637,7 +638,6 @@ module View
 
     def render_games_table(cols = %w[title location status])
       selected_games = game_rows_data.sort_by { |g| [g['meta']::PROTOTYPE ? 1 : 0, g['meta']] }
-      selected_games = selected_games.select { |g| %i[alpha beta production].include?(g['meta']::DEV_STAGE) } if @production
 
       if @keywords&.size&.positive?
         searches = @keywords.split(/[:, ]+/).map(&:upcase)

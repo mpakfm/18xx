@@ -166,13 +166,12 @@ module View
     def render_signup
       return [h('h3', 'You are already logged in')] if @user
 
-      title = 'Signup'
+      title = 'Join the 1887 playtest'
+      invite = `typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.hash.slice(1)).get('invite') || '')`
       inputs = [
-        render_input('User Name', id: :name),
-        render_input('Email', id: :email, type: :email, attrs: { autocomplete: 'email' }),
-        render_input('Password', id: :password, type: :password, attrs: { autocomplete: 'new-password' }),
-        render_notifications,
-        turnstile_widget,
+        render_input('Player name', id: :name, attrs: { autocomplete: 'username' }),
+        render_input('Password (at least 8 characters)', id: :password, type: :password, attrs: { autocomplete: 'new-password' }),
+        render_input('Invitation code', id: :invite, type: :password, attrs: { value: invite, autocomplete: 'off' }),
         h(:div, [render_button('Create Account') { submit }]),
       ]
 
@@ -184,12 +183,10 @@ module View
 
       title = 'Login'
       inputs = [
-        render_input('Email or Username', id: :email, type: :email, attrs: { autocomplete: 'email' }),
+        render_input('Player name', id: :email, attrs: { autocomplete: 'username' }),
         render_input('Password', id: :password, type: :password, attrs: { autocomplete: 'current-password' }),
         turnstile_widget,
         h(:div, { style: { marginBottom: '1rem' } }, [render_button('Login') { submit }]),
-        h(:a, { attrs: { href: '/forgot' } }, 'Forgot Password'),
-        h(:div, { style: { marginTop: '1rem' } }, [render_button('Resend verification email') { resend }]),
       ]
 
       [render_form(title, inputs)]

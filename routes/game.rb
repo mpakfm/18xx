@@ -219,6 +219,7 @@ class Api
         # POST '/api/game'
         r.is do
           title = r.params['title']
+          halt(400, 'This server hosts the 1887 playtest.') unless title == '1887'
 
           seed = r.params['seed']
           if seed
