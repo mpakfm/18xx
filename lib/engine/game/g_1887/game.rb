@@ -217,7 +217,10 @@ module Engine
           super
         end
 
-        def setup_game_specific; end
+        def setup_game_specific
+          price = @stock_market.market.first.find { |space| space&.price == self.class::INDUSTRY_PAR_PRICE }
+          @auction_industries.each { |company| par_corporation(find_corporation(company), price) }
+        end
 
         def company_tax_haven_bundle(choice); end
 
@@ -306,8 +309,6 @@ module Engine
         def float_industry!(company, player, price)
           industry = find_corporation(company)
           @log << "#{player.name} wins #{industry.name} for #{format_currency(price)}"
-          share_price = @stock_market.market.first.find { |sp| sp&.price == self.class::INDUSTRY_PAR_PRICE }
-          par_corporation(industry, share_price)
           @share_pool.buy_shares(player, industry.shares.first.to_bundle, allow_president_change: true)
           excess = price - industry.cash
           if excess.positive?
@@ -321,6 +322,7 @@ module Engine
         def remove_industry!(company, auctioned: true)
           # Also called from setup_preround, before the id lookup cache exists
           industry = @corporations.find { |c| c.id == company.id[1..] }
+          industry.close! if auctioned
           company.close!
           @companies.delete(company)
           @corporations.delete(industry)
