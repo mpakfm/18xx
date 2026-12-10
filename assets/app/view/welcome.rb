@@ -1,9 +1,12 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/publisher'
 
 module View
   class Welcome < Snabberb::Component
+    include Lib::I18n
+
     needs :app_route, default: nil, store: true
 
     def render
@@ -78,8 +81,8 @@ module View
       }
 
       h('div#buttons', props, [
-        h(:button, create_props, 'CREATE A NEW GAME'),
-        h(:button, tutorial_props, 'TUTORIAL'),
+        h(:button, create_props, t('CREATE A NEW GAME')),
+        h(:button, tutorial_props, t('TUTORIAL')),
       ])
     end
   end

@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class Convert < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       def render
@@ -21,7 +24,7 @@ module View
 
         step = @game.round.active_step
         text = step.respond_to?(:convert_text) ? step.convert_text(@game.current_entity) : step.description
-        h(:div, [h('button', props, text)])
+        h(:div, [h('button', props, step_label(text))])
       end
     end
   end

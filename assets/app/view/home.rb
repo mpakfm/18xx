@@ -2,6 +2,7 @@
 
 # backtick_javascript: true
 
+require 'lib/i18n'
 require 'game_manager'
 require 'lib/settings'
 require 'lib/storage'
@@ -12,6 +13,8 @@ require 'view/welcome'
 
 module View
   class Home < Snabberb::Component
+    include Lib::I18n
+
     include GameManager
     include Lib::Settings
 
@@ -45,11 +48,11 @@ module View
         .map { |k| Lib::Storage[k] }
         .sort_by { |gd| [-(gd[:updated_at] || now), gd[:id]] }
 
-      render_row(children, 'Your Games', your_games, :personal) if @user
-      render_row(children, 'Hotseat Games', hotseat, :hotseat) if hotseat.any?
-      render_row(children, 'New Games', grouped['new']&.sort_by { |g| -g['created_at'] }, :new) if @user
-      render_row(children, 'Active Games', grouped['active']&.sort_by { |g| -g['updated_at'] }, :active)
-      render_row(children, 'Finished Games', grouped['finished']&.sort_by { |g| -g['finished_at'] }, :finished)
+      render_row(children, t('Your Games'), your_games, :personal) if @user
+      render_row(children, t('Hotseat Games'), hotseat, :hotseat) if hotseat.any?
+      render_row(children, t('New Games'), grouped['new']&.sort_by { |g| -g['created_at'] }, :new) if @user
+      render_row(children, t('Active Games'), grouped['active']&.sort_by { |g| -g['updated_at'] }, :active)
+      render_row(children, t('Finished Games'), grouped['finished']&.sort_by { |g| -g['finished_at'] }, :finished)
       render_filter_row(children)
 
       game_refresh

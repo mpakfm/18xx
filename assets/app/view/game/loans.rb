@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class Loans < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :corporation
@@ -24,7 +27,7 @@ module View
                 end,
               },
             },
-            payoff_loan_text,)
+            t(payoff_loan_text),)
         end
 
         if actions.include?('take_loan')
@@ -36,7 +39,7 @@ module View
                                    end,
                           },
                         },
-                        take_loan_text,)
+                        t(take_loan_text),)
         end
 
         h(:div, children)

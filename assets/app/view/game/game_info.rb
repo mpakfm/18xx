@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/publisher'
 require 'lib/text'
@@ -9,6 +10,8 @@ require 'view/game/timeline'
 module View
   module Game
     class GameInfo < Snabberb::Component
+      include Lib::I18n
+
       include Lib::Settings
       include Lib::Text
 
@@ -23,7 +26,7 @@ module View
 
         case @layout
         when :discarded_trains
-          @depot.discarded.empty? ? 'No Trains in Bank Pool' : discarded_trains
+          @depot.discarded.empty? ? t('No Trains in Bank Pool') : discarded_trains
         when :upcoming_trains
           @game.train_power? ? power_summary : h(TrainSchedule, game: @game)
         else
@@ -51,7 +54,7 @@ module View
       def timeline
         return nil if @game.timeline.empty? && !@game.show_progress_bar?
 
-        children = [h(:h3, 'Timeline')]
+        children = [h(:h3, t('Timeline'))]
         children << h(Timeline, game: @game) if @game.show_progress_bar?
         @game.timeline.each { |line| children << h(:p, line) }
 
@@ -71,7 +74,7 @@ module View
             row_events << @game.class::STATUS_TEXT[status] if @game.class::STATUS_TEXT[status]
           end
           phases_events.concat(row_events)
-          row_events = row_events.map(&:first).flat_map { |e| [h('span.nowrap', e), ', '] }[0..-2]
+          row_events = row_events.map(&:first).flat_map { |e| [h('span.nowrap', t(e)), ', '] }[0..-2]
 
           phase_color = Array(phase[:tiles]).last
           bg_color = color_for(phase_color)
@@ -93,43 +96,43 @@ module View
             h(:td, @game.info_on_trains(phase)),
             h(:td, phase[:operating_rounds]),
             h(:td, train_limit_to_h(phase[:train_limit])),
-            h(:td, phase_props, phase_color.capitalize),
+            h(:td, phase_props, t(phase_color.capitalize)),
             *extra,
           ])
         end
 
         status_text = phases_events.uniq.map do |short, long|
-          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, short), h(:td, long)])
+          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, t(short)), h(:td, t(long))])
         end
 
         extra = []
-        extra << h(:th, 'New Corporation Size') if corporation_sizes
+        extra << h(:th, t('New Corporation Size')) if corporation_sizes
 
         unless status_text.empty?
           status_text = [h(:table, { style: { marginTop: '0.3rem' } }, [
             h(:thead, [
               h(:tr, [
-                h(:th, 'Status'),
-                h(:th, 'Description'),
+                h(:th, t('Status')),
+                h(:th, t('Description')),
                 ]),
             ]),
             h(:tbody, status_text),
           ])]
-          extra << h(:th, 'Status')
+          extra << h(:th, t('Status'))
         end
 
         [
-          h(:h3, 'Game Phases'),
+          h(:h3, t('Game Phases')),
           h(:div, { style: { overflowX: 'auto' } }, [
             h(:table, [
               h(:thead, [
                 h(:tr, [
-                  h(:th, 'Phase'),
-                  h(:th, @game.on_train_header),
+                  h(:th, t('Phase')),
+                  h(:th, t(@game.on_train_header)),
                   h(:th, { attrs: { title: "Number of #{@game.operation_round_name} Rounds" } },
                     @game.operation_round_short_name),
-                  h(:th, @game.train_limit_header),
-                  h(:th, 'Tiles'),
+                  h(:th, t(@game.train_limit_header)),
+                  h(:th, t('Tiles')),
                   *extra,
                 ]),
               ]),
@@ -231,7 +234,7 @@ module View
                             end
             end
           end
-          event_text = event_text.flat_map { |e| [h('span.nowrap', e), ', '] }[0..-2]
+          event_text = event_text.flat_map { |e| [h('span.nowrap', t(e)), ', '] }[0..-2]
           name = (@game.info_available_train(first_train, train) ? '→' : '') + @game.info_train_name(train)
 
           remaining =
@@ -289,8 +292,8 @@ module View
           event_text = [h(:table, { style: { marginTop: '0.3rem' } }, [
             h(:thead, [
               h(:tr, [
-                h(:th, 'Event'),
-                h(:th, 'Description'),
+                h(:th, t('Event')),
+                h(:th, t('Description')),
                 ]),
             ]),
             h(:tbody, event_text),
@@ -298,24 +301,24 @@ module View
         end
 
         upcoming_train_header = [
-          h(:th, 'Type'),
-          h(:th, 'Price'),
-          h(:th, 'Remaining'),
+          h(:th, t('Type')),
+          h(:th, t('Price')),
+          h(:th, t('Remaining')),
         ]
 
-        upcoming_train_header << h(:th, 'Phases out') if show_obsolete_schedule
-        upcoming_train_header << h(:th, 'Rusts')
-        upcoming_train_header << h(:th, 'Upgrade Discount') if show_upgrade
-        upcoming_train_header << h(:th, 'Salvage') if show_salvage
+        upcoming_train_header << h(:th, t('Phases out')) if show_obsolete_schedule
+        upcoming_train_header << h(:th, t('Rusts'))
+        upcoming_train_header << h(:th, t('Upgrade Discount')) if show_upgrade
+        upcoming_train_header << h(:th, t('Salvage')) if show_salvage
         if show_available
           upcoming_train_header << h(:th,
-                                     { attrs: { title: 'Available after purchase of first train of type' } },
-                                     'Available')
+                                     { attrs: { title: t('Available after purchase of first train of type') } },
+                                     t('Available'))
         end
-        upcoming_train_header << h(:th, 'Events') unless event_text.empty?
+        upcoming_train_header << h(:th, t('Events')) unless event_text.empty?
 
         [
-          h(:h3, 'Trains'),
+          h(:h3, t('Trains')),
           h(:div, { style: { overflowX: 'auto' } }, [
             h(:table, [
               h(:thead, [
@@ -360,7 +363,7 @@ module View
 
       def discarded_trains
         if @depot.discarded.empty?
-          table = h(:p, { style: { padding: '0 0.3rem' } }, 'None')
+          table = h(:p, { style: { padding: '0 0.3rem' } }, t('None'))
         else
           rows = @depot.discarded.group_by(&:name).map do |_sym, trains|
             train = trains.first
@@ -374,9 +377,9 @@ module View
           table = h(:table, [
             h(:thead, [
               h(:tr, [
-                h(:th, 'Type'),
-                h(:th, 'Price'),
-                h(:th, 'Available'),
+                h(:th, t('Type')),
+                h(:th, t('Price')),
+                h(:th, t('Available')),
               ]),
             ]),
             h(:tbody, rows),
@@ -385,11 +388,11 @@ module View
 
         if @layout == :discarded_trains
           h(:div, { style: { display: 'grid', justifyItems: 'center' } }, [
-            h(:div, 'Trains in Bank Pool'),
+            h(:div, t('Trains in Bank Pool')),
             table,
           ])
         else
-          [h(:h3, 'Trains in Bank Pool'), table]
+          [h(:h3, t('Trains in Bank Pool')), table]
         end
       end
 
@@ -414,14 +417,14 @@ module View
         table = h(:table, [
           h(:thead, [
             h(:tr, [
-              h(:th, 'Reason'),
-              h(:th, 'Timing'),
+              h(:th, t('Reason')),
+              h(:th, t('Timing')),
             ]),
           ]),
           h(:tbody, rows),
         ])
         [
-         h(:h3, 'Reasons for End of Game'),
+         h(:h3, t('Reasons for End of Game')),
          table,
         ]
       end
@@ -507,7 +510,7 @@ module View
           },
         }
 
-        cost_rows = [h(:tr, tr_props, [h(:th, th_props, 'Level'), h(:th, th_props, 'Cost')])]
+        cost_rows = [h(:tr, tr_props, [h(:th, th_props, t('Level')), h(:th, th_props, t('Cost'))])]
         @game.cost_table[@game.cost_level].each_with_index do |cost, idx|
           level_props = {
             style: {
@@ -598,7 +601,7 @@ module View
         price_info << h(:div, max_div_props, "Max Div: #{@game.format_currency((price.price / 3).to_i)}")
         children << h(:div, price_info)
 
-        rows = [h(:tr, [h(:th, th_props, 'Shares'), h(:th, th_props, 'Target')])]
+        rows = [h(:tr, [h(:th, th_props, t('Shares')), h(:th, th_props, t('Target'))])]
         @game.share_card_array(price).each do |r|
           rows << h(:tr, [
             h(:td, r[0]),

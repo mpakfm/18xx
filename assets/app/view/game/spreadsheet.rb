@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/storage'
 require 'view/link'
@@ -17,6 +18,8 @@ UNSTARTED = 0
 module View
   module Game
     class Spreadsheet < Snabberb::Component
+      include Lib::I18n
+
       include Lib::Settings
       include Actionable
       include View::ShareCalculation
@@ -192,20 +195,20 @@ module View
         or_history_titles = render_history_titles(@game.all_corporations)
 
         treasury = []
-        treasury << h(:th, render_sort_link('Shares', :treasury)) if @game.separate_treasury?
+        treasury << h(:th, render_sort_link(t('Shares'), :treasury)) if @game.separate_treasury?
 
         extra = []
         if @game.respond_to?(:capitalization_type_desc)
-          extra << h(:th, render_sort_link('Capitalization', :capitalization_type_desc))
+          extra << h(:th, render_sort_link(t('Capitalization'), :capitalization_type_desc))
         end
-        extra << h(:th, render_sort_link('Loans', :loans)) if @game.total_loans&.nonzero?
-        extra << h(:th, render_sort_link('Shorts', :shorts)) if @game.respond_to?(:available_shorts)
+        extra << h(:th, render_sort_link(t('Loans'), :loans)) if @game.total_loans&.nonzero?
+        extra << h(:th, render_sort_link(t('Shorts'), :shorts)) if @game.respond_to?(:available_shorts)
         if @game.total_loans.positive?
-          extra << h(:th, render_sort_link('Buying Power', :buying_power))
-          extra << h(:th, render_sort_link('Interest Due', :interest)) if @game.corporation_show_interest?
+          extra << h(:th, render_sort_link(t('Buying Power'), :buying_power))
+          extra << h(:th, render_sort_link(t('Interest Due'), :interest)) if @game.corporation_show_interest?
         end
         if (@diff_corp_sizes = @game.all_corporations.any? { |c| @game.corporation_size(c) != :small })
-          extra << h(:th, render_sort_link('Size', :corp_size))
+          extra << h(:th, render_sort_link(t('Size'), :corp_size))
         end
         @extra_size = extra.size
 
@@ -220,9 +223,9 @@ module View
 
         corporation_props_size = 5 + extra.size + treasury.size
 
-        players_title = h(:th, th_props[@game.players.size], 'Players')
-        bank_title = h(:th, th_props[bank_width], 'Bank')
-        prices_title = h(:th, th_props[2], 'Prices')
+        players_title = h(:th, th_props[@game.players.size], t('Players'))
+        bank_title = h(:th, th_props[bank_width], t('Bank'))
+        prices_title = h(:th, th_props[2], t('Prices'))
         corporation_title = h(:th, th_props[corporation_props_size, false], ['Corporation ', render_toggle_not_floated_link])
 
         subtitles = []
@@ -235,20 +238,20 @@ module View
         bank_subtitles = [
           *reserved_header,
           h(:th, render_sort_link(@game.ipo_name, :ipo_shares)),
-          h(:th, render_sort_link('Market', :market_shares)),
+          h(:th, render_sort_link(t('Market'), :market_shares)),
         ]
         prices_subtitles = [
           h(:th, render_sort_link(@game.ipo_name, :par_price)),
-          h(:th, render_sort_link('Market', :share_price)),
+          h(:th, render_sort_link(t('Market'), :share_price)),
         ]
         corporation_subtitles = [
-          h(:th, render_sort_link('Cash', :cash)),
+          h(:th, render_sort_link(t('Cash'), :cash)),
           *treasury,
-          h(:th, render_sort_link('Trains', :trains)),
-          h(:th, render_sort_link('Tokens', :tokens)),
+          h(:th, render_sort_link(t('Trains'), :trains)),
+          h(:th, render_sort_link(t('Tokens'), :tokens)),
           *extra,
-          h(:th, render_sort_link('Order', :order)),
-          h(:th, render_sort_link('Companies', :companies)),
+          h(:th, render_sort_link(t('Order'), :order)),
+          h(:th, render_sort_link(t('Companies'), :companies)),
         ]
 
         titles = [
@@ -268,7 +271,7 @@ module View
             *titles,
             h(:th, ''),
             *connection_run_header,
-            h(:th, th_props[or_history_titles.size, false], 'OR History'),
+            h(:th, th_props[or_history_titles.size, false], t('OR History')),
           ]),
           h(:tr, [
             h(:th, { style: { paddingBottom: '0.3rem' } }, render_sort_link('SYM', :id)),
@@ -329,7 +332,7 @@ module View
             {
               attrs: {
                 onclick: 'return false',
-                title: @hide_not_floated ? 'Show all corporations' : 'Hide not floated corporations',
+                title: @hide_not_floated ? t('Show all corporations') : t('Hide not floated corporations'),
               },
               on: { click: toggle },
               style: {
@@ -337,7 +340,7 @@ module View
                 textDecoration: 'underline',
               },
             },
-            @hide_not_floated ? 'Show unfloated' : 'Hide unfloated'),
+            @hide_not_floated ? t('Show unfloated') : t('Hide unfloated')),
           ')',
          ])
       end
@@ -348,7 +351,7 @@ module View
               style: { minWidth: '9.5rem' },
               on: { click: -> { toggle_delta_value } },
             },
-            "Show #{@delta_value ? 'Total' : 'Delta'} Values"),
+            t(@delta_value ? 'Show Total Values' : 'Show Delta Values')),
         ])
       end
 
@@ -601,35 +604,35 @@ module View
 
       def render_player_companies
         h(:tr, tr_default_props, [
-          h('th.left', 'Companies'),
+          h('th.left', t('Companies')),
           *@game.players.map { |p| render_companies(p) },
         ])
       end
 
       def render_player_cash
         h(:tr, tr_default_props, [
-          h('th.left', 'Cash'),
+          h('th.left', t('Cash')),
           *@game.players.map { |p| h('td.padded_number', @game.format_currency(p.cash)) },
         ])
       end
 
       def render_player_value
         h(:tr, tr_default_props, [
-          h('th.left', 'Value'),
+          h('th.left', t('Value')),
           *@game.players.map { |p| h('td.padded_number', @game.format_currency(@game.player_value(p))) },
         ])
       end
 
       def render_player_liquidity
         h(:tr, tr_default_props, [
-          h('th.left', 'Liquidity'),
+          h('th.left', t('Liquidity')),
           *@game.players.map { |p| h('td.padded_number', @game.format_currency(@game.liquidity(p))) },
         ])
       end
 
       def render_player_shares
         h(:tr, tr_default_props, [
-          h('th.left', 'Shares'),
+          h('th.left', t('Shares')),
           *@game.players.map do |p|
             h('td.padded_number', @game.all_corporations.sum { |c| c.minor? ? 0 : num_shares_of(p, c) })
           end,
@@ -640,7 +643,7 @@ module View
         cert_limit = @game.cert_limit
         props = { style: { color: 'red' } }
         h(:tr, tr_default_props, [
-          h('th.left', 'Certs' + (@game.show_game_cert_limit? ? "/#{cert_limit}" : '')),
+          h('th.left', t('Certs') + (@game.show_game_cert_limit? ? "/#{cert_limit}" : '')),
           *@game.players.map { |player| render_player_cert_count(player, cert_limit, props) },
         ])
       end
@@ -654,7 +657,7 @@ module View
         return '' unless @game.respond_to?(:player_loans)
 
         h(:tr, tr_default_props, [
-          h('th.left', 'Loans'),
+          h('th.left', t('Loans')),
           *@game.players.map { |p| h('td.padded_number', @game.player_loans(p)) },
         ])
       end

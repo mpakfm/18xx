@@ -74,7 +74,7 @@ module View
 
           case @mode
           when :multi
-            inputs << h(:label, { style: @label_style }, 'Game Options')
+            inputs << h(:label, { style: @label_style }, t('Game Options'))
             inputs << render_game_type
             inputs << render_input(
               'Invite only game',
@@ -93,7 +93,7 @@ module View
               )
             end
           when :hotseat
-            inputs << h(:label, { style: @label_style }, 'Player Names')
+            inputs << h(:label, { style: @label_style }, t('Player Names'))
             (1..(@max_players || @max_p[selected_game_or_variant.title])).each do |n|
               inputs << render_input('', id: "player_#{n}", attrs: { value: "Player #{n}" })
             end
@@ -108,18 +108,18 @@ module View
         inputs << render_keyword_search
 
         table = render_games_table
-        inputs << h(:span, "#{table[:game_count]} Titles")
+        inputs << h(:span, t('%{count} Titles', count: table[:game_count]))
         inputs << table[:rendered]
       end
 
       description = []
       unless @user
         description += [
-          h(:a, { attrs: { href: '/signup' } }, 'Signup'), ' or ',
-          h(:a, { attrs: { href: '/login' } }, 'login'), ' to play multiplayer.'
+          h(:a, { attrs: { href: '/signup' } }, t('Signup')), t(' or '),
+          h(:a, { attrs: { href: '/login' } }, t('login')), t(' to play multiplayer.')
         ]
       end
-      description << h(:p, 'If you are new to 18xx games then Shikoku 1889, 18Chesapeake or 18MS are good games to begin with.')
+      description << h(:p, t('If you are new to 18xx games then Shikoku 1889, 18Chesapeake or 18MS are good games to begin with.'))
       render_form('Create New Game', inputs, description)
     end
 
@@ -132,7 +132,7 @@ module View
       inputs = [
         render_input('Description', id: :description, placeholder: 'Add a title', label_style: @label_style),
         render_input(
-          "Min Players (#{game_min_players})",
+          t('Min Players (%{count})', count: game_min_players),
           id: :min_players,
           type: :number,
           attrs: {
@@ -145,7 +145,7 @@ module View
           on: { input: -> { update_inputs } },
         ),
         render_input(
-          @mode == :hotseat ? 'Players' : "Max Players (#{game_max_players})",
+          @mode == :hotseat ? 'Players' : t('Max Players (%{count})', count: game_max_players),
           id: :max_players,
           type: :number,
           attrs: {
@@ -307,7 +307,7 @@ module View
       }
 
       children = [
-        h(:h4, 'Game Variants / Optional Rules'),
+        h(:h4, t('Game Variants / Optional Rules')),
         h(:ul, ul_props, [*game_variants, *optional_rules]),
       ]
 
@@ -668,7 +668,7 @@ module View
         {},
         [
           h(:thead, [
-              h(:tr, cols.map { |col| h(:th, props, col.capitalize) }),
+              h(:tr, cols.map { |col| h(:th, props, t(col.capitalize)) }),
             ]),
           h(:tbody, game_rows),
         ]

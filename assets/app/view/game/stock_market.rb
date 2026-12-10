@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/hex'
 require 'view/game/token'
@@ -9,6 +10,8 @@ require 'view/game/loan_chart'
 module View
   module Game
     class StockMarket < Snabberb::Component
+      include Lib::I18n
+
       include Lib::Settings
 
       needs :game
@@ -540,7 +543,7 @@ module View
 
             h(:div, line_props, [
               h(:div, { style: cell_style(@box_style_2d, [type]) }, []),
-              h(:div, { style: { maxWidth: '24rem' } }, type_text[type]),
+              h(:div, { style: { maxWidth: '24rem' } }, t(type_text[type])),
             ])
           end
 
@@ -552,7 +555,7 @@ module View
 
           rows = chart.map do |r|
             h(:tr, [
-              h('td.padded_number', r[0]),
+              h('td.padded_number', t(r[0])),
               h(:td, r[1]),
             ])
           end
@@ -566,8 +569,8 @@ module View
           children << h(:table, table_props, [
             h(:thead, [
               h(:tr, [
-                h(:th, header[0]),
-                h(:th, header[1]),
+                h(:th, t(header[0])),
+                h(:th, t(header[1])),
               ]),
             ]),
             h(:tbody, rows),

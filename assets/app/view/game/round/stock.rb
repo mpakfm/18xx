@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 require 'view/game/bank'
 require 'view/game/buy_sell_shares'
@@ -19,6 +20,8 @@ module View
   module Game
     module Round
       class Stock < Snabberb::Component
+        include Lib::I18n
+
         include Lib::Settings
         include Actionable
         needs :selected_corporation, default: nil, store: true
@@ -160,7 +163,7 @@ module View
                 check_consent(@mergeable_entity, selected_corporation.owner, do_merge)
               end
             else
-              store(:flash_opts, 'Select a corporation to merge with')
+              store(:flash_opts, t('Select a corporation to merge with'))
             end
           end
 
@@ -180,7 +183,7 @@ module View
           }
 
           [h(:div, [
-            h(:button, props, 'Declare Bankruptcy'),
+            h(:button, props, t('Declare Bankruptcy')),
             h(:div, @step.bankruptcy_description(@current_entity)),
           ])]
         end
@@ -347,7 +350,7 @@ module View
             ))
           end
 
-          h(:button, { on: { click: take_loan } }, 'Take Loan')
+          h(:button, { on: { click: take_loan } }, t('Take Loan'))
         end
 
         def render_mergeable_entities
@@ -552,7 +555,7 @@ module View
             on: { click: toggle },
           }
 
-          h(:button, props, "#{show_sr_hand? ? 'Hide' : 'Show'} Player Hand")
+          h(:button, props, t(show_sr_hand? ? 'Hide Player Hand' : 'Show Player Hand'))
         end
 
         def show_sr_hand?

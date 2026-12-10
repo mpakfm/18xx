@@ -1,13 +1,17 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
+
 module View
   module Game
     class GameMeta < Snabberb::Component
+      include Lib::I18n
+
       needs :game
       needs :show_title, default: true
 
       def render
-        children = [h(:h3, 'Game Info')]
+        children = [h(:h3, t('Game Info'))]
 
         children.concat(render_title) if @show_title
         children.concat(render_publisher)
@@ -16,7 +20,7 @@ module View
         children.concat(render_rule_links)
         children.concat(render_optional_rules) if @game.game_instance?
         if (url = @game.meta::GAME_BUG_REPORT_URL)
-          children << h(:p, [h(:a, { attrs: { href: url, target: '_blank', rel: 'noopener' } }, 'Bug report')])
+          children << h(:p, [h(:a, { attrs: { href: url, target: '_blank', rel: 'noopener' } }, t('Bug report'))])
         end
         children.concat(render_known_issues)
         children.concat(render_more_info)
@@ -51,7 +55,7 @@ module View
 
       def render_rule_links
         unless @game.meta::GAME_RULES_URL.is_a?(Hash)
-          return [h(:p, [h(:a, { attrs: { href: @game.meta::GAME_RULES_URL, target: '_blank' } }, 'Rules')])]
+          return [h(:p, [h(:a, { attrs: { href: @game.meta::GAME_RULES_URL, target: '_blank' } }, t('Rules'))])]
         end
 
         @game.meta::GAME_RULES_URL.map do |desc, url|
@@ -71,11 +75,11 @@ module View
         end.compact
         return [] if used_optional_rules.empty?
 
-        [h(:h3, 'Optional Rules Used'), *used_optional_rules]
+        [h(:h3, t('Optional Rules Used')), *used_optional_rules]
       end
 
       def render_known_issues
-        [h(:p, [h(:a, { attrs: { href: @game.meta.known_issues_url, target: '_blank' } }, 'Known Issues')])]
+        [h(:p, [h(:a, { attrs: { href: @game.meta.known_issues_url, target: '_blank' } }, t('Known Issues'))])]
       end
 
       def render_more_info

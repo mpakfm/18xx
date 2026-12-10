@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class SellShares < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :player
@@ -40,7 +43,7 @@ module View
           h(
             'button.sell_share',
             props,
-            "Sell #{share_presentation(bundle)}#{bundle_annotation} (#{@game.format_currency(bundle.price)})"
+            "#{t('Sell')} #{share_presentation(bundle)}#{bundle_annotation} (#{@game.format_currency(bundle.price)})"
           )
         end
 
@@ -87,7 +90,7 @@ module View
         }
         h('button.swap_share',
           props,
-          "Sell #{share_presentation(bundle)} (#{reduced_price} + #{swap_sell.percent}% Share)")
+          "#{t('Sell')} #{share_presentation(bundle)} (#{reduced_price} + #{swap_sell.percent}% Share)")
       end
 
       def sell_bundle(player, bundle, swap: nil)

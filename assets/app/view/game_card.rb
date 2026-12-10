@@ -2,6 +2,7 @@
 
 # backtick_javascript: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/truncate'
 require 'lib/profile_link'
@@ -10,6 +11,8 @@ require 'view/link'
 
 module View
   class GameCard < Snabberb::Component
+    include Lib::I18n
+
     include GameManager
     include Lib::Settings
     include Lib::WhatsThis::AutoRoute
@@ -145,7 +148,7 @@ module View
 
       h('div.header', div_props, [
         h(:div, text_props, [
-          h(:div, ['Game: ', title_elm, dev_suffix]),
+          h(:div, [t('Game') + ': ', title_elm, dev_suffix]),
           h('div.nowrap', owner_props, "Owner: #{@gdata['user']['name']}"),
         ]),
         h(:div, buttons_props, buttons),
@@ -162,7 +165,7 @@ module View
         },
       }
 
-      h(:button, props, text)
+      h(:button, props, t(text))
     end
 
     def render_link(href, click, text)
@@ -170,7 +173,7 @@ module View
         Link,
         href: href,
         click: click,
-        children: text,
+        children: t(text),
         style: {
           **BUTTON_STYLE,
         },
@@ -258,11 +261,11 @@ module View
         children << h(:div, [h(:i, ['Auto Routing', auto_route_whats_this])]) if @gdata.dig('settings', 'auto_routing')
         children << h(:div, [h(:i, ['Engine V2', engine_v2_whats_this])]) if @gdata.dig('settings', 'use_engine_v2')
       end
-      children << h(:div, [h(:strong, 'Description: '), @gdata['description']]) unless @gdata['description'].empty?
+      children << h(:div, [h(:strong, t('Description') + ': '), @gdata['description']]) unless @gdata['description'].empty?
 
       optional = render_optional_rules
       children << optional if optional
-      children << h(:div, [h(:strong, 'Players: '), *p_elm]) unless %w[finished archived].include?(@gdata['status'])
+      children << h(:div, [h(:strong, t('Players') + ': '), *p_elm]) unless %w[finished archived].include?(@gdata['status'])
 
       if new?
         seats = @gdata['min_players'].to_s + (@gdata['min_players'] == @gdata['max_players'] ? '' : " - #{@gdata['max_players']}")

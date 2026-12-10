@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class UndoButton < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       def render
@@ -21,7 +24,7 @@ module View
               marginTop: 'inherit',
             },
           },
-          'Undo')
+          t('Undo'))
       end
     end
   end

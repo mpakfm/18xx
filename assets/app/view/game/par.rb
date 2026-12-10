@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class Par < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :corporation
@@ -79,13 +82,13 @@ module View
           },
           on: { click: -> { store(:corporation_to_par, @corporation) } },
         }
-        button = h('button.small.par_price', props, 'Par')
+        button = h('button.small.par_price', props, t('Par'))
 
         [h('div.inline', { style: { marginTop: '0.5rem' } }, [button])]
       end
 
       def render_par(target = nil)
-        return [h(:div, 'Cannot Par')] unless @game.can_par?(@corporation, @current_entity)
+        return [h(:div, t('Cannot Par'))] unless @game.can_par?(@corporation, @current_entity)
 
         if @game.respond_to?(:par_chart) && @game.par_chart
           render_par_from_par_chart

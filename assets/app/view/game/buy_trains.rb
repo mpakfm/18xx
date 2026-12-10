@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 require 'view/game/emergency_money'
 require 'view/game/alternate_corporations'
@@ -7,6 +8,8 @@ require 'view/game/alternate_corporations'
 module View
   module Game
     class BuyTrains < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
       include EmergencyMoney
       include AlternateCorporations
@@ -233,7 +236,7 @@ module View
                                 'or close the corporation without compensation.')
           end
 
-          children << h(:h3, 'Available Trains')
+          children << h(:h3, t('Available Trains'))
           children << h(:div, div_props, [
             *from_depot(depot_trains, @corporation),
             *render_warranty(depot_trains),
@@ -243,7 +246,7 @@ module View
 
         if @step.respond_to?(:sellable_trains) && !@step.sellable_trains(@corporation).empty?
           corp_trains = @step.sellable_trains(@corporation)
-          children << h(:h3, 'Sellable Trains')
+          children << h(:h3, t('Sellable Trains'))
           children << h(:div, div_props, [
             *sell_corp_trains(corp_trains, @corporation),
           ])
@@ -260,7 +263,7 @@ module View
         discountable_trains = @game.discountable_trains_for(@corporation)
 
         if discountable_trains.any? && @step.discountable_trains_allowed?(@corporation)
-          children << h(:h3, 'Exchange Trains')
+          children << h(:h3, t('Exchange Trains'))
 
           discountable_trains.each do |train, discount_train, variant, price|
             exchange_train = lambda do
@@ -277,7 +280,7 @@ module View
             end
 
             source = if @depot.discarded.include?(discount_train)
-                       'The Discard'
+                       t('The Discard')
                      elsif discount_train.owned_by_corporation? && discount_train.owner != @corporation
                        discount_train.owner.name
                      end
@@ -285,12 +288,12 @@ module View
             price_text = price.zero? ? '' : "#{@game.format_currency(price)} "
             children << h(:div, [
               "#{train.name} -> #{variant} #{source_text}#{price_text}",
-              h('button.no_margin', { on: { click: exchange_train } }, 'Exchange'),
+              h('button.no_margin', { on: { click: exchange_train } }, t('Exchange')),
             ])
           end
         end
 
-        children << h(:h3, 'Remaining Trains')
+        children << h(:h3, t('Remaining Trains'))
         children << remaining_trains
 
         children << h(:div, "#{@corporation.name} has #{available_cash_str(@corporation)}.")
@@ -383,12 +386,12 @@ module View
               train_props[:style][:backgroundColor] = color
               train_props[:style][:color] = contrast_on(color)
             end
-            source = @depot.discarded.include?(train) ? 'The Discard' : 'The Depot'
+            source = @depot.discarded.include?(train) ? t('The Discard') : t('The Depot')
 
             [h(:div, train_props, name),
              h('div.nowrap', train_props, source),
              h('div.right', train_props, @game.format_currency(price)),
-             h('button.no_margin', { on: { click: buy_train } }, president_assist.positive? ? 'Assisted buy' : 'Buy')]
+             h('button.no_margin', { on: { click: buy_train } }, president_assist.positive? ? t('Assisted buy') : t('Buy'))]
           end
         end
       end
@@ -412,7 +415,7 @@ module View
           [h(:div, train_props, name),
            h('div.nowrap', train_props, source),
            h('div.right', train_props, @game.format_currency(price)),
-           h('button.no_margin', { on: { click: sell_train } }, 'Sell')]
+           h('button.no_margin', { on: { click: sell_train } }, t('Sell'))]
         end
       end
 
@@ -529,7 +532,7 @@ module View
                       h('div.nowrap', train_props,
                         "#{other.name} (#{count > 1 ? "#{count}, " : ''}#{corp_owner(other).name}#{real_name})"),
                       input,
-                      h('button.no_margin', { on: { click: buy_train_click } }, 'Buy')]
+                      h('button.no_margin', { on: { click: buy_train_click } }, t('Buy'))]
                    else
                      hidden_trains = true
                      nil
@@ -638,9 +641,9 @@ module View
         end
 
         h(:div, div_props, [
-          h('div.bold', 'Train'),
-          h('div.bold', 'Cost'),
-          h('div.bold', 'Qty'),
+          h('div.bold', t('Train')),
+          h('div.bold', t('Cost')),
+          h('div.bold', t('Qty')),
           *rows,
         ])
       end

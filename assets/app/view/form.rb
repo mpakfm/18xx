@@ -2,8 +2,12 @@
 
 # backtick_javascript: true
 
+require 'lib/i18n'
+
 module View
   class Form < Snabberb::Component
+    include Lib::I18n
+
     needs :app_route, default: nil, store: true
     needs :turnstile_sitekey, default: nil
     # The widget id must outlive component re-renders (snabberb rebuilds the
@@ -114,7 +118,7 @@ module View
 
       id = name.gsub(/\s/, '-').downcase
       h(:form, props, [
-        h(:legend, [h(:h2, h2_props, name)]),
+        h(:legend, [h(:h2, h2_props, t(name))]),
         description ? h(:p, description) : '',
         h("div##{id}", inputs),
         h(:input, attrs: { type: :text }, style: { display: 'none' }),
@@ -140,7 +144,7 @@ module View
         },
         on: { **on },
       }
-      input_props[:attrs][:placeholder] = placeholder if placeholder != ''
+      input_props[:attrs][:placeholder] = t(placeholder) if placeholder != ''
       if (small_input_elm = %w[radio checkbox].include?(type))
         label_props[:style][:verticalAlign] = 'middle'
         input_props[:style][:verticalAlign] = 'middle'
@@ -148,7 +152,7 @@ module View
       input = h(el, input_props, children)
       inputs ||= @inputs
       inputs[id] = input
-      children = small_input_elm ? [input, h(:label, label_props, label)] : [h(:label, label_props, label), input]
+      children = small_input_elm ? [input, h(:label, label_props, t(label))] : [h(:label, label_props, t(label)), input]
 
       h(
         'div.input-container',
@@ -169,7 +173,7 @@ module View
         on: { click: block },
       }
 
-      h(:button, props, text)
+      h(:button, props, t(text))
     end
 
     def render_checkbox(label, id, form, checked)

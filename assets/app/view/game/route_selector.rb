@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'engine/auto_router'
 require 'view/game/actionable'
@@ -7,6 +8,8 @@ require 'view/game/actionable'
 module View
   module Game
     class RouteSelector < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
       include Lib::Settings
 
@@ -86,7 +89,7 @@ module View
           end
 
         if @routes.empty? && generate_last_routes!.any?
-          description = 'Prior routes are autofilled.'
+          description = t('Prior routes are autofilled.')
           @selected_route = @routes.first
           store(:routes, @routes, skip: true)
           store(:selected_route, @selected_route, skip: true)
@@ -191,17 +194,17 @@ module View
         instructions += ' Click button under Revenue to pick number of halts.' if render_halts
 
         h(:div, div_props, [
-          h(:h3, 'Select Routes'),
+          h(:h3, t('Select Routes')),
           h('div.small_font', description),
           h('div.small_font', instructions),
           train_help,
           h(:table, table_props, [
             h(:thead, [
               h(:tr, [
-                h(:th, 'Train'),
-                h(:th, 'Used'),
-                h(:th, 'Revenue'),
-                h(:th, th_route_props, 'Route'),
+                h(:th, t('Train')),
+                h(:th, t('Used')),
+                h(:th, t('Revenue')),
+                h(:th, th_route_props, t('Route')),
               ]),
             ]),
             h(:tbody, trains),
@@ -334,15 +337,15 @@ module View
         end
 
         buttons = [
-          h('button.small', { on: { click: clear } }, 'Clear Train'),
-          h('button.small', { attrs: { id: 'clearall' }, on: { click: clear_all } }, 'Clear All'),
-          h('button.small', { on: { click: reset_all } }, 'Reset'),
+          h('button.small', { on: { click: clear } }, t('Clear Train')),
+          h('button.small', { attrs: { id: 'clearall' }, on: { click: clear_all } }, t('Clear All')),
+          h('button.small', { on: { click: reset_all } }, t('Reset')),
         ]
         if @game_data.dig('settings', 'auto_routing') || @game_data['mode'] == :hotseat
           buttons << if @autorouter_running
-                       h('button.small', { attrs: { id: 'autoroute' }, on: { click: auto_stop } }, 'Stop Auto')
+                       h('button.small', { attrs: { id: 'autoroute' }, on: { click: auto_stop } }, t('Stop Auto'))
                      else
-                       h('button.small', { attrs: { id: 'autoroute' }, on: { click: auto } }, 'Auto')
+                       h('button.small', { attrs: { id: 'autoroute' }, on: { click: auto } }, t('Auto'))
                      end
         end
         if @game.adjustable_train_list?(current_entity)
@@ -355,7 +358,7 @@ module View
         end
         h(:div, { style: { overflow: 'auto', marginBottom: '1rem' } }, [
           h(:div, buttons),
-          h(:button, { style: submit_style, attrs: { id: 'submit' }, on: { click: submit } }, 'Submit ' + revenue_str),
+          h(:button, { style: submit_style, attrs: { id: 'submit' }, on: { click: submit } }, t('Submit ') + revenue_str),
         ])
       end
 

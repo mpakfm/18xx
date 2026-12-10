@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'view/game/actionable'
 require 'view/game/alternate_corporations'
@@ -8,6 +9,8 @@ require 'view/game/companies'
 module View
   module Game
     class Corporation < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
       include AlternateCorporations
       include Lib::Settings
@@ -193,7 +196,7 @@ module View
           end
 
         h(:div, header_props, [
-           h(:label, 'Bidders:'),
+           h(:label, t('Bidders:')),
            h(:table, table_props, [
              h(:tbody, [
                *rows,
@@ -285,7 +288,7 @@ module View
       end
 
       def render_cash
-        render_header_segment(@game.format_currency(@corporation.cash), 'Cash')
+        render_header_segment(@game.format_currency(@corporation.cash), t('Cash'))
       end
 
       def render_to_float
@@ -295,7 +298,7 @@ module View
       end
 
       def render_trains
-        render_header_segment(@game.trains_str(@corporation), 'Trains')
+        render_header_segment(@game.trains_str(@corporation), t('Trains'))
       end
 
       def render_header_segment(values, key)
@@ -428,7 +431,7 @@ module View
           h(type, [
             h("td.left.name.nowrap.#{president ? 'president' : ''}", name),
             h('td.right', shares_props, "#{flags.empty? ? '' : flags + ' '}#{share_number_str(num_shares)}#{percent_shares_str}"),
-            did_sell ? h('td.italic', 'Sold') : '',
+            did_sell ? h('td.italic', t('Sold')) : '',
           ])
         end
       end
@@ -476,7 +479,7 @@ module View
 
         if !num_treasury_shares.empty? && !@corporation.ipo_is_treasury? && !@corporation.treasury_as_holding
           pool_rows << h('tr.ipo', [
-            h('td.left', 'Treasury'),
+            h('td.left', t('Treasury')),
             h('td.right', shares_props, num_treasury_shares),
             h('td.padded_number', share_price_str(@corporation.share_price)),
           ])
@@ -511,7 +514,7 @@ module View
           flags = (@corporation.receivership? ? '*' : '') + ('d' * double_certs) + (at_limit ? 'L' : '') + (other_flags || '')
 
           pool_rows << h('tr.market', market_tr_props, [
-            h('td.left', 'Market'),
+            h('td.left', t('Market')),
             h('td.right', shares_props,
               flags + ' ' +
               share_number_str(@corporation.num_market_shares)),
@@ -531,9 +534,9 @@ module View
         h('table.center', props, [
           h(:thead, [
             h(:tr, [
-              h(:th, 'Shareholder'),
-              h(:th, 'Shares'),
-              h(:th, 'Price'),
+              h(:th, t('Shareholder')),
+              h(:th, t('Shares')),
+              h(:th, t('Price')),
             ]),
           ]),
           h(:tbody, [
@@ -608,7 +611,7 @@ module View
           end
 
         h(:div, { style: { display: 'inline', marginLeft: '2rem' } }, [
-          'Last Run: ',
+          t('Last Run') + ': ',
           h('span.bold', { attrs: { title: type } }, text),
         ])
       end
@@ -626,7 +629,7 @@ module View
           m = round.entities.index(round.current_entity) if round.operating?
           span_class = '.bold' if order && m && order >= m
           [h(:div, { style: { display: 'inline' } }, [
-            'Order: ',
+            t('Order') + ': ',
             h("span#{span_class}", order + 1),
           ])]
         else
@@ -644,7 +647,7 @@ module View
 
         [
           h('tr.ipo', loan_props, [
-            h('td.right', @game.corp_loans_text),
+            h('td.right', t(@game.corp_loans_text)),
             h('td.padded_number', "#{@corporation.loans.size}/"\
                                   "#{@game.maximum_loans(@corporation)}"),
           ]),
@@ -661,7 +664,7 @@ module View
 
         [
           h('tr.ipo', interest_props, [
-            h('td.right', 'Interest Due'),
+            h('td.right', t('Interest Due')),
             h('td.padded_number', @game.format_currency(@game.interest_owed(@corporation)).to_s),
           ]),
         ]
@@ -669,21 +672,21 @@ module View
 
       def render_capitalization_type
         h('tr.ipo', [
-          h('td.right', 'Cap. Type'),
+          h('td.right', t('Cap. Type')),
           h('td.padded_number', @corporation.capitalization_type_desc.to_s),
         ])
       end
 
       def render_escrow_account
         h('tr.ipo', [
-          h('td.right', 'Escrow'),
+          h('td.right', t('Escrow')),
           h('td.padded_number', @game.format_currency(@corporation.escrow)),
         ])
       end
 
       def render_buying_power
         h('tr.ipo', [
-          h('td.right', 'Buying Power'),
+          h('td.right', t('Buying Power')),
           h('td.padded_number', @game.format_currency(@game.buying_power(@corporation, full: true)).to_s),
         ])
       end

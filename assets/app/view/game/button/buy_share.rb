@@ -1,11 +1,14 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     module Button
       class BuyShare < Snabberb::Component
+        include Lib::I18n
+
         include Actionable
 
         needs :share
@@ -34,12 +37,12 @@ module View
             end
           end
 
-          text = @prefix.to_s
+          text = t(@prefix.to_s)
           text += " #{@partial_percent}% of" if @partial_percent
           text += " #{bundle.percent}%" if show_percentage
-          text += " #{@source}"
+          text += " #{@source == 'Market' ? t('Market') : @source}"
           text += ' Preferred' if @share.preferred
-          text += ' Share'
+          text += t(' Share')
           text += " (#{reduced_price} + #{@swap_share.percent}% Share)" if @swap_share
           text += " (#{@game.format_currency(modified_bundle_price)})" if modified_bundle_price
           text += " for #{@purchase_for.name}" if @purchase_for

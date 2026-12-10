@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 require 'view/game/corporation'
 require 'view/game/sell_shares'
@@ -8,6 +9,8 @@ require 'view/game/button/buy_share'
 module View
   module Game
     class BuySellShares < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :corporation
@@ -231,7 +234,7 @@ module View
 
         protect = -> { process_action(Engine::Action::BuyShares.new(@current_entity, shares: price_protection.shares)) }
 
-        [h(:button, { on: { click: protect } }, 'Protect Shares')]
+        [h(:button, { on: { click: protect } }, t('Protect Shares'))]
       end
 
       def render_swap_shares(shares, source: 'Market')
@@ -266,7 +269,7 @@ module View
 
         short = -> { process_action(Engine::Action::Short.new(@current_entity, corporation: @corporation)) }
 
-        [h(:button, { on: { click: short } }, 'Short Share')]
+        [h(:button, { on: { click: short } }, t('Short Share'))]
       end
 
       # Allow privates or minors to be exchanged for shares if they have the ability
@@ -286,7 +289,7 @@ module View
                                                     source: @game.ipo_name(@corporation)))
               children.concat(render_share_exchange(president_share,
                                                     entity,
-                                                    source: 'Presidency'))
+                                                    source: t('Presidency')))
             end
 
             if ability.from.include?(:market)

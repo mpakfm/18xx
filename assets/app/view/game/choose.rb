@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class Choose < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :entity, default: nil
@@ -51,12 +54,12 @@ module View
             },
             on: { click: process_choose },
           }
-          h('button', props, label)
+          h('button', props, step_label(label))
         end
 
         children = []
         div_class = choice_buttons.size < 5 ? '.inline' : ''
-        children << h("div#{div_class}", { style: { marginTop: '0.5rem' } }, "#{step.choice_name}: ") if step.choice_name
+        children << h("div#{div_class}", { style: { marginTop: '0.5rem' } }, "#{step_label(step.choice_name)}: ") if step.choice_name
         children << h(:div, choice_buttons)
         if step.respond_to?(:choice_explanation) && (explanation = step.choice_explanation)
           paragraphs = explanation.map { |text_block| h(:p, text_block) }
@@ -106,7 +109,7 @@ module View
             h('div.inline',
               { style: { marginTop: '0.5rem' } },
               [
-                h('span', "#{@game.round.active_step.choice_name}: "),
+                h('span', "#{step_label(@game.round.active_step.choice_name)}: "),
                 input,
                 h('button', { style: { padding: '0.2rem 0.2rem' }, on: { click: click } }, 'Transfer'),
               ]),

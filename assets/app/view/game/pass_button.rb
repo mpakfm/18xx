@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class PassButton < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :for_player, default: nil
@@ -21,7 +24,7 @@ module View
         }
 
         for_text = @for_player ? " (#{@for_player.name})" : ''
-        h('button#pass', props, "#{@game.round.pass_description}#{for_text}")
+        h('button#pass', props, "#{step_label(@game.round.pass_description)}#{for_text}")
       end
     end
   end

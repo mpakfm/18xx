@@ -1,11 +1,14 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'view/game/actionable'
 
 module View
   module Game
     class Dividend < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
       include Lib::Settings
 
@@ -53,7 +56,7 @@ module View
                   end
                   next if real_moves.zero?
 
-                  "#{real_moves} #{dir.tr('_', ' ')}"
+                  "#{real_moves} #{t(dir.tr('_', ' '))}"
                 end.compact.join(', ')
 
               movement_str.empty? ? 'None' : movement_str
@@ -61,9 +64,12 @@ module View
               'None'
             end
 
+          label = t(text)
           if entity.loans.any? && !@game.can_pay_interest?(entity, corp_income) && @game.cannot_pay_interest_str
+            label += " #{t(@game.cannot_pay_interest_str)}"
             text += " #{@game.cannot_pay_interest_str}"
           elsif new_share_price&.acquisition?
+            label += " (#{t('Acquisition')})"
             text += ' (Acquisition)'
           end
 
@@ -74,14 +80,14 @@ module View
           button_id = text.downcase.tr(' ', '_') # Generate an ID based on the value of 'text'
 
           button = h('td.no_padding', [
-            h(:button, { style: { margin: '0.2rem 0' }, on: { click: click }, attrs: { id: button_id } }, text),
+            h(:button, { style: { margin: '0.2rem 0' }, on: { click: click }, attrs: { id: button_id } }, label),
           ])
 
           h(:tr, [
             button,
             h('td.padded_number', [@game.format_currency(corp_income)]),
             h('td.padded_number', [@game.format_currency(option[:per_share])]),
-            h(:td, [direction]),
+            h(:td, [t(direction)]),
           ])
         end
 
@@ -114,7 +120,7 @@ module View
         penalties = h(:span)
         if corporation_interest_penalty?(entity) || player_interest_penalty?(entity)
           penalties = h(:div, [
-            h(:h3, 'Penalties'),
+            h(:h3, t('Penalties')),
             h(:p, corporation_penalty),
             h(:p, player_penalty),
           ])
@@ -125,10 +131,10 @@ module View
           h(:table, table_props, [
             h(:thead, [
               h(:tr, [
-                h('th.no_padding', 'Dividend'),
-                h(:th, 'Treasury'),
-                h(:th, share_props, 'Per Share'),
-                h(:th, 'Stock Moves'),
+                h('th.no_padding', t('Dividend')),
+                h(:th, t('Treasury')),
+                h(:th, share_props, t('Per Share')),
+                h(:th, t('Stock Moves')),
               ]),
             ]),
             h(:tbody, payout_options),
@@ -163,11 +169,11 @@ module View
 
         h(:div,
           [
-            h(:h3, { style: { margin: '0.5rem 0 0.2rem 0' } }, 'Pay Dividends'),
+            h(:h3, { style: { margin: '0.5rem 0 0.2rem 0' } }, t('Pay Dividends')),
             @step.help_str(max),
             h(:div, [
               input,
-              h(:button, { on: { click: -> { create_dividend(input) } } }, 'Pay Dividend'),
+              h(:button, { on: { click: -> { create_dividend(input) } } }, t('Pay Dividend')),
             ]),
             dividend_chart,
         ])

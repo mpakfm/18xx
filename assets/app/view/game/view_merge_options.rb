@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class ViewMergeOptions < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       needs :corporation
@@ -19,7 +22,7 @@ module View
                        end,
                      },
                    },
-                   step.view_merge_name,)
+                   t(step.view_merge_name),)
 
         h(:div, [button])
       end

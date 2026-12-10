@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class PassAutoButton < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
 
       def render
@@ -16,7 +19,7 @@ module View
           },
         }
 
-        h(:button, props, 'Auto pass')
+        h(:button, props, t('Auto pass'))
       end
     end
   end

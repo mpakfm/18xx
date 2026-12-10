@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/params'
 require 'view/link'
 require 'view/game/actionable'
@@ -7,6 +8,8 @@ require 'view/game/actionable'
 module View
   module Game
     class HistoryControls < Snabberb::Component
+      include Lib::I18n
+
       include Actionable
       needs :last_action_id, default: 0
       needs :game, store: true
@@ -15,7 +18,7 @@ module View
       def render
         return h(:div) if @last_action_id.zero?
 
-        divs = [h(:h3, { style: { margin: '0', justifySelf: 'left' } }, 'History')]
+        divs = [h(:h3, { style: { margin: '0', justifySelf: 'left' } }, t('History'))]
         cursor = Lib::Params['action']&.to_i
         style_extra = { padding: '0.2rem 0.5rem', width: '100%' }
 

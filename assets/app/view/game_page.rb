@@ -2,6 +2,7 @@
 
 # backtick_javascript: true
 
+require 'lib/i18n'
 require 'game_manager'
 require 'lib/connection'
 require 'lib/params'
@@ -11,6 +12,8 @@ require_tree './game'
 
 module View
   class GamePage < Snabberb::Component
+    include Lib::I18n
+
     include GameManager
     include Lib::Settings
 
@@ -371,7 +374,7 @@ module View
       enabled = !@game.programmed_actions[@game.player_by_id(@user['id'])].empty? if @user
       menu_items << item("A|uto#{' ✅' if enabled}", '#auto') if @game_data[:mode] != :hotseat && !cursor
       if (url = @game.meta::GAME_BUG_REPORT_URL)
-        menu_items << menu_item(h(:a, { attrs: { href: url, target: '_blank', rel: 'noopener' } }, 'Bug report'))
+        menu_items << menu_item(h(:a, { attrs: { href: url, target: '_blank', rel: 'noopener' } }, t('Bug report')))
       end
 
       h('nav#game_menu', nav_props, [
@@ -380,6 +383,11 @@ module View
     end
 
     def item(name, anchor)
+      if store[:ui_language] == 'ru'
+        label = name.delete('|')
+        label = label.sub(/^[A-Za-z]+/) { |word| t(word == 'Auto' ? 'Automation' : word) }
+        name = label
+      end
       name = name.split(/(\|)/).each_slice(2).flat_map do |text, pipe|
         if pipe
           head = text[0..-2]
@@ -420,10 +428,10 @@ module View
     def render_round
       description = @game_data['mode'] == :hotseat ? '[HOTSEAT] ' : ''
       description += "#{@game.class.display_title}: "
-      description += "#{@game.round_phase_string} - "
+      description += "#{@game.round_phase_string.sub(/^Phase/) { t('Phase') }} - "
       name = @round.class.name.split(':').last
-      description += @game.round_description(name)
-      description += @game.finished ? ' - Game Over' : " - #{@round.description}"
+      description += @game.round_description(name).sub(/\A(.+? Round)\b/) { |round| t(round) }
+      description += @game.finished ? ' - Game Over' : " - #{step_label(@round.description)}"
 
       if @game.manually_ended
         description += ' - manually ended'

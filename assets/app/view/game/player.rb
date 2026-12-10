@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/text'
 require 'lib/profile_link'
@@ -10,6 +11,8 @@ require 'view/share_calculation'
 module View
   module Game
     class Player < Snabberb::Component
+      include Lib::I18n
+
       include Lib::Settings
       include Lib::Text
       include Lib::ProfileLink
@@ -102,7 +105,7 @@ module View
 
         trs = [
           h(:tr, [
-            h(:td, 'Cash'),
+            h(:td, t('Cash')),
             h('td.right', @game.format_currency(@player.cash)),
           ]),
         ]
@@ -112,11 +115,11 @@ module View
           if committed.positive?
             trs.concat([
               h(:tr, [
-                h(:td, 'Committed'),
+                h(:td, t('Committed')),
                 h('td.right', @game.format_currency(committed)),
               ]),
               h(:tr, [
-                h(:td, 'Available'),
+                h(:td, t('Available')),
                 h('td.right', @game.format_currency(@player.cash - committed)),
               ]),
             ])
@@ -125,7 +128,7 @@ module View
           if @game.active_step.respond_to?(:bidding_tokens)
             trs.concat([
               h(:tr, [
-                h(:td, 'Bid tokens'),
+                h(:td, t('Bid tokens')),
                 h('td.right', "#{@game.active_step.bidding_tokens(@player)} / #{@game.bidding_token_per_player}"),
               ]),
             ])
@@ -134,48 +137,48 @@ module View
 
         trs.concat([
           h(:tr, [
-            h(:td, 'Value'),
+            h(:td, t('Value')),
             h('td.right', @game.format_currency(@game.player_value(@player))),
           ]),
           h(:tr, [
-            h(:td, 'Liquidity'),
+            h(:td, t('Liquidity')),
             h('td.right', @game.format_currency(@game.liquidity(@player))),
           ]),
         ])
 
         if @player.debt.positive?
           trs << h(:tr, [
-            h(:td, 'Loan'),
+            h(:td, t('Loan')),
             h('td.right', @game.format_currency(@player.debt)),
           ])
         end
 
         if @player.penalty.positive?
           trs << h(:tr, [
-            h(:td, 'Penalty'),
+            h(:td, t('Penalty')),
             h('td.right', @game.format_currency(@player.penalty)),
           ])
         end
 
         if @game.respond_to?(:player_interest) && @game.player_interest(@player).positive?
           trs << h(:tr, [
-            h(:td, 'Interest'),
+            h(:td, t('Interest')),
             h('td.right', @game.format_currency(@game.player_interest(@player))),
           ])
         end
 
         if @game.respond_to?(:bidding_power)
           trs << h(:tr, [
-            h(:td, 'Bid Power'),
+            h(:td, t('Bid Power')),
             h('td.right', @game.format_currency(@game.bidding_power(@player))),
           ])
         end
         trs << h(:tr, [
-          h(:td, 'Certs'),
+          h(:td, t('Certs')),
           h('td.right', td_cert_props, @game.show_game_cert_limit?(@player) ? "#{num_certs}/#{cert_limit}" : num_certs.to_s),
         ])
         trs << h(:tr, [
-          h(:td, 'Shares'),
+          h(:td, t('Shares')),
           h('td.right', td_cert_props, (@game.all_corporations.sum { |c| c.minor? ? 0 : num_shares_of(@player, c) }).to_s),
         ])
         if @game.respond_to?(:player_card_rows)
@@ -204,7 +207,7 @@ module View
 
       def render_priority_deal(priority_props)
         h(:tr, [
-          h('td.center.italic', priority_props, 'Priority Deal'),
+          h('td.center.italic', priority_props, t('Priority Deal')),
         ])
       end
 
@@ -212,7 +215,7 @@ module View
         position = @game.next_sr_position(@player) + 1
 
         h(:tr, [
-          h(:td, 'Next SR'),
+          h(:td, t('Next SR')),
           h('td.right', position == 1 ? priority_props : nil, ordinal(position)),
         ])
       end

@@ -1,11 +1,14 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     module Round
       class Bid < Snabberb::Component
+        include Lib::I18n
+
         include Actionable
         needs :entity
         needs :biddable
@@ -38,7 +41,7 @@ module View
             ))
           end
 
-          bid_button = h(:button, { on: { click: place_bid } }, 'Place Bid')
+          bid_button = h(:button, { on: { click: place_bid } }, t('Place Bid'))
           children << h(:div, [price_input, bid_button])
 
           h('div.center', children)

@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 require 'view/game/corporation'
 require 'view/game/sell_shares'
@@ -9,6 +10,8 @@ module View
   module Game
     module Round
       class Merger < Snabberb::Component
+        include Lib::I18n
+
         include Actionable
         needs :selected_corporation, default: nil, store: true
         needs :show_other_players, default: nil, store: true
@@ -214,7 +217,7 @@ module View
               attrs: { disabled: !merge_allowed?(corporation, @selected_corporation) },
               on: { click: merge },
             },
-            @step.merge_name(@selected_corporation))
+            t(@step.merge_name(@selected_corporation)))
         end
 
         def render_exchange(corporation)

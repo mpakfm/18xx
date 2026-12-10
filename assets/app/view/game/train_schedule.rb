@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 
 module View
   module Game
     class TrainSchedule < Snabberb::Component
+      include Lib::I18n
+
       include Lib::Settings
 
       needs :game
@@ -51,14 +54,14 @@ module View
 
         rust_schedule, obsolete_schedule = rust_obsolete_schedule
         trs = if @game.depot.upcoming.empty?
-                'No Upcoming Trains'
+                t('No Upcoming Trains')
               else
                 @game.depot.upcoming.reject(&:reserved).group_by(&:name).map do |name, trains|
                   events = []
                   events << h('div.left', "obsoletes #{obsolete_schedule[name].join(', ')}") unless obsolete_schedule[name].empty?
                   events << h('div.left', "rusts #{rust_schedule[name].join(', ')}") unless rust_schedule[name].empty?
 
-                  count_str = trains.first.unlimited ? 'Unlimited' : "×#{trains.size}"
+                  count_str = trains.first.unlimited ? t('Unlimited') : "×#{trains.size}"
 
                   tds = [h(:td, @game.info_train_name(trains.first)),
                          h("td#{price_str_class}", @game.info_train_price(trains.first)),
@@ -70,7 +73,7 @@ module View
               end
 
         h('div#upcoming_trains.card', [
-          h('div.title', title_props, 'Upcoming Trains'),
+          h('div.title', title_props, t('Upcoming Trains')),
           h(:div, body_props, [
             h(:table, [h(:tbody, trs)]),
           ]),

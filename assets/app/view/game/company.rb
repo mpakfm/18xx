@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'lib/settings'
 require 'lib/truncate'
 require 'view/game/actionable'
@@ -8,6 +9,7 @@ require 'view/game/alternate_companies'
 module View
   module Game
     class Company < Snabberb::Component
+      include Lib::I18n
       include Actionable
       include Lib::Settings
       include AlternateCompanies
@@ -78,7 +80,7 @@ module View
           end
 
         h(:div, { style: { clear: 'both' } }, [
-           h(:label, 'Bidders:'),
+           h(:label, t('Bidders:')),
            h(:table, table_props, [
              h(:tbody, [
                *rows,
@@ -160,21 +162,21 @@ module View
           company_name_str += @company.name
 
           children = [
-            h(:div, { style: header_style }, @game.company_header(@company)),
+            h(:div, { style: header_style }, t(@game.company_header(@company))),
             h(:div, company_name_str),
             h(:div, { style: description_style }, @company.desc),
           ]
           company_value = @game.company_value(@company)
-          children << h(:div, { style: value_style }, "Value: #{@game.format_currency(company_value)}") if company_value
-          children << h(:div, { style: revenue_style }, "Revenue: #{revenue_str}") if @company.revenue
+          children << h(:div, { style: value_style }, "#{t('Value')}: #{@game.format_currency(company_value)}") if company_value
+          children << h(:div, { style: revenue_style }, "#{t('Revenue')}: #{revenue_str}") if @company.revenue
           unless @company.discount.zero?
-            children << h(:div, { style: { float: 'center' } }, "Price: #{@game.format_currency(@company.min_bid)}")
+            children << h(:div, { style: { float: 'center' } }, "#{t('Price')}: #{@game.format_currency(@company.min_bid)}")
           end
           children << render_bidders if @bids && !@bids.empty?
 
           if @company.owner && @game.show_company_owners?
             children << h('div.nowrap', { style: bidders_style },
-                          "Owner: #{@company.owner.name}")
+                          "#{t('Owner')}: #{@company.owner.name}")
           end
           if @game.company_status_str(@company)
             status_style = {
