@@ -2,11 +2,14 @@
 
 require_relative '../g_1822/game'
 require_relative 'entities'
+require_relative 'graph'
 require_relative 'map'
 require_relative 'meta'
 require_relative 'round/industry_auction'
 require_relative 'round/stock'
 require_relative 'step/buy_train'
+require_relative 'step/dividend'
+require_relative 'step/track'
 require_relative 'step/first_turn_housekeeping'
 require_relative 'step/industry_auction'
 require_relative 'step/minor_acquisition'
@@ -53,6 +56,12 @@ module Engine
         INDUSTRY_BID_INCREMENT = 5
         INDUSTRY_PAR_PRICE = 30
         INDUSTRY_FLOAT_CASH = 60
+
+        INDUSTRY_UPGRADES = {
+          yellow: [50, 'WA1', 'WA7'],
+          green: [100, 'WA3', 'WA9'],
+          brown: [150, 'WA5', 'WA10'],
+        }.freeze
 
         STOCKMARKET_COLORS = Base::STOCKMARKET_COLORS.merge(
           par_1: :blue,
@@ -274,16 +283,77 @@ module Engine
             G1822::Step::SpecialChoose,
             G1822::Step::SpecialTrack,
             G1822::Step::SpecialToken,
-            G1822::Step::Track,
+            G1887::Step::Track,
             G1822::Step::DestinationToken,
             G1822::Step::Token,
             G1822::Step::Route,
-            G1822::Step::Dividend,
+            G1887::Step::Dividend,
             G1887::Step::BuyTrain,
             G1887::Step::MinorAcquisition,
             G1822::Step::PendingToken,
             G1822::Step::IssueShares,
           ], round_num: round_num)
+        end
+
+        def init_graph
+          G1887::Graph.new(self)
+        end
+
+        def route_trains(entity)
+          industry?(entity) ? [] : super
+        end
+
+        def industry_upgrades(entity)
+          color = hex_by_id(entity.coordinates).tile.color
+          @phase.tiles.select do |target|
+            INDUSTRY_UPGRADES.key?(target) && Engine::Tile::COLORS.index(target) > Engine::Tile::COLORS.index(color)
+          end
+        end
+
+        def upgrade_industry!(entity, colors)
+          hex = hex_by_id(entity.coordinates)
+          colors.each do |color|
+            cost, mill, orchard = INDUSTRY_UPGRADES.fetch(color)
+            tile = @tiles.find { |t| t.name == (lumber?(entity) ? mill : orchard) }
+            old = hex.tile
+            raise GameError, "No #{color} industry tiles remain" unless tile
+
+            rotation = Engine::Tile::ALL_EDGES.find do |r|
+              tile.rotate!(r)
+              tile.exits.sort == old.exits.sort
+            end
+            raise GameError, "No matching #{color} industry tile for #{hex.id}" unless rotation
+
+            entity.spend(cost, @bank)
+            update_tile_lists(tile, old)
+            hex.lay(tile)
+            @log << "#{entity.id} upgrades #{hex.location_name} (#{hex.id}) to #{color} for #{format_currency(cost)}"
+            pay_lumber_bonus(entity) if color == :yellow
+          end
+          clear_graph
+        end
+
+        def pay_lumber_bonus(entity)
+          return unless lumber?(entity)
+
+          @bank.spend(10, entity.owner)
+          @log << "#{entity.owner.name} receives $10 from the bank for #{entity.id}'s yellow tile"
+        end
+
+        def industry_revenue(entity)
+          home = hex_by_id(entity.coordinates).tile
+          return 0 unless home.color == @phase.tiles.last
+
+          # Walk track only. Continuing the walk from a revenue node would
+          # wrongly count cities beyond the nearest city or another industry.
+          cities = []
+          home.towns.first.paths.each do |start|
+            start.walk { |path| cities.concat(path.nodes.select(&:city?)) }
+          end
+          best = cities.map do |city|
+            city.revenue[@phase.tiles.reverse.find { |color| city.revenue[color] }] || 0
+          end.max
+          20 + (best || 0)
         end
 
         def must_buy_train?(entity)
