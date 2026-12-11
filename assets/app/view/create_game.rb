@@ -274,9 +274,9 @@ module View
         if o_r[:players] == [1]
           parenthetical = 'solo'
         elsif o_r[:players]&.one?
-          parenthetical = "#{o_r[:players].min} players"
+          parenthetical = t('%{range} players', range: o_r[:players].min)
         elsif o_r[:players]
-          parenthetical = "#{o_r[:players].min}-#{o_r[:players].max} players"
+          parenthetical = t('%{range} players', range: "#{o_r[:players].min}-#{o_r[:players].max}")
         end
         if o_r[:designer]
           parenthetical += ' ' if parenthetical != ''

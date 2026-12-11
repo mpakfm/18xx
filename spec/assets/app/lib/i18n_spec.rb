@@ -165,6 +165,76 @@ describe Lib::I18n do
     end
   end
 
+  context 'with the base 1846 game' do
+    before { view.game = Engine::Game::G1846::Game.allocate }
+
+    it 'localizes every private in both editions while preserving the original card' do
+      Engine::Game::G1846::Entities::COMPANIES.each do |data|
+        card = Engine::Company.new(**data)
+        view.store[:ui_language] = 'ru'
+        expect(view.company_description(card)).to match(/[а-яё]/i), card.id
+        view.store[:ui_language] = 'en'
+        expect(view.company_description(card)).to eq(data[:desc])
+        expect(view.company_display_name(card)).to eq(data[:name])
+      end
+    end
+
+    it 'translates every numbered pass card without changing the engine choice' do
+      game = Engine::Game::G1846::Game.new(%w[A B C D E], seed: 1)
+      passes = game.companies.select { |company| company.id.start_with?('Pass (') }
+      expect(passes.size).to eq(5)
+      passes.each do |card|
+        expect(view.company_display_name(card)).to eq(card.id.sub('Pass', 'Пас'))
+        expect(view.company_description(card)).to include('пропустить покупку')
+        expect(card.name).to eq(card.id)
+      end
+    end
+
+    it 'keeps both setup options and their conflict scoped to 1846' do
+      meta = Engine::Game::G1846::Meta
+      view.game = nil
+      meta::OPTIONAL_RULES.each do |rule|
+        rule.values_at(:short_name, :desc).each { |text| expect(view.step_label(text, title: '1846')).to match(/[а-яё]/i) }
+      end
+      error = meta.check_options(%i[first_ed second_ed_co], 3, 5)[:error]
+      expect(view.step_label(error, title: '1846')).to include('один из двух')
+      expect(view.step_label(error, title: '1830')).to eq(error)
+    end
+
+    it 'preserves player names and handles both or just one remaining steamboat assignment' do
+      help = 'Cash may assign Steamboat Company to a new '
+      expect(view.step_label("#{help}hex and/or corporation or minor.")).to include('Cash', 'порт', 'дорогу', 'или оба')
+      expect(view.step_label("#{help}hex.")).to include('Cash может выбрать другой порт')
+      expect(view.step_label("#{help}corporation or minor.")).to include('Cash может выбрать другую дорогу')
+      expect(view.step_label(' Currently assigned to D14 and MS.')).to eq('Текущее назначение — D14 и MS.')
+    end
+
+    it 'translates all corporation abilities, including station prices, with or without a reservation' do
+      Engine::Game::G1846::Entities::CORPORATIONS.flat_map { |data| data[:abilities] || [] }.each do |ability|
+        next unless ability[:description]
+
+        [ability[:description], ability[:description].delete_prefix('Reserved '), ability[:desc_detail]].each do |text|
+          label = view.step_label(text)
+          expect(label).to match(/[а-яё]/i), text
+          expect(label.scan(/\$\d+/)).to eq(text.scan(/\$\d+/)), text
+        end
+      end
+    end
+
+    it 'preserves the path, bonus order, N/M trains and stock price thresholds' do
+      original = 'D6-(C5)-I1 + Boomtown + Meat-Packing + Port + E/W + Mail Contract'
+      expect(view.step_label(original)).to eq('D6-(C5)-I1 + Boomtown (+$20) + мясокомбинат + порт + восток–запад + почтовый контракт')
+      train = Struct.new(:name, :owner).new('3/5', Struct.new(:name).new('GT'))
+      help = view.game.train_help(nil, [train], []).map { |text| view.step_label(text) }
+      expect(help.first).to include('3/5', 'M остановок', 'N остановок')
+      expect(help[1]).to include('N оплачиваемых остановок', 'GT')
+      expect(help.last).to include('восточный', 'западный')
+      view.game.price_movement_chart.drop(1).each { |row| expect(view.step_label(row.first)).to match(/[а-яё]/i) }
+      view.store[:ui_language] = 'en'
+      expect(view.step_label(original)).to eq(original)
+    end
+  end
+
   context 'with the base 1849 game' do
     let(:game) { Engine::Game::G1849::Game.new(%w[A B C], seed: 27939) }
 

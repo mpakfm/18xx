@@ -7,6 +7,7 @@ require 'lib/i18n/ru'
 require 'lib/i18n/ru_18_usa'
 require 'lib/i18n/ru_1822_pnw'
 require 'lib/i18n/ru_1862'
+require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
 
 module Lib
@@ -15,6 +16,7 @@ module Lib
       '18USA' => Ru18USA,
       '1822PNW' => Ru1822PNW,
       '1862' => Ru1862,
+      '1846' => Ru1846,
       '1849' => Ru1849,
     }.freeze
 

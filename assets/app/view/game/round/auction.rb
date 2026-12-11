@@ -91,7 +91,7 @@ module View
 
           toggle = lambda do
             if @block_show
-              store(:flash_opts, 'Enter master mode to reveal other hand. Use this feature fairly.')
+              store(:flash_opts, t('Enter master mode to reveal other hand. Use this feature fairly.'))
             else
               store(:hidden, !@hidden)
             end
@@ -107,7 +107,7 @@ module View
             on: { click: toggle },
           }
 
-          h(:button, props, "#{hidden? ? 'Show' : 'Hide'} #{@step.visible? ? 'Player' : 'Companies'}")
+          h(:button, props, t("#{hidden? ? 'Show' : 'Hide'} #{@step.visible? ? 'Player' : 'Companies'}"))
         end
 
         def render_confirm_selections
@@ -188,7 +188,7 @@ module View
 
           buy_str = @step.respond_to?(:buy_str) ? @step.buy_str(company) : 'Buy'
           return [h(:button, { on: { click: -> { buy(company) } } }, step_label(buy_str))] if @step.may_purchase?(company)
-          return [h(:button, { on: { click: -> { choose } } }, 'Choose')] if @step.may_choose?(company)
+          return [h(:button, { on: { click: -> { choose } } }, t('Choose'))] if @step.may_choose?(company)
 
           input = h(:input, style: { marginRight: '1rem' }, props: {
                       value: @step.min_bid(company),
@@ -318,7 +318,7 @@ module View
         def render_minor_choose(minor)
           return [] unless @step.may_choose?(minor)
 
-          [h(:button, { on: { click: -> { choose_minor(minor) } } }, 'Choose')]
+          [h(:button, { on: { click: -> { choose_minor(minor) } } }, t('Choose'))]
         end
 
         def render_minor_place_bid(minor)
@@ -423,7 +423,7 @@ module View
             store(:selected_corporation, nil, skip: true)
           end
 
-          corp_actions = [h(:button, { on: { click: choose } }, 'Choose')]
+          corp_actions = [h(:button, { on: { click: choose } }, t('Choose'))]
 
           h(:div, { style: { textAlign: 'center', margin: '1rem' } }, corp_actions)
         end

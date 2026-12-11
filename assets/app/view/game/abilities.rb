@@ -42,11 +42,11 @@ module View
           end
 
           props = {
-            attrs: { title: "#{@show_other_abilities ? 'Hide' : 'Show'} companies of other players" },
+            attrs: { title: t(@show_other_abilities ? 'Hide companies of other players' : 'Show companies of other players') },
             style: { width: '7.3rem', margin: '0 0 0 0.5rem' },
             on: { click: toggle_show },
           }
-          children << h(:button, props, "#{@show_other_abilities ? 'Hide' : 'Show'} Others")
+          children << h(:button, props, t(@show_other_abilities ? 'Hide Others' : 'Show Others'))
           children << h(:div, render_companies(others)) if @show_other_abilities
         end
 
@@ -236,7 +236,7 @@ module View
 
         h(:div, {}, [
             h(:br),
-            h('h4.inline', {}, 'Combine with:'),
+            h('h4.inline', {}, t('Combine with:')),
             *rendered_combos,
           ])
       end
