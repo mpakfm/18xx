@@ -39,6 +39,16 @@ describe Lib::I18n do
     end
   end
 
+  it 'uses the 18USA map names for potential metropolises, the Great Northern route and the Denver tile' do
+    game = Engine::Game::G18USA::Game
+    view.game = game.allocate
+    { 'P10' => %w[H22 D20 E11 H14 G3 I19], 'P17' => %w[B2 B14 B8 D20] }.each do |id, hexes|
+      card = Engine::Company.new(**game::COMPANIES.find { |company| company[:sym] == id })
+      expect(view.company_description(card)).to include(*game::LOCATION_NAMES.fetch_values(*hexes))
+    end
+    expect(view.step_label('Choose Denver track orientation')).to include(game::LOCATION_NAMES.fetch('E11'))
+  end
+
   it 'retains the original descriptions in English and in other titles with the same private ID' do
     card = Engine::Company.new(sym: 'P1', name: 'One', value: 30, desc: 'Original card')
     view.game = Engine::Game::G1830::Game.allocate
@@ -230,6 +240,17 @@ describe Lib::I18n do
       end
     end
 
+    it 'pairs each port with its map label and coordinates on the Steamboat card' do
+      game = Engine::Game::G1846::Game
+      data = game::COMPANIES.find { |company| company[:sym] == 'SC' }
+      text = view.company_description(Engine::Company.new(**data))
+      data[:abilities].find { |ability| ability[:type] == 'assign_hexes' }[:hexes].each do |hex|
+        expect(text).to include("#{game::LOCATION_NAMES.fetch(hex)} (#{hex})")
+      end
+      detail = game::CORPORATIONS.find { |corp| corp[:sym] == 'PRR' }[:abilities].first[:desc_detail]
+      expect(view.step_label(detail)).to include("#{game::LOCATION_NAMES.fetch('E11')} (E11)")
+    end
+
     it 'translates every numbered pass card without changing the engine choice' do
       game = Engine::Game::G1846::Game.new(%w[A B C D E], seed: 1)
       passes = game.companies.select { |company| company.id.start_with?('Pass (') }
@@ -314,6 +335,8 @@ describe Lib::I18n do
     it 'localizes all optional rules and explains both prerequisites for Electric Dreams' do
       view.game = nil
       meta = Engine::Game::G1849::Meta
+      electric = meta::OPTIONAL_RULES.find { |rule| rule[:sym] == :electric_dreams }
+      expect(view.step_label(electric.fetch(:desc), title: '1849')).to include(*game.class::LOCATION_NAMES.fetch_values('B14', 'C5', 'H12', 'M13'))
       meta::OPTIONAL_RULES.each do |rule|
         rule.values_at(:short_name, :desc).each { |text| expect(view.step_label(text, title: '1849')).to match(/[а-яё]/i) }
       end
@@ -332,7 +355,7 @@ describe Lib::I18n do
         expect(view.step_label(text)).to match(/[а-яё]/i), text
       end
       earthquake = advanced.class::EVENTS_TEXT.fetch(:earthquake).last
-      expect(view.step_label(earthquake)).to include('B14', 'жёлтому', 'после следующего фондового раунда')
+      expect(view.step_label(earthquake)).to include("#{advanced.class::LOCATION_NAMES.fetch('B14')} (B14)", 'жёлтому', 'после следующего фондового раунда')
     end
 
     it 'preserves the engine choices for every E-token price and the two different financial decisions' do
