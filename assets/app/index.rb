@@ -11,7 +11,7 @@ class Index < Snabberb::Layout
       h(:head, [
         h(:meta, props: { charset: 'utf-8' }),
         h(:meta, props: view_port),
-        h(:title, '18xx.Games'),
+        h(:title, '1887'),
         # rubocop:disable Layout/LineLength
         h(:link, attrs: { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css' }),
         h(:link, attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap' }),
@@ -23,6 +23,7 @@ class Index < Snabberb::Layout
 
         h(:link, attrs: { rel: 'mask-icon', href: '/images/mask.svg', color: '#f0e68c' }),
         h(:link, attrs: { rel: 'manifest', href: '/site.webmanifest' }),
+        h(:meta, attrs: { name: 'apple-mobile-web-app-title', content: '1887' }),
         # Microsoft tiles
         h(:meta, attrs: { rel: 'msapplication-TileColor', content: '#da532c' }),
         h(:meta, attrs: { id: 'theme_color', rel: 'theme-color', name: 'theme-color', content: '#ffffff' }),

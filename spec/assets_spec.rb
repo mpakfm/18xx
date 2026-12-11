@@ -269,7 +269,7 @@ describe 'Assets' do
 
   describe '#html' do
     it 'renders logged out' do
-      expect(render).to include('18xx.Games')
+      expect(render).to include('title="1887"')
     end
 
     it 'renders home logged in' do

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" height="198" width="171.473"><path fill-rule="evenodd" d="M7.982-1.196l7.982 4.608v9.217l-7.982 4.609L0 12.629V3.412z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 208">
+  <mask id="letters">
+    <rect width="208" height="208" fill="white"/>
+    <path fill="none" stroke="black" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+          d="M50 135V74h20c13 0 21 6 21 17s-8 17-21 17H50m24-1 22 28m17-61v39c0 15 8 23 22 23s22-8 22-23V74"/>
+  </mask>
+  <path mask="url(#letters)" d="M104 0l90 52v104l-90 52-90-52V52z"/>
+</svg>

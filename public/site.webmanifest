@@ -1,6 +1,9 @@
 {
-    "name": "18xx.games",
-    "short_name": "18xx.games",
+    "name": "1887",
+    "short_name": "1887",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
     "icons": [
         {
             "src": "/images/android-chrome-192x192.png",

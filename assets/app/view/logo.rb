@@ -17,7 +17,7 @@ module View
         },
       }
       a_props = {
-        attrs: { href: '/', title: '18xx.Games' },
+        attrs: { href: '/', title: '1887' },
         style: {
           color: 'currentColor',
           fontWeight: 'bold',
