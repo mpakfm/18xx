@@ -187,7 +187,7 @@ module View
           return [] if @step.auctioneer? && @step.max_bid(@current_entity, company) < @step.min_bid(company)
 
           buy_str = @step.respond_to?(:buy_str) ? @step.buy_str(company) : 'Buy'
-          return [h(:button, { on: { click: -> { buy(company) } } }, buy_str)] if @step.may_purchase?(company)
+          return [h(:button, { on: { click: -> { buy(company) } } }, step_label(buy_str))] if @step.may_purchase?(company)
           return [h(:button, { on: { click: -> { choose } } }, 'Choose')] if @step.may_choose?(company)
 
           input = h(:input, style: { marginRight: '1rem' }, props: {
@@ -208,7 +208,7 @@ module View
               end
             else
               bid_str = @step.respond_to?(:bid_str) ? @step.bid_str(company) : 'Place Bid'
-              buttons << h(:button, { on: { click: -> { create_bid(company, input) } } }, bid_str)
+              buttons << h(:button, { on: { click: -> { create_bid(company, input) } } }, step_label(bid_str))
             end
           end
           buttons.concat(render_move_bid_buttons(company, input))

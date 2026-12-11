@@ -68,7 +68,7 @@ module View
           on: { click: resign },
         }
 
-        h(:button, props, 'Declare Bankruptcy')
+        h(:button, props, t('Declare Bankruptcy'))
       end
 
       def render_bankruptcy_option(option)

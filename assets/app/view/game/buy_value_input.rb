@@ -64,7 +64,7 @@ module View
 
         h(:div, props, [
           input,
-          h(:button, { on: { click: buy_click } }, 'Buy'),
+          h(:button, { on: { click: buy_click } }, t('Buy')),
         ])
       end
     end

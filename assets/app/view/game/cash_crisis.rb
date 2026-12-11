@@ -16,7 +16,8 @@ module View
         children = []
         funds_required = @game.round.active_step.needed_cash(entity)
         children << h('div.margined',
-                      "#{entity.name} owes the bank #{@game.format_currency(funds_required)} and must raise cash if possible.")
+                      t('%{name} owes the bank %{cash} and must raise cash if possible.',
+                        name: entity.name, cash: @game.format_currency(funds_required)))
 
         if entity.player?
           children.concat(render_emergency_money_raising(entity))
@@ -44,7 +45,7 @@ module View
           issue_verb = step.respond_to?(:issue_verb) ? step.issue_verb(entity) : 'issue'
           issuable_cash = step.respond_to?(:issuable_cash) ? step.issuable_cash(entity) : bundle.price
           children << h('div.margined',
-                        "#{entity.name} can #{issue_verb} shares to raise up to #{@game.format_currency(issuable_cash)}.")
+                        step_label("#{entity.name} can #{issue_verb} shares to raise up to #{@game.format_currency(issuable_cash)}."))
         end
         if actions.include?('take_loan')
           num_loans = @game.num_emergency_loans(entity, funds_required)
@@ -54,10 +55,11 @@ module View
         if president_may_contribute?(entity)
           owner_funds = step.respond_to?(:owner_funds) ? step.owner_funds(entity) : funds_required
           children << h('div.margined',
-                        "#{owner.name} must contribute #{@game.format_currency(owner_funds)} to payoff #{entity.name}'s debt.")
-          children << h('div.margined', "#{owner.name} has #{@game.format_currency(owner.cash)} in cash.")
+                        t("%{name} must contribute %{cash} to payoff %{company}'s debt.",
+                          name: owner.name, cash: @game.format_currency(owner_funds), company: entity.name))
+          children << h('div.margined', t('%{name} has %{cash} in cash.', name: owner.name, cash: @game.format_currency(owner.cash)))
           cash_in_stocks = @game.liquidity(owner, emergency: true) - owner.cash
-          children << h('div.margined', "#{owner.name} has #{@game.format_currency(cash_in_stocks)} in sellable shares.")
+          children << h('div.margined', t('%{name} has %{cash} in sellable shares.', name: owner.name, cash: @game.format_currency(cash_in_stocks)))
 
           children << h(IssueShares, entity: entity) if actions.include?('sell_shares')
           children << h(Loans, corporation: entity) if actions.include?('take_loan')
@@ -77,7 +79,7 @@ module View
         contribute_cash = lambda do
           process_action(Engine::Action::PayoffDebt.new(entity))
         end
-        h(:button, { on: { click: contribute_cash } }, 'Contribute Cash')
+        h(:button, { on: { click: contribute_cash } }, t('Contribute Cash'))
       end
     end
   end

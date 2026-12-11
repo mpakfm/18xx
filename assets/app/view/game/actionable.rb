@@ -55,7 +55,11 @@ module View
         opts = {
           color: :yellow,
           click: log_and_click,
-          message: "Click confirm if #{consenters_str} has already consented to this action.",
+          message: if consenters.size > 1
+                     t('Click confirm if one of %{names} has already consented to this action.', names: names)
+                   else
+                     t('Click confirm if %{name} has already consented to this action.', name: names)
+                   end,
         }
         store(:confirm_opts, opts, skip: false)
       end

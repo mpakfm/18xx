@@ -16,10 +16,10 @@ module View
 
           children = []
 
-          children << h(:h3, 'Select token on map to purchase')
+          children << h(:h3, t('Select token on map to purchase'))
 
-          corp_name = '<select token>'
-          hexid = '<select token>'
+          corp_name = t('<select token>')
+          hexid = t('<select token>')
           corp_name = @selected_token.corporation.name if @selected_token
           hexid = @selected_token.city.hex.id if @selected_token
 
@@ -31,11 +31,11 @@ module View
           children << h(:table, [
             h(:tbody, [
               h(:tr, [
-                h(:td, ['Corporation:']),
+                h(:td, [t('Corporation:')]),
                 h(:td, [corp_name]),
               ]),
               h(:tr, [
-                h(:td, ['Hex:']),
+                h(:td, [t('Hex:')]),
                 h(:td, [hexid]),
               ]),
             ]),
@@ -78,11 +78,11 @@ module View
             },
             on: { click: button_click },
           }
-          buy_button = h(:button, button_props, 'Buy Token')
+          buy_button = h(:button, button_props, t('Buy Token'))
 
-          children << h('div.center', ['Price: ', price_input, buy_button])
+          children << h('div.center', [t('Price: '), price_input, buy_button])
 
-          children << h(:h3, 'WARNING! token owned by a different player. Ask for permission to purchase.') if other_owner
+          children << h(:h3, t('WARNING! token owned by a different player. Ask for permission to purchase.')) if other_owner
 
           h(:div, children)
         end

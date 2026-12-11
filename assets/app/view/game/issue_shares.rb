@@ -56,7 +56,7 @@ module View
         return '' if shares.empty?
 
         h(:div, [
-          h('div.inline-block.margined', description),
+          h('div.inline-block.margined', step_label(description)),
           h('div.inline-block', shares),
         ])
       end

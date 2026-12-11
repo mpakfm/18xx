@@ -69,6 +69,29 @@ module Lib
       'Review' => 'Посмотреть',
       'Leave' => 'Выйти',
       'Delete' => 'Удалить',
+      'Select token on map to purchase' => 'Выберите на карте станцию для покупки',
+      '<select token>' => 'Выберите станцию',
+      'Corporation:' => 'Компания:',
+      'Hex:' => 'Гекс:',
+      'Price: ' => 'Цена: ',
+      'Buy Token' => 'Купить станцию',
+      'WARNING! token owned by a different player. Ask for permission to purchase.' =>
+        'Этой станцией управляет другой игрок. Получите его согласие на покупку.',
+      'Click confirm if %{name} has already consented to this action.' =>
+        'Подтвердите действие, если игрок %{name} дал согласие.',
+      'Click confirm if one of %{names} has already consented to this action.' =>
+        'Подтвердите действие, если кто-либо из этих игроков дал согласие: %{names}.',
+      'Issue' => 'Выпуск акций',
+      'Redeem' => 'Выкуп акций',
+      'Emergency Issue' => 'Экстренный выпуск акций',
+      'Assign to %{company}' => 'Назначить компании %{company}',
+      'Contribute Cash' => 'Внести личные деньги',
+      '%{name} owes the bank %{cash} and must raise cash if possible.' =>
+        'Долг перед банком у %{name} составляет %{cash}. Нужно собрать эту сумму, если возможно.',
+      "%{name} must contribute %{cash} to payoff %{company}'s debt." =>
+        'Игрок %{name} должен внести %{cash} для погашения долга компании %{company}.',
+      '%{name} has %{cash} in cash.' => 'Деньги игрока %{name}: %{cash}.',
+      '%{name} has %{cash} in sellable shares.' => 'Игрок %{name} может получить %{cash} от продажи акций.',
       'Confirm' => 'Подтвердить',
       'Start' => 'Начать',
       'Invite' => 'Пригласить',

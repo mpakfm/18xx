@@ -61,11 +61,11 @@ module View
         if hidden_companies
           companies_to_buy << h('button.no_margin',
                                 { on: { click: -> { store(:show_other_players, true) } }, **button_props },
-                                'Show companies from other players')
+                                t('Show companies from other players'))
         elsif @show_other_players
           companies_to_buy << h('button.no_margin',
                                 { on: { click: -> { store(:show_other_players, false) } }, **button_props },
-                                'Hide companies from other players')
+                                t('Hide companies from other players'))
         end
         companies_to_buy.compact
       end

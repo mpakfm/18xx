@@ -112,7 +112,7 @@ module View
           click = lambda do
             process_action(Engine::Action::Assign.new(@selected_company, target: corp))
           end
-          h(:button, { on: { click: click } }, "Assign to #{corp.name}")
+          h(:button, { on: { click: click } }, t('Assign to %{company}', company: corp.name))
         end
         h(:div, buttons)
       end

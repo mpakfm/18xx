@@ -27,7 +27,7 @@ module View
                 end,
               },
             },
-            t(payoff_loan_text),)
+            step_label(payoff_loan_text),)
         end
 
         if actions.include?('take_loan')
@@ -39,7 +39,7 @@ module View
                                    end,
                           },
                         },
-                        t(take_loan_text),)
+                        step_label(take_loan_text),)
         end
 
         h(:div, children)

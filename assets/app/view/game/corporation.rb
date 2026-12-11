@@ -647,7 +647,7 @@ module View
 
         [
           h('tr.ipo', loan_props, [
-            h('td.right', t(@game.corp_loans_text)),
+            h('td.right', step_label(@game.corp_loans_text)),
             h('td.padded_number', "#{@corporation.loans.size}/"\
                                   "#{@game.maximum_loans(@corporation)}"),
           ]),

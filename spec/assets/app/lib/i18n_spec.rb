@@ -164,4 +164,80 @@ describe Lib::I18n do
       expect(view.step_label('G Hudson Manoeuvre')).to eq('Манёвр Джорджа Хадсона')
     end
   end
+
+  context 'with the base 1849 game' do
+    let(:game) { Engine::Game::G1849::Game.new(%w[A B C], seed: 27939) }
+
+    before { view.game = game }
+
+    it 'keeps the names and descriptions of all five Sicilian privates available in English' do
+      expect(game.companies.map(&:id)).to match_array(%w[SCE SIGI CNM SMS RSA])
+      game.companies.each do |company|
+        original = company.desc.dup
+        view.store[:ui_language] = 'ru'
+        expect(view.company_description(company)).to match(/[а-яё]/i)
+        expect(view.company_display_name(company)).to eq(company.name)
+        view.store[:ui_language] = 'en'
+        expect(view.company_description(company)).to eq(original)
+        expect(company.desc).to eq(original)
+      end
+    end
+
+    it 'includes the actual president certificate and par instruction on RSA for different draws' do
+      %w[27939 1849_game_end_bank].zip(%w[SFA RCS]).each do |fixture, corporation|
+        view.game = Engine::Game.load("public/fixtures/1849/#{fixture}.json", at_action: 0)
+        expect(view.company_description(view.game.company_by_id('RSA'))).to include("20% компании #{corporation}", 'номинал', '12H')
+      end
+    end
+
+    it 'localizes all optional rules and explains both prerequisites for Electric Dreams' do
+      view.game = nil
+      meta = Engine::Game::G1849::Meta
+      meta::OPTIONAL_RULES.each do |rule|
+        rule.values_at(:short_name, :desc).each { |text| expect(view.step_label(text, title: '1849')).to match(/[а-яё]/i) }
+      end
+      error = meta.check_options(%i[electric_dreams], 3, 5).fetch(:error)
+      expect(view.step_label(error, title: '1849')).to include('«Облигации»', '«Покупка станций»')
+      expect(view.step_label(error, title: '1846')).to eq(error)
+    end
+
+    it 'translates both lines of the events and statuses in the optional game' do
+      advanced = Engine::Game::G1849::Game.new(%w[A B C], seed: 27939, optional_rules: %i[acquiring_station_tokens bonds electric_dreams])
+      events = advanced.game_trains.flat_map { |train| Array(train[:events]).map { |event| event.fetch('type') } }.uniq
+      statuses = advanced.class::PHASES.flat_map { |phase| Array(phase[:status]) }.uniq
+      event_text = advanced.class::EVENTS_TEXT.transform_keys(&:to_s)
+      status_text = advanced.class::STATUS_TEXT.transform_keys(&:to_s)
+      (event_text.fetch_values(*events) + status_text.fetch_values(*statuses)).flatten.each do |text|
+        expect(view.step_label(text)).to match(/[а-яё]/i), text
+      end
+      earthquake = advanced.class::EVENTS_TEXT.fetch(:earthquake).last
+      expect(view.step_label(earthquake)).to include('B14', 'жёлтому', 'после следующего фондового раунда')
+    end
+
+    it 'preserves the engine choices for every E-token price and the two different financial decisions' do
+      step = Engine::Game::G1849::Step::BuyEToken.new(game, game.round)
+      [%w[12H 1100 800], %w[16H 800 550]].each do |phase, first, later|
+        allow(game.phase).to receive(:name).and_return(phase)
+        [false, true].zip([first, later]).each do |sold, price|
+          game.e_token_sold = sold
+          choice = step.choices.first.first
+          expect(view.step_label(choice)).to eq("Купить E-жетон за L.#{price}")
+          expect(choice).to eq("Buy E-Token for L.#{price}")
+        end
+      end
+      bond = Engine::Game::G1849::Step::Bond.new(game, game.round)
+      expect(view.step_label(bond.take_loan_text)).to eq('Выпустить облигацию (L.500)')
+      expect(view.step_label(bond.payoff_loan_text)).to eq('Погасить облигацию (L.500)')
+      expect(view.step_label('Take L.500 loan')).to include('личный заём L.500', 'L.750')
+      view.store[:ui_language] = 'en'
+      expect(view.step_label(bond.take_loan_text)).to eq('Issue Bond (L.500)')
+    end
+
+    it 'distinguishes the possible certificate exchanges and retains company IDs and route distances' do
+      choices = Engine::Game::G1849::Step::SwapChoice.new(game, game.round).choices
+      expect(choices.map { |choice| view.step_label(choice) }).to eq(['Два сертификата по 10%', 'Один сертификат на 20%'])
+      expect(view.step_label('IFT, AFG (cannot be started now), CTL')).to eq('IFT, AFG (пока нельзя открыть), CTL')
+      expect(view.step_label('9 is too many hex edges for 8H train')).to include('9H', '8H')
+    end
+  end
 end
