@@ -165,6 +165,57 @@ describe Lib::I18n do
     end
   end
 
+  context 'with the base 1830 game' do
+    let(:game) { Engine::Game::G1830::Game.new(%w[A B C], seed: 1) }
+
+    before { view.game = game }
+
+    it 'covers every private and preserves its map references, name and original English description' do
+      game.companies.each do |card|
+        view.store[:ui_language] = 'ru'
+        description = view.company_description(card)
+        expect(description).to match(/[а-яё]/i)
+        card.all_abilities.select { |a| a.type == :blocks_hexes }.each do |ability|
+          expect(description).to include(*ability.hexes.map(&:id))
+        end
+        expect(view.company_display_name(card)).to eq(card.name)
+        view.store[:ui_language] = 'en'
+        expect(view.company_description(card)).to eq(card.desc)
+      end
+      view.store[:ui_language] = 'ru'
+      expect(view.company_description(game.company_by_id('MH'))).to include('10%', '60%', 'IPO', 'оранжевой или коричневой')
+      expect(view.company_description(game.company_by_id('DH'))).to include('$120', 'обычную укладку')
+      expect(view.company_description(game.company_by_id('BO'))).to include('20%', 'первый поезд')
+      view.game = Engine::Game::G1846::Game.allocate
+      expect(view.company_description(game.company_by_id('MH'))).to eq(game.company_by_id('MH').desc)
+    end
+
+    it 'translates both setup options before the game exists, and the stock zones and phase changes in play' do
+      view.game = nil
+      game.class::OPTIONAL_RULES.each do |rule|
+        rule.values_at(:short_name, :desc).each do |text|
+          expect(view.step_label(text, title: '1830')).to match(/[а-яё]/i)
+          expect(view.step_label(text, title: '1846')).to eq(text)
+        end
+      end
+      view.game = game
+      game.stock_market.market.flatten.compact.flat_map(&:types).uniq.each do |type|
+        expect(view.step_label(game.class::MARKET_TEXT.fetch(type))).to match(/[а-яё]/i)
+      end
+      expect(view.step_label(game.class::STATUS_TEXT['can_buy_companies_from_other_players'].last)).to include('Со второго фондового')
+      expect(view.step_label(game.class::STATUS_TEXT['can_buy_companies'].last)).to include('от половины до двух номиналов')
+      expect(view.step_label(game.class::EVENTS_TEXT['close_companies'].last)).to include('первого поезда 5')
+      expect(view.step_label('Bank Broken : Game Ends at conclusion of OR 8.3')).to include('8.3')
+    end
+
+    it 'keeps the name of the private seller separate from translatable text' do
+      expect(view.t('Buy %{company} from %{owner}', company: 'DH', owner: 'Cash')).to eq('Купить DH у Cash')
+      expect(view.t('Buy %{company} from the market', company: 'DH')).to eq('Купить DH с рынка')
+      view.store[:ui_language] = 'en'
+      expect(view.t('Buy %{company} from %{owner}', company: 'DH', owner: 'Cash')).to eq('Buy DH from Cash')
+    end
+  end
+
   context 'with the base 1846 game' do
     before { view.game = Engine::Game::G1846::Game.allocate }
 

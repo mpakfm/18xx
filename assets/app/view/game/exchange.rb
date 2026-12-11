@@ -19,9 +19,14 @@ module View
           store(:selected_company, nil, skip: true)
         end
 
-        text = ''
-        text += "#{@game.exchange_partial_percent(share)}% of " if share.president
-        text += "#{share.corporation.name} #{share_origin} share"
+        corporation = share.corporation.name
+        origin = t(share_origin)
+        text = if share.president
+                 t('%{percent}% of %{corporation} %{origin} share', percent: @game.exchange_partial_percent(share),
+                                                                    corporation: corporation, origin: origin)
+               else
+                 t('%{corporation} %{origin} share', corporation: corporation, origin: origin, percent: share.percent)
+               end
 
         h('button.small', { on: { click: exchange } }, text)
       end
@@ -47,7 +52,7 @@ module View
         end
 
         h(:div, [
-          h('div.inline-block.margined', "Exchange #{@selected_company.name} for:"),
+          h('div.inline-block.margined', t('Exchange %{company} for:', company: company_display_name(@selected_company))),
           h('div.inline-block', children.compact),
         ])
       end

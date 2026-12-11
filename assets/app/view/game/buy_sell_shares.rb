@@ -324,7 +324,7 @@ module View
             entity: entity,
             partial_percent: @game.exchange_partial_percent(share),
             percentages_available: shares.group_by(&:percent).size,
-            prefix: "Exchange #{name} for ",
+            prefix: t('Exchange %{company} for ', company: name),
             source: source)
         end
       end

@@ -37,12 +37,16 @@ module View
             end
           end
 
+          size = show_percentage ? " #{bundle.percent}%" : ''
+          origin = @source == 'Market' ? t('Market') : @source
           text = t(@prefix.to_s)
-          text += " #{@partial_percent}% of" if @partial_percent
-          text += " #{bundle.percent}%" if show_percentage
-          text += " #{@source == 'Market' ? t('Market') : @source}"
-          text += ' Preferred' if @share.preferred
-          text += t(' Share')
+          if @partial_percent
+            template = @share.preferred ? ' %{part}% of%{size} %{origin} Preferred Share' : ' %{part}% of%{size} %{origin} Share'
+            text += t(template, part: @partial_percent, size: size, origin: origin)
+          else
+            template = @share.preferred ? '%{size} %{origin} Preferred Share' : '%{size} %{origin} Share'
+            text += t(template, size: size, origin: origin)
+          end
           text += " (#{reduced_price} + #{@swap_share.percent}% Share)" if @swap_share
           text += " (#{@game.format_currency(modified_bundle_price)})" if modified_bundle_price
           text += " for #{@purchase_for.name}" if @purchase_for
