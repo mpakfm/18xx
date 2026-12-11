@@ -66,9 +66,13 @@ module Hooks
   end
 
   def self.send(user, message)
+    deliver(user.settings['webhook_url'] || ENV['SLACK_WEBHOOK_URL'], user.settings['webhook_user_id'], message)
+  end
+
+  def self.deliver(url, user_id, message)
     return unless ENV['RACK_ENV'] == 'production'
 
-    target = safe_target(user.settings['webhook_url'] || ENV['SLACK_WEBHOOK_URL'])
+    target = safe_target(url)
     return unless target # non-https, unresolvable, or internal-facing: refuse (SSRF guard)
 
     uri, ip = target
@@ -83,7 +87,7 @@ module Hooks
         '@'
       end
 
-    message = "<#{notify_prefix}#{user.settings['webhook_user_id']}> #{message}"
+    message = "<#{notify_prefix}#{user_id}> #{message}"
 
     req.body =
       case uri.host
@@ -98,11 +102,11 @@ module Hooks
 
     # Pin the connection to the vetted IP; the hostname is still used for TLS
     # SNI/cert verification and the Host header, so this stays rebinding-safe.
-    http = Net::HTTP.new(uri.hostname, uri.port)
+    http = Net::HTTP.new(uri.hostname, uri.port, nil)
     http.ipaddr = ip
     http.use_ssl = true
     http.start do |conn|
-      conn.request(req).body
+      conn.request(req) { |response| return response.code.to_i }
     end
   end
 end

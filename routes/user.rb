@@ -44,6 +44,10 @@ class Api
 
         not_authorized! unless user
 
+        r.is 'test_notification' do
+          test_notification(r)
+        end
+
         # POST '/api/user/edit'
         r.post 'edit' do
           not_authorized! unless user
@@ -79,8 +83,6 @@ class Api
             issue_session(user)
           end
 
-          MessageBus.publish('/test_notification', user.id) if r.params['test_webhook_notification']
-
           response = { user: user.to_h(for_user: true) }
           response[:flash_opts] = { message: 'Password successfully changed', color: 'lightgreen' } if password_changed
 
@@ -110,6 +112,27 @@ class Api
         end
       end
     end
+  end
+
+  def test_notification(r)
+    user_id = r.params['webhook_user_id']
+    halt(400, 'Enter a webhook user ID without spaces.') unless user_id.is_a?(String) && /\A[^\s<>]+\z/.match?(user_id)
+
+    url = case r.params['webhook']
+          when 'custom' then r.params['webhook_url']
+          when 'slack' then ENV['SLACK_WEBHOOK_URL']
+          else halt(400, 'Select a webhook.')
+          end
+    halt(400, 'Webhook URL is missing.') unless url.is_a?(String) && !url.strip.empty?
+
+    # Match the game notification format accepted by both Telegram relay versions.
+    message = %(Test notification in 18xx "Webhook test" (Test 1)\n#{r.base_url}/)
+    code = Timeout.timeout(8) { Hooks.deliver(url.strip, user_id, message) }
+    halt(422, 'A public HTTPS webhook is required and must be reachable.') unless code
+
+    { webhook_status: code }
+  rescue Timeout::Error, SocketError, IOError, SystemCallError, OpenSSL::SSL::SSLError, Net::HTTPBadResponse
+    halt(502, 'Could not reach the webhook service.')
   end
 
   # Cloudflare Turnstile check for the unauthenticated auth endpoints, to stop

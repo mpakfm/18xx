@@ -35,6 +35,27 @@ describe Hooks do
     end
   end
 
+  describe '.deliver' do
+    it 'returns the upstream status for each attempt without sending the webhook response body to the caller' do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with('RACK_ENV').and_return('production')
+      url = 'https://example.test/notify'
+      allow(Hooks).to receive(:safe_target).with(url).and_return([URI(url), '1.1.1.1'])
+      http = instance_double(Net::HTTP)
+      expect(Net::HTTP).to receive(:new).with('example.test', 443, nil).twice.and_return(http)
+      expect(http).to receive(:ipaddr=).with('1.1.1.1').twice
+      expect(http).to receive(:use_ssl=).with(true).twice
+      allow(http).to receive(:start).and_yield(http)
+      [204, 422].each do |code|
+        expect(http).to receive(:request) do |request, &receive|
+          expect(JSON.parse(request.body)).to eq('text' => '<@123> Test')
+          receive.call(instance_double(Net::HTTPResponse, code: code.to_s))
+        end
+        expect(Hooks.deliver(url, '123', 'Test')).to eq(code)
+      end
+    end
+  end
+
   describe '.safe_target' do
     # IP-literal URLs make this deterministic: Resolv echoes the literal, no DNS.
     it 'allows an https URL whose address is public, pinning to that IP' do

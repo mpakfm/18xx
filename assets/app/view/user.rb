@@ -21,7 +21,7 @@ module View
     needs :type
     needs :notifications, store: true, default: nil
     needs :webhook, store: true, default: nil
-    needs :test_webhook_notification, store: true, default: false
+    needs :webhook_test, store: true, default: nil
 
     TILE_COLORS = Lib::Hex::COLOR.freeze
     ROUTE_COLORS = Lib::Settings::ROUTE_COLORS.freeze
@@ -243,6 +243,7 @@ module View
       end
 
       notification_change = lambda do
+        store(:webhook_test, nil, skip: true)
         store(:notifications, Native(@inputs[:notifications]).elm&.value)
       end
 
@@ -279,6 +280,7 @@ module View
       end
 
       webhook_change = lambda do
+        store(:webhook_test, nil, skip: true)
         store(:webhook, Native(@inputs[:webhook]).elm&.value)
       end
 
@@ -291,24 +293,52 @@ module View
                     on: { input: webhook_change },
                     children: webhook_options
                   )
+      clear_result = -> { store(:webhook_test, nil) if @webhook_test }
       if @webhook == :custom
         elements << render_input('Webhook URL',
                                  id: :webhook_url,
+                                 on: { input: clear_result },
                                  attrs: { value: setting_for(:webhook_url) },
                                  input_style: { width: '30rem' })
       end
       elements << render_input('Webhook User ID', id: :webhook_user_id,
+                                                  on: { input: clear_result },
                                                   attrs: { value: setting_for(:webhook_user_id) })
 
-      test_webhook_notification_change = lambda do
-        store(:test_webhook_notification, Native(@inputs[:test_webhook_notification]).elm&.checked)
-      end
-      elements << render_input('Send test notification',
-                               id: :test_webhook_notification,
-                               type: :checkbox,
-                               on: { input: test_webhook_notification_change },
-                               attrs: { checked: @test_webhook_notification })
+      elements << h(:div, { on: { keyup: ->(event) { event.JS.stopPropagation } } }, [
+        render_button('Send test', attrs: { id: 'send_webhook_test', disabled: @webhook_test&.dig(:pending) || false }) do
+          send_webhook_test
+        end,
+        h(:span, { attrs: { role: 'status' }, style: { marginLeft: '0.5rem' } }, webhook_test_status),
+      ])
       elements
+    end
+
+    def send_webhook_test
+      return if @webhook_test&.dig(:pending)
+
+      draft = { webhook: input_elm(:webhook).value, webhook_user_id: input_elm(:webhook_user_id).value }
+      draft[:webhook_url] = input_elm(:webhook_url).value if draft[:webhook] == 'custom'
+      request = { pending: true }
+      store(:webhook_test, request)
+      @connection.post('/user/test_notification', draft) do |result|
+        next unless store[:webhook_test].equal?(request)
+
+        store(:webhook_test, { code: result['webhook_status'], error: result['error'] })
+      end
+    end
+
+    def webhook_test_status
+      return '' unless @webhook_test
+      return t('Sending…') if @webhook_test[:pending]
+
+      if (code = @webhook_test[:code])
+        return t('Webhook accepted the test.') if code.between?(200, 299)
+
+        return t('Webhook returned HTTP %{code}.', code: code)
+      end
+
+      t(@webhook_test[:error] || 'Could not reach the webhook service.')
     end
 
     def render_stats(header)

@@ -3,6 +3,15 @@
 module Lib
   module I18n
     RU = {
+      'Send test' => 'Отправить тест',
+      'Sending…' => 'Отправляем…',
+      'Webhook accepted the test.' => 'Сервис принял тест.',
+      'Webhook returned HTTP %{code}.' => 'Сервис вернул HTTP %{code}.',
+      'Could not reach the webhook service.' => 'Не удалось связаться с сервисом уведомлений.',
+      'Enter a webhook user ID without spaces.' => 'Укажи ID для вебхука без пробелов.',
+      'Select a webhook.' => 'Выбери вебхук.',
+      'Webhook URL is missing.' => 'Не указан адрес вебхука.',
+      'A public HTTPS webhook is required and must be reachable.' => 'Проверь, что у вебхука доступный публичный HTTPS-адрес.',
       'Players online' => 'Игроки онлайн',
       'Checking…' => 'Проверяем…',
       'Temporarily unavailable' => 'Список временно недоступен',
