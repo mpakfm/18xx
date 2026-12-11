@@ -217,7 +217,7 @@ module View
               attrs: { disabled: !merge_allowed?(corporation, @selected_corporation) },
               on: { click: merge },
             },
-            t(@step.merge_name(@selected_corporation)))
+            step_label(@step.merge_name(@selected_corporation)))
         end
 
         def render_exchange(corporation)

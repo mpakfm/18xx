@@ -69,9 +69,9 @@ module View
         used_optional_rules = @game.meta::OPTIONAL_RULES.map do |o_r|
           next unless @game.optional_rules.include?(o_r[:sym])
 
-          desc_text = o_r[:desc] ? ": #{t(o_r[:desc])}" : ''
+          desc_text = o_r[:desc] ? ": #{step_label(o_r[:desc])}" : ''
           desc_text += o_r[:designer] ? " by #{o_r[:designer]}" : ''
-          h(:p, " * #{t(o_r[:short_name])}#{desc_text}")
+          h(:p, " * #{step_label(o_r[:short_name])}#{desc_text}")
         end.compact
         return [] if used_optional_rules.empty?
 

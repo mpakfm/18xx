@@ -29,7 +29,7 @@ module View
         current, others = companies.partition { |company| @game.current_entity.player == company.player }
 
         children = [
-          h('h3.inline', { style: { marginRight: '0.5rem' } }, 'Abilities:'),
+          h('h3.inline', { style: { marginRight: '0.5rem' } }, t('Abilities:')),
           *render_companies(current),
         ]
 
@@ -73,7 +73,7 @@ module View
           }
           props[:class] = { active: true } if @selected_company == company
 
-          company_name = company.name.truncate(company.owner.name.size < 5 ? 32 : 19)
+          company_name = company_display_name(company).truncate(company.owner.name.size < 5 ? 32 : 19)
           company_name = "[#{@game.company_size_str(company)}] #{company_name}" if @game.respond_to?(:company_size_str)
 
           owner_name = company.owner.name.truncate
@@ -181,7 +181,7 @@ module View
             },
             on: { click: click },
           }
-          h('button', props, label)
+          h('button', props, step_label(label))
         end
         h(:div, [*ability_choice_buttons])
       end
@@ -227,7 +227,7 @@ module View
             {},
             [
               (@combo_checkboxes[elm_id] = h('input', input_props)),
-              h(:label, label_props, company.name.to_s),
+              h(:label, label_props, company_display_name(company)),
             ],
           )
         end

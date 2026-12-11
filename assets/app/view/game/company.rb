@@ -159,10 +159,10 @@ module View
                         end
 
           company_name_str = @game.respond_to?(:company_size) ? "[#{@game.company_size(@company)}] " : ''
-          company_name_str += @company.name
+          company_name_str += company_display_name(@company)
 
           children = [
-            h(:div, { style: header_style }, t(@game.company_header(@company))),
+            h(:div, { style: header_style }, step_label(@game.company_header(@company))),
             h(:div, company_name_str),
             h(:div, { style: description_style }, company_description(@company)),
           ]
@@ -176,7 +176,7 @@ module View
 
           if @company.owner && @game.show_company_owners?
             children << h('div.nowrap', { style: bidders_style },
-                          "#{t('Owner')}: #{@company.owner.name}")
+                          "#{t('Owner')}: #{@company.owner == @game.bank ? t(@company.owner.name) : @company.owner.name}")
           end
           if @game.company_status_str(@company)
             status_style = {
@@ -189,7 +189,7 @@ module View
               color: color_for(:font2),
             }
             statuses = Array(@game.company_status_str(@company))
-            children << h(:div, { style: status_style }, statuses.map { |s| h(:div, s) })
+            children << h(:div, { style: status_style }, statuses.map { |s| h(:div, step_label(s)) })
           end
 
           unless @interactive
@@ -210,25 +210,29 @@ module View
 
       def render_company_on_card(company)
         title_str = @game.respond_to?(:company_size) ? "[#{@game.company_size(company)}] company: " : ''
-        title_str += company.name
+        title_str += company_display_name(company)
         company_name_str = @game.respond_to?(:company_size_str) ? "[#{@game.company_size_str(company)}] " : ''
-        company_name_str += company.name
+        company_name_str += company_display_name(company)
 
         extra = []
         if (uses = company.ability_uses)
           extra << "#{uses[0]}/#{uses[1]}"
           title_str += if uses[0].zero?
-                         ', ability already used'
+                         ", #{t('ability already used')}"
                        elsif uses[1] > 1
-                         ", #{uses[0]} ability use#{uses[0] > 1 ? 's' : ''} left"
+                         key = uses[0] == 1 ? '%{count} ability use left' : '%{count} ability uses left'
+                         ", #{t(key, count: uses[0])}"
                        else
-                         ', ability still usable'
+                         ", #{t('ability still usable')}"
                        end
         end
-        extra << " #{@game.company_status_str(company)}" if @game.company_status_str(company)
+        if (status = @game.company_status_str(company))
+          localized = russian? ? Array(status).map { |line| step_label(line) }.join(' · ') : status
+          extra << " #{localized}"
+        end
 
         name_props = {
-          attrs: { title: "#{title_str}, click to toggle description" },
+          attrs: { title: "#{title_str}, #{t('click to toggle description')}" },
           style: {
             cursor: 'pointer',
             grid: '1fr / 1fr auto',

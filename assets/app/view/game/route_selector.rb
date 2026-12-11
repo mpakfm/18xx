@@ -85,7 +85,7 @@ module View
           if (helps = @game.train_help(current_entity, trains, @routes)).any?
             h('ul',
               { style: { 'padding-left': '20px' } },
-              helps.map { |help| h('li', [h('p.small_font', help)]) })
+              helps.map { |help| h('li', [h('p.small_font', step_label(help))]) })
           end
 
         if @routes.empty? && generate_last_routes!.any?
@@ -151,7 +151,7 @@ module View
             else
               children << h('td.right.middle', td_props, revenue)
             end
-            children << h(:td, route.revenue_str)
+            children << h(:td, step_label(route.revenue_str))
           elsif !selected
             style[:border] = '1px solid'
             style[:padding] = '5px 8px'

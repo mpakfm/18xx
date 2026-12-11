@@ -254,8 +254,8 @@ module View
 
         stage_str = stage == :production ? '' : "(#{stage}) "
 
-        desc_text = variant[:desc] ? ": #{variant[:desc]}" : ''
-        label_text = "#{stage_str}#{variant[:name]}#{desc_text}"
+        desc_text = variant[:desc] ? ": #{step_label(variant[:desc], title: selected_game.title)}" : ''
+        label_text = "#{stage_str}#{step_label(variant[:name], title: selected_game.title)}#{desc_text}"
 
         h(:li, [render_input(
           label_text,
@@ -269,7 +269,7 @@ module View
       optional_rules = selected_game_or_variant::OPTIONAL_RULES.map do |o_r|
         next if o_r[:hidden]
 
-        desc_text = o_r[:desc] ? ": #{t(o_r[:desc])}" : ''
+        desc_text = o_r[:desc] ? ": #{step_label(o_r[:desc], title: selected_game_or_variant.title)}" : ''
         parenthetical = ''
         if o_r[:players] == [1]
           parenthetical = 'solo'
@@ -284,7 +284,7 @@ module View
         end
         desc_text += " (#{parenthetical})" if parenthetical != ''
 
-        label_text = "#{t(o_r[:short_name])}#{desc_text}"
+        label_text = "#{step_label(o_r[:short_name], title: selected_game_or_variant.title)}#{desc_text}"
         h(:li, [render_input(
           label_text,
           type: 'checkbox',
@@ -325,8 +325,8 @@ module View
         if (error = checked_options[:error])
           children.concat(
             [
-              h(:h4, 'Option Errors'),
-              h(:div, error),
+              h(:h4, t('Option Errors')),
+              h(:div, step_label(error, title: selected_game_or_variant.title)),
               h(:br),
             ]
           )

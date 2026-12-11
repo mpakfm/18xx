@@ -5,9 +5,20 @@
 require 'lib/storage'
 require 'lib/i18n/ru'
 require 'lib/i18n/ru_18_usa'
+require 'lib/i18n/ru_1822_pnw'
 
 module Lib
   module I18n
+    GAME_DICTIONARIES = {
+      '18USA' => Ru18USA,
+      '1822PNW' => Ru1822PNW,
+    }.freeze
+
+    def game_dictionary(title = nil)
+      title ||= @game.class.title if @game && @game.class.respond_to?(:title)
+      GAME_DICTIONARIES[title]
+    end
+
     def russian?
       store&.dig(:ui_language) == 'ru'
     end
@@ -21,10 +32,10 @@ module Lib
       text.gsub(/%\{(\w+)\}/) { values.fetch(Regexp.last_match(1).to_sym).to_s }
     end
 
-    def step_label(label)
+    def step_label(label, title: nil)
       return label unless russian? && label.is_a?(String)
 
-      localized = Ru18USA.label(label) if @game && @game.class.respond_to?(:title) && @game.class.title == '18USA'
+      localized = game_dictionary(title)&.label(label)
       return localized if localized
 
       case label
@@ -41,10 +52,15 @@ module Lib
       end
     end
 
-    def company_description(company)
-      return company.desc unless russian? && @game.class.title == '18USA'
+    def company_display_name(company)
+      dictionary = game_dictionary if russian?
+      dictionary&.respond_to?(:company_name) ? dictionary.company_name(company) : company.name
+    end
 
-      Ru18USA.description(company)
+    def company_description(company)
+      return company.desc unless russian?
+
+      game_dictionary&.description(company) || company.desc
     end
 
     def self.storage_key(user)

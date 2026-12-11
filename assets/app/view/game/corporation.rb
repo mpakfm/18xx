@@ -142,8 +142,8 @@ module View
           },
         }
 
-        children << h(:div, status_props, @game.float_str(@corporation)) if @corporation.trains.any? && !@corporation.floated?
-        children << h(:div, status_props, @game.status_str(@corporation)) if @game.status_str(@corporation)
+        children << h(:div, status_props, step_label(@game.float_str(@corporation))) if @corporation.trains.any? && !@corporation.floated?
+        children << h(:div, status_props, step_label(@game.status_str(@corporation))) if @game.status_str(@corporation)
         if @game.status_array(@corporation)
           children << h(:div, status_array_props,
                         @game.status_array(@corporation).map { |text, klass| h("div.#{klass}", item_props, text) })
@@ -294,7 +294,7 @@ module View
       def render_to_float
         props = { style: { textAlign: 'center' } }
         props[:style][:maxWidth] = '3.5rem' if @corporation.cash.positive? && @corporation.tokens.size > 3
-        h(:div, props, @game.float_str(@corporation))
+        h(:div, props, step_label(@game.float_str(@corporation)))
       end
 
       def render_trains
@@ -717,15 +717,15 @@ module View
             }
           end
 
-          children = [h('div.nowrap', ability_props, ability.description)]
+          children = [h('div.nowrap', ability_props, step_label(ability.description))]
           if ability.desc_detail
-            children << @hidden_divs["#{@corporation.name}_#{i}"] = h(:div, hidden_props, ability.desc_detail)
+            children << @hidden_divs["#{@corporation.name}_#{i}"] = h(:div, hidden_props, step_label(ability.desc_detail))
           end
           children
         end
 
         h('div.ability_table', { style: { padding: '0 0.5rem 0.2rem' } }, [
-          h('div.bold', "Abilit#{abilities.count(&:description) > 1 ? 'ies' : 'y'}"),
+          h('div.bold', t(abilities.count(&:description) > 1 ? 'Abilities' : 'Ability')),
           *ability_lines,
         ])
       end

@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class FormCorporation < Snabberb::Component
+      include Lib::I18n
       include Actionable
 
       needs :corporation
@@ -33,7 +35,7 @@ module View
 
         text = @game.form_button_text(@corporation)
 
-        h(:div, [h('button', props, text)])
+        h(:div, [h('button', props, step_label(text))])
       end
     end
   end

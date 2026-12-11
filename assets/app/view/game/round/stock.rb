@@ -322,7 +322,7 @@ module View
           when :form
             children << h(FormCorporation, corporation: corporation) if @current_actions.include?('par')
           when String
-            children << h(:div, type)
+            children << h(:div, step_label(type))
           end
           children << h(BuySellShares, corporation: corporation)
 
@@ -364,7 +364,7 @@ module View
               margin: '0.5rem 1rem 0 0',
             },
           }
-          children << h(:div, props, @step.mergeable_type(@mergeable_entity))
+          children << h(:div, props, step_label(@step.mergeable_type(@mergeable_entity)))
 
           hidden_corps = false
           @show_other_players = true if @step.show_other_players

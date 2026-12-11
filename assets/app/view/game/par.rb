@@ -67,7 +67,7 @@ module View
         end
 
         div_class = par_buttons.size < 5 ? '.inline' : ''
-        par_str = target ? "Par for #{target.name}: " : 'Par Price: '
+        par_str = target ? "Par for #{target.name}: " : t('Par Price: ')
         [h(:div, [
           h("div#{div_class}", { style: { marginTop: '0.5rem' } }, par_str),
           *par_buttons,

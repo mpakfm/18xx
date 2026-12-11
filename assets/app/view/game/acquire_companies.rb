@@ -1,11 +1,14 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
+
 require 'view/game/actionable'
 require 'view/game/company'
 
 module View
   module Game
     class AcquireCompanies < Snabberb::Component
+      include Lib::I18n
       include Actionable
       needs :show_other_players, default: nil, store: true
       needs :selected_company, default: nil, store: true
@@ -57,11 +60,11 @@ module View
         if hidden_companies
           companies_to_buy << h('button.no_margin',
                                 { on: { click: -> { store(:show_other_players, true) } }, **button_props },
-                                'Show companies from other players')
+                                t('Show companies from other players'))
         elsif @show_other_players
           companies_to_buy << h('button.no_margin',
                                 { on: { click: -> { store(:show_other_players, false) } }, **button_props },
-                                'Hide companies from other players')
+                                t('Hide companies from other players'))
         end
         companies_to_buy.compact
       end
@@ -100,7 +103,7 @@ module View
         }
 
         h(:div, props, [
-          h(:button, button_props, 'Acquire'),
+          h(:button, button_props, t('Acquire')),
         ])
       end
     end

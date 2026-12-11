@@ -328,6 +328,17 @@ module Lib
       'Show Last Route and Tile For:' => 'Последний маршрут и укладка компании',
       'Trains to Scrap' => 'Поезда на списание',
       'Pass on %{company}' => 'Пас по %{company}',
+      'Show companies from other players' => 'Показать компании других игроков',
+      'Hide companies from other players' => 'Скрыть компании других игроков',
+      'Abilities:' => 'Способности:',
+      'Ability' => 'Способность',
+      'Abilities' => 'Способности',
+      'Par Price: ' => 'Номинал: ',
+      'click to toggle description' => 'нажмите, чтобы открыть или свернуть описание',
+      'ability already used' => 'способность уже использована',
+      'ability still usable' => 'способность ещё доступна',
+      '%{count} ability use left' => 'осталось применений: %{count}',
+      '%{count} ability uses left' => 'осталось применений: %{count}',
     }.freeze
   end
 end
