@@ -430,14 +430,14 @@ module View
       description += "#{@game.class.display_title}: "
       description += "#{@game.round_phase_string.sub(/^Phase/) { t('Phase') }} - "
       name = @round.class.name.split(':').last
-      round = @game.round_description(name).sub(/\A(.+? Round)\b/) { |label| t(label) }
+      round = @game.round_description(name).sub(/\A(.+? Round)\b/) { |label| step_label(label) }
       description += round.sub(/\(of (\d+)\)/) { t('(of %{total})', total: Regexp.last_match(1)) }
-      description += @game.finished ? ' - Game Over' : " - #{step_label(@round.description)}"
+      description += @game.finished ? " - #{t('Game Over')}" : " - #{step_label(@round.description)}"
 
       if @game.manually_ended
-        description += ' - manually ended'
+        description += " - #{t('manually ended')}"
       elsif (game_end = @game.game_ending_description)
-        description += " - #{game_end}"
+        description += " - #{step_label(game_end)}" unless game_end.empty?
       end
 
       description += " - Pinned to Version: #{@pin}" if @pin

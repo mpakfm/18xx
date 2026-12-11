@@ -6,12 +6,14 @@ require 'lib/storage'
 require 'lib/i18n/ru'
 require 'lib/i18n/ru_18_usa'
 require 'lib/i18n/ru_1822_pnw'
+require 'lib/i18n/ru_1862'
 
 module Lib
   module I18n
     GAME_DICTIONARIES = {
       '18USA' => Ru18USA,
       '1822PNW' => Ru1822PNW,
+      '1862' => Ru1862,
     }.freeze
 
     def game_dictionary(title = nil)

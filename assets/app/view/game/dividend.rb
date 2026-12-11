@@ -64,7 +64,7 @@ module View
               'None'
             end
 
-          label = t(text)
+          label = step_label(text)
           if entity.loans.any? && !@game.can_pay_interest?(entity, corp_income) && @game.cannot_pay_interest_str
             label += " #{t(@game.cannot_pay_interest_str)}"
             text += " #{@game.cannot_pay_interest_str}"

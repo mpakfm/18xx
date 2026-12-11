@@ -285,7 +285,7 @@ module View
 
         event_text = events.uniq.map do |sym|
           desc = @game.class::EVENTS_TEXT[sym]
-          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, t(desc[0])), h(:td, t(desc[1]))])
+          h(:tr, [h('td.nowrap', { style: { maxWidth: '30vw' } }, step_label(desc[0])), h(:td, step_label(desc[1]))])
         end
 
         unless event_text.empty?
@@ -409,8 +409,8 @@ module View
                          end + reason_str
           end
           h(:tr, [
-            h(:td, reason_str),
-            h(:td, @game.class::GAME_END_REASONS_TIMING_TEXT[timing]),
+            h(:td, step_label(reason_str)),
+            h(:td, step_label(@game.class::GAME_END_REASONS_TIMING_TEXT[timing])),
           ])
         end
 

@@ -224,7 +224,7 @@ module View
                           h(:div, "#{@corporation.name} must buy a train from another corporation, "\
                                   'or issue shares and then buy an available train ')
                         else
-                          h(:div, "#{@corporation.name} must buy an available train")
+                          h(:div, t('%{company} must buy an available train', company: @corporation.name))
                         end
           end
 
@@ -296,7 +296,7 @@ module View
         children << h(:h3, t('Remaining Trains'))
         children << remaining_trains
 
-        children << h(:div, "#{@corporation.name} has #{available_cash_str(@corporation)}.")
+        children << h(:div, t('%{company} has %{cash}.', company: @corporation.name, cash: available_cash_str(@corporation)))
         if @step.issuable_shares(@corporation).any? &&
            (issuable_cash = @game.emergency_issuable_cash(@corporation)).positive?
           issue_verb = 'issue'
@@ -441,7 +441,7 @@ module View
           )
 
         [h(:div, ''),
-         h(:div, @step.warranty_text),
+         h(:div, step_label(@step.warranty_text)),
          h(:div, @step.warranty_cost),
          @warranty_input]
       end

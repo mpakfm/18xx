@@ -3,12 +3,15 @@
 # backtick_javascript: true
 
 require 'game_manager'
+require 'lib/i18n'
 require 'lib/params'
 require 'lib/storage'
 
 module View
   module Game
     module Actionable
+      include Lib::I18n
+
       def self.included(base)
         base.needs :game_data, default: {}, store: true
         base.needs :game, store: true
@@ -157,7 +160,7 @@ module View
       rescue StandardError => e
         LOGGER.error(e)
         clear_ui_state
-        store(:flash_opts, e.message)
+        store(:flash_opts, e.is_a?(Engine::GameError) ? step_label(e.message) : e.message)
         `setTimeout(function() { self['$store']('game', Opal.nil) }, 10)`
       end
 

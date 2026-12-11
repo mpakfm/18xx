@@ -556,7 +556,7 @@ module View
           rows = chart.map do |r|
             h(:tr, [
               h('td.padded_number', step_label(r[0])),
-              h(:td, t(r[1])),
+              h(:td, step_label(r[1])),
             ])
           end
 

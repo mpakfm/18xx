@@ -104,4 +104,64 @@ describe Lib::I18n do
       expect(view.step_label('M14-Bottom')).to eq('M14 — вниз стопки')
     end
   end
+
+  context 'with the base 1862 game' do
+    let(:game) { Engine::Game::G1862::Game.new(%w[A B C], seed: 1) }
+
+    before { view.game = game }
+
+    it 'localizes obligations for all possible railways, including ones removed during setup' do
+      cards = game.init_companies(game.players)
+      expect(cards.map(&:id)).to match_array(game.class::CORPORATIONS.map { |corp| corp[:sym] })
+      cards.each do |card|
+        name = game.class::CORPORATIONS.find { |corp| corp[:sym] == card.id }[:name]
+        expect(view.company_display_name(card)).to eq("Обязательство по #{card.id}")
+        expect(view.company_description(card)).to eq("Парламентское обязательство по запуску #{name}.")
+        expect(card.name).to eq("#{card.id} Obligation")
+        expect(card.desc).to eq("Parliamentary Obligation for #{name}")
+      end
+    end
+
+    it 'labels the real sale and redemption choices without changing their action keys' do
+      view.game = Engine::Game.load('public/fixtures/1862/46925.json', at_action: 267)
+      choices = view.game.active_step.choices
+      expect(choices.transform_values { |v| view.step_label(v) }).to eq(
+        sell: 'Продать опционную акцию 10% EUR за £75',
+        redeem: 'Выкупить опционную акцию 10% EUR за £75'
+      )
+      view.store[:ui_language] = 'en'
+      expect(view.step_label(choices[:redeem])).to eq('Redeem (buy) EUR 10% option share for £75')
+    end
+
+    it 'distinguishes the director’s option and keeps the company name and price intact' do
+      expect(view.step_label("Sell N&E option share (Director's certificate) for £120"))
+        .to eq('Продать опцион на сертификат президента N&E за £120')
+      expect(view.step_label("Redeem (buy) N&E option share (Director's certificate) for £67"))
+        .to eq('Выкупить опцион на сертификат президента N&E за £67')
+    end
+
+    it 'localizes every setup option, both parts of each phase status and the LNER event' do
+      meta = Engine::Game::G1862::Meta
+      labels = meta::OPTIONAL_RULES.flat_map { |rule| rule.values_at(:short_name, :desc) }
+      labels += game.class::PHASES.flat_map { |phase| Array(phase[:status]) }.uniq.flat_map { |s| game.class::STATUS_TEXT.fetch(s) }
+      labels += game.class::EVENTS_TEXT.fetch('lner_trigger')
+      labels.each { |label| expect(view.step_label(label, title: '1862')).to match(/[а-яё]/i), label }
+      view.game = nil
+      expect(view.step_label('Short Length', title: '1862')).to eq('Короткая партия')
+      expect(view.step_label('Short Length', title: '1830')).to eq('Short Length')
+    end
+
+    it 'shows the final operating round for each 1862 end condition' do
+      expect(view.step_label('Bank Broken : Game Ends at conclusion of OR 5.3')).to include('банке', '5.3')
+      expect(view.step_label('Company hit max stock value : Game Ends at conclusion of this OR (6.2)')).to include('Курс', '6.2')
+      expect(view.step_label(' : Game Ends at conclusion of OR 6.3')).to include('LNER', '6.3')
+    end
+
+    it 'shows every permit and preserves train names and locations in route errors' do
+      expect(view.step_label('Permits: local,freight,express')).to eq('Разрешения на поезда: местные, грузовые, экспрессы')
+      expect(view.step_label('Route cannot reuse track on F11')).to include('F11')
+      expect(view.step_label('7 is too many hexes for a 5F* train')).to include('7', '5F*')
+      expect(view.step_label('G Hudson Manoeuvre')).to eq('Манёвр Джорджа Хадсона')
+    end
+  end
 end

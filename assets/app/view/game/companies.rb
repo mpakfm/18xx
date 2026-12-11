@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/company'
 
 module View
   module Game
     class Companies < Snabberb::Component
+      include Lib::I18n
+
       needs :game
       needs :owner, default: nil
       needs :show_hidden, default: false
@@ -35,9 +38,9 @@ module View
           h(:div, companies)
         else
           h('div.company_table', table_props, [
-            h('div.bold', @game.company_table_header),
-            @game.show_value_of_companies?(@owner) ? h('div.bold.right', 'Value') : '',
-            h('div.bold.right', 'Income'),
+            h('div.bold', step_label(@game.company_table_header)),
+            @game.show_value_of_companies?(@owner) ? h('div.bold.right', t('Value')) : '',
+            h('div.bold.right', t('Income')),
             *companies,
           ])
         end

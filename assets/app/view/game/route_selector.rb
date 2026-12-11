@@ -134,7 +134,7 @@ module View
             revenue, invalid = begin
               [@game.format_revenue_currency(route.revenue), nil]
             rescue Engine::GameError => e
-              ['N/A', e.to_s]
+              ['N/A', step_label(e.to_s)]
             end
 
             bg_color = route_prop(@routes.index(route), :color)
@@ -371,7 +371,7 @@ module View
         rows = chart.map do |r|
           h(:tr, [
             h('td.padded_number', r[0]),
-            h(:td, r[1]),
+            h(:td, step_label(r[1])),
           ])
         end
 
@@ -384,8 +384,8 @@ module View
         h(:table, table_props, [
           h(:thead, [
             h(:tr, [
-              h(:th, header[0]),
-              h(:th, header[1]),
+              h(:th, step_label(header[0])),
+              h(:th, step_label(header[1])),
             ]),
           ]),
           h(:tbody, rows),

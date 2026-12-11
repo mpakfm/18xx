@@ -146,7 +146,7 @@ module View
         children << h(:div, status_props, step_label(@game.status_str(@corporation))) if @game.status_str(@corporation)
         if @game.status_array(@corporation)
           children << h(:div, status_array_props,
-                        @game.status_array(@corporation).map { |text, klass| h("div.#{klass}", item_props, text) })
+                        @game.status_array(@corporation).map { |text, klass| h("div.#{klass}", item_props, step_label(text)) })
         end
 
         h('div.corp.card', { style: card_style, on: { click: select_corporation } }, children)
@@ -471,7 +471,7 @@ module View
            !%i[full none].include?(@corporation.capitalization) ||
            @game.class::ALWAYS_SHOW_PAR_PRICE
           pool_rows << h('tr.ipo', [
-            h('td.left', @game.ipo_name(@corporation)),
+            h('td.left', t(@game.ipo_name(@corporation))),
             h('td.right', shares_props, ('d' * num_dc_avail) + num_ipo_shares),
             h('td.padded_number', share_price_str(@corporation.par_price)),
           ])
