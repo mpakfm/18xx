@@ -626,7 +626,7 @@ module View
           end
 
         {
-          'title' => game.display_title,
+          'title' => game_dictionary(game.title) ? "#{game.display_title} (RU)" : game.display_title,
           'status' => status,
           'location' => game.meta::GAME_LOCATION,
           'meta' => game.meta,
