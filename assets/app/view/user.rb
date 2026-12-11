@@ -320,11 +320,11 @@ module View
       draft = { webhook: input_elm(:webhook).value, webhook_user_id: input_elm(:webhook_user_id).value }
       draft[:webhook_url] = input_elm(:webhook_url).value if draft[:webhook] == 'custom'
       request = { pending: true }
-      store(:webhook_test, request)
+      store(:webhook_test, request, skip: false)
       @connection.post('/user/test_notification', draft) do |result|
         next unless store[:webhook_test].equal?(request)
 
-        store(:webhook_test, { code: result['webhook_status'], error: result['error'] })
+        store(:webhook_test, { code: result['webhook_status'], error: result['webhook_error'] }, skip: false)
       end
     end
 

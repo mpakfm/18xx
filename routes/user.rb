@@ -116,23 +116,25 @@ class Api
 
   def test_notification(r)
     user_id = r.params['webhook_user_id']
-    halt(400, 'Enter a webhook user ID without spaces.') unless user_id.is_a?(String) && /\A[^\s<>]+\z/.match?(user_id)
+    unless user_id.is_a?(String) && /\A[^\s<>]+\z/.match?(user_id)
+      r.halt(400, webhook_error: 'Enter a webhook user ID without spaces.')
+    end
 
     url = case r.params['webhook']
           when 'custom' then r.params['webhook_url']
           when 'slack' then ENV['SLACK_WEBHOOK_URL']
-          else halt(400, 'Select a webhook.')
+          else r.halt(400, webhook_error: 'Select a webhook.')
           end
-    halt(400, 'Webhook URL is missing.') unless url.is_a?(String) && !url.strip.empty?
+    r.halt(400, webhook_error: 'Webhook URL is missing.') unless url.is_a?(String) && !url.strip.empty?
 
     # Match the game notification format accepted by both Telegram relay versions.
     message = %(Test notification in 18xx "Webhook test" (Test 1)\n#{r.base_url}/)
     code = Timeout.timeout(8) { Hooks.deliver(url.strip, user_id, message) }
-    halt(422, 'A public HTTPS webhook is required and must be reachable.') unless code
+    r.halt(422, webhook_error: 'A public HTTPS webhook is required and must be reachable.') unless code
 
     { webhook_status: code }
   rescue Timeout::Error, SocketError, IOError, SystemCallError, OpenSSL::SSL::SSLError, Net::HTTPBadResponse
-    halt(502, 'Could not reach the webhook service.')
+    r.halt(502, webhook_error: 'Could not reach the webhook service.')
   end
 
   # Cloudflare Turnstile check for the unauthenticated auth endpoints, to stop
