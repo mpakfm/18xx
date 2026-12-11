@@ -22,6 +22,7 @@ module View
     needs :notifications, store: true, default: nil
     needs :webhook, store: true, default: nil
     needs :webhook_test, store: true, default: nil
+    needs :telegram_help_open, store: true, default: false
 
     TILE_COLORS = Lib::Hex::COLOR.freeze
     ROUTE_COLORS = Lib::Settings::ROUTE_COLORS.freeze
@@ -247,26 +248,44 @@ module View
         store(:notifications, Native(@inputs[:notifications]).elm&.value)
       end
 
-      children = [
+      fields = [
+        render_input('Turn/Message Notifications', id: :notifications, el: 'select',
+                                                   on: { input: notification_change }, children: notification_options),
+      ]
+      fields.concat(webhook_settings) if @notifications == :webhook
+
+      toggle_attrs = { 'aria-controls' => 'telegram-help', 'aria-expanded' => @telegram_help_open.to_s }
+      h(:section, [
         h(:h3, 'Notifications'),
-        h(
-          :a,
-          {
-            props: { href: 'https://github.com/tobymao/18xx/wiki/Notifications' },
-            style: { marginRight: '1rem' },
-          },
-          'Learn about Notifications',
-        ),
-        render_input(
-                    'Turn/Message Notifications',
-                    id: :notifications,
-                    el: 'select',
-                    on: { input: notification_change },
-                    children: notification_options
-                  ),
-]
-      children.concat(webhook_settings) if @notifications == :webhook
-      h(:div, children)
+        h(:div, { on: { keyup: ->(event) { event.JS.stopPropagation } } }, [
+          render_button('How to set up Telegram', attrs: toggle_attrs) { store(:telegram_help_open, !@telegram_help_open) },
+        ]),
+        h('div.notification-layout', [h('div.notification-fields', fields), render_telegram_help]),
+      ])
+    end
+
+    def render_telegram_help
+      link_attrs = { target: '_blank', rel: 'noopener noreferrer' }
+      h('aside#telegram-help', {
+        attrs: { hidden: !@telegram_help_open, 'aria-label' => t('How to set up Telegram') },
+        on: { keyup: ->(event) { event.JS.stopPropagation } },
+      }, [
+        h(:h4, t('First time connecting')),
+        h(:p, [
+          h(:a, { attrs: link_attrs.merge(href: 'https://t.me/Notify18xxGamesBot') }, '@Notify18xxGamesBot'),
+          t(' — press Start and copy the Webhook URL from the reply.'),
+          ' ', t('Enter 1 for Webhook User ID. This bot identifies your chat by its URL.'),
+        ]),
+        h(:h4, t('Already getting Telegram notifications from 18xx.games?')),
+        h(:p, [
+          h(:a, { attrs: link_attrs.merge(href: 'https://18xx.games/') }, '18xx.games'),
+          t(' — open your profile and copy both Webhook URL and Webhook User ID.'),
+        ]),
+        h(:p, [
+          t('Here, choose Webhook, then Custom. Paste the settings and click Send test.'),
+          ' ', t('When the message arrives, click Save Changes.'),
+        ]),
+      ])
     end
 
     def webhook_settings
@@ -298,8 +317,7 @@ module View
         elements << render_input('Webhook URL',
                                  id: :webhook_url,
                                  on: { input: clear_result },
-                                 attrs: { value: setting_for(:webhook_url) },
-                                 input_style: { width: '30rem' })
+                                 attrs: { value: setting_for(:webhook_url) })
       end
       elements << render_input('Webhook User ID', id: :webhook_user_id,
                                                   on: { input: clear_result },

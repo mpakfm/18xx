@@ -220,6 +220,38 @@ nav#game_menu {
 #settings__options .input-container {
   display: block;
 }
+.notification-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+}
+.notification-fields {
+  flex: 0 1 39rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.notification-fields #webhook_url {
+  width: 30rem;
+  max-width: calc(100% - 1rem);
+}
+#telegram-help {
+  box-sizing: border-box;
+  flex: 1 1 19rem;
+  max-width: 32rem;
+  padding: 0.5rem 0.9rem;
+  border-inline-start: 2px solid currentColor;
+}
+#telegram-help h4 {
+  margin: 0;
+}
+#telegram-help p {
+  margin: 0.25rem 0 0.7rem;
+}
+#telegram-help p:last-child {
+  margin-bottom: 0;
+}
 #settings__colors label  {
     display: inline-block;
     width: 11.5rem;

@@ -3,6 +3,17 @@
 module Lib
   module I18n
     RU = {
+      'How to set up Telegram' => 'Как подключить Telegram',
+      'First time connecting' => 'Подключаю впервые',
+      ' — press Start and copy the Webhook URL from the reply.' => ' — нажми Start и скопируй Webhook URL из ответа.',
+      'Enter 1 for Webhook User ID. This bot identifies your chat by its URL.' =>
+        'В Webhook User ID введи 1. Этот бот определяет чат по ссылке.',
+      'Already getting Telegram notifications from 18xx.games?' => 'Уже получаю уведомления с 18xx.games',
+      ' — open your profile and copy both Webhook URL and Webhook User ID.' =>
+        ' — открой свой профиль и скопируй значения Webhook URL и Webhook User ID.',
+      'Here, choose Webhook, then Custom. Paste the settings and click Send test.' =>
+        'Здесь выбери Webhook, затем Custom. Вставь данные и нажми «Отправить тест».',
+      'When the message arrives, click Save Changes.' => 'Когда сообщение придёт, нажми Save Changes.',
       'Send test' => 'Отправить тест',
       'Sending…' => 'Отправляем…',
       'Webhook accepted the test.' => 'Сервис принял тест.',
