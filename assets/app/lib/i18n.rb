@@ -65,6 +65,7 @@ require 'lib/i18n/ru_18_va'
 require 'lib/i18n/ru_18_zoo'
 require 'lib/i18n/ru_21_moon'
 require 'lib/i18n/ru_1873'
+require 'lib/i18n/ru_rolling_stock'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -133,6 +134,7 @@ module Lib
       '18ZOO' => Ru18ZOO,
       '21Moon' => Ru21Moon,
       'Harzbahn 1873' => Ru1873,
+      'Rolling Stock' => RuRollingStock,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,

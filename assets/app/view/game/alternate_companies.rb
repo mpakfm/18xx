@@ -82,19 +82,19 @@ module View
         header = [
           h(:div, { style: element_style }, [
             h(:div, { style: box_style }, @game.company_header(@company)),
-            h(:div, { style: label_style }, 'Company'),
+            h(:div, { style: label_style }, step_label('Company')),
           ]),
           h(:div, { style: element_style }, [
             h(:div, @game.format_currency(@company.value)),
-            h(:div, { style: label_style }, 'Value'),
+            h(:div, { style: label_style }, step_label('Value')),
           ]),
           h(:div, { style: element_style }, [
             h(:div, "(#{@game.format_currency(@company.min_price)}-#{@game.format_currency(@company.max_price)})"),
-            h(:div, { style: label_style }, 'Range'),
+            h(:div, { style: label_style }, step_label('Range')),
           ]),
           h(:div, { style: element_style }, [
             h(:div, @game.format_currency(@game.company_income(@company)).to_s),
-            h(:div, { style: label_style }, 'Income'),
+            h(:div, { style: label_style }, step_label('Income')),
           ]),
         ]
 
@@ -105,7 +105,7 @@ module View
         ]
 
         if @company.owner && @layout != :table
-          children << h('div.nowrap', { style: owner_style }, "Owner: #{@company.owner.name}")
+          children << h('div.nowrap', { style: owner_style }, "#{step_label('Owner')}: #{@company.owner.name}")
         end
 
         h('div.company.card', props, children)

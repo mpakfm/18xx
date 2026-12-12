@@ -417,7 +417,7 @@ module View
         holdings = if @corporation.ipoed
                      h(:div, holdings_props, [render_rs_cash, render_rs_metric])
                    else
-                     h(:div, holdings_props, 'Available to Form')
+                     h(:div, holdings_props, step_label('Available to Form'))
                    end
 
         h('div.corp__holdings', holdings_row_props, [
@@ -431,9 +431,9 @@ module View
         if round.respond_to?(:transacted_cash)
           net_cash = @game.format_currency(@corporation.cash - round.transacted_cash[@corporation])
           cash_str = "#{@game.format_currency(@corporation.cash)} (#{net_cash})"
-          render_header_segment(cash_str, 'Cash')
+          render_header_segment(cash_str, step_label('Cash'))
         else
-          render_header_segment(@game.format_currency(@corporation.cash), 'Cash')
+          render_header_segment(@game.format_currency(@corporation.cash), step_label('Cash'))
         end
       end
 
@@ -441,7 +441,7 @@ module View
         if @game.respond_to?(:corporation_stars)
           h('div.bold', [h('div.nowrap', "#{@game.corporation_stars(@corporation)}★")])
         else
-          h('div.bold', [h('div.nowrap', "Book: #{@game.format_currency(@game.book_value(@corporation))}")])
+          h('div.bold', [h('div.nowrap', "#{step_label('Book')}: #{@game.format_currency(@game.book_value(@corporation))}")])
         end
       end
 
@@ -470,22 +470,22 @@ module View
         }
 
         rows = []
-        rows << h(:tr, row_props, [h('td.left', 'Company Revenue:'),
+        rows << h(:tr, row_props, [h('td.left', step_label('Company Revenue:')),
                                    h('td.right', @game.format_currency(@corporation.companies.sum(&:revenue)))])
-        rows << h(:tr, row_props, [h('td.left', 'Synergies:'),
+        rows << h(:tr, row_props, [h('td.left', step_label('Synergies:')),
                                    h('td.right', @game.format_currency(@game.synergy_income(@corporation)))])
-        rows << h(:tr, row_props, [h('td.left', 'Cost of Ownership:'),
+        rows << h(:tr, row_props, [h('td.left', step_label('Cost of Ownership:')),
                                    h('td.right',
                                      @game.format_currency(@corporation.companies.sum { |c| @game.operating_cost(c) }))])
         rows << if (extra = @game.ability_income(@corporation)).positive?
-                  h(:tr, row_props, [h('td.left', 'Ability Income:'), h('td.right', @game.format_currency(extra))])
+                  h(:tr, row_props, [h('td.left', step_label('Ability Income:')), h('td.right', @game.format_currency(extra))])
                 else
                   h(:tr, row_props, ['', ''])
                 end
 
         income_table = h(:table, income_props, [
           h(:thead, [
-            h(:tr, [h('th.left', 'Income'),
+            h(:tr, [h('th.left', step_label('Income')),
                     h('th.right', @game.format_currency(@game.total_income(@corporation)))]),
           ]),
           h(:tbody, rows),
@@ -503,7 +503,7 @@ module View
         end
         movement_table = h(:table, movement_props, [
           h(:thead, [
-            h(:tr, [h('th.left', header[0]), h('th.right', header[1])]),
+            h(:tr, [h('th.left', step_label(header[0])), h('th.right', step_label(header[1]))]),
           ]),
           h(:tbody, rows),
         ])
