@@ -68,6 +68,7 @@ require 'lib/i18n/ru_1873'
 require 'lib/i18n/ru_rolling_stock'
 require 'lib/i18n/ru_steam_over_holland'
 require 'lib/i18n/ru_1822ca'
+require 'lib/i18n/ru_1824'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -139,12 +140,14 @@ module Lib
       'Rolling Stock' => RuRollingStock,
       'Steam Over Holland' => RuSOH,
       '1822CA' => Ru1822CA,
+      '1824' => Ru1824,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
     }.freeze
 
     VARIANT_DICTIONARIES = {
+      '1824 Cisleithania' => Ru1824,
       '1822CA ERS' => Ru1822CA,
       '1822CA WRS' => Ru1822CA,
       '18ZOO - Map A' => Ru18ZOO,
