@@ -52,6 +52,17 @@ describe Lib::I18n do
     expect(cards.fetch('UBC')).to include('Winnipeg', 'New Orleans')
   end
 
+  it 'covers the 1817WO map, including the exception for ocean mines' do
+    view.game = Engine::Game::G1817WO::Game.allocate
+    cards = Engine::Game::G1817WO::Game::COMPANIES.to_h do |data|
+      [data[:sym], view.company_description(Engine::Company.new(**data))]
+    end
+    expect(cards.values).to all(match(/[а-яё]/i))
+    expect(cards.fetch('OBC')).to include('Mare Nostrum', 'Dynasties')
+    expect(cards.fetch('CM')).to include('C8')
+    expect(view.step_label('Nieuw Zealand opens for new IPOs')).to include('Nieuw Zeeland (L9)')
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })
