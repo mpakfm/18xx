@@ -60,6 +60,7 @@ require 'lib/i18n/ru_18_ny'
 require 'lib/i18n/ru_18_rhl'
 require 'lib/i18n/ru_18_sj'
 require 'lib/i18n/ru_18_texas'
+require 'lib/i18n/ru_18_tn'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -123,6 +124,7 @@ module Lib
       '18Rhl' => Ru18Rhl,
       '18SJ' => Ru18SJ,
       '18Texas' => Ru18Texas,
+      '18TN' => Ru18TN,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
