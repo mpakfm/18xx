@@ -55,6 +55,7 @@ require 'lib/i18n/ru_18_mex'
 require 'lib/i18n/ru_18_ms'
 require 'lib/i18n/ru_18_neb'
 require 'lib/i18n/ru_18_new_england'
+require 'lib/i18n/ru_18_nl'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -113,6 +114,7 @@ module Lib
       '18MS' => Ru18MS,
       '18Neb' => Ru18Neb,
       '18NewEngland' => Ru18NewEngland,
+      '18NL' => Ru18NL,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
