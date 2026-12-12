@@ -78,6 +78,7 @@ require 'lib/i18n/ru_1880romania'
 require 'lib/i18n/ru_18india'
 require 'lib/i18n/ru_1812'
 require 'lib/i18n/ru_1832'
+require 'lib/i18n/ru_1833ne'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -159,6 +160,7 @@ module Lib
       '18 India' => Ru18India,
       '1812' => Ru1812,
       '1832' => Ru1832,
+      '1833NE' => Ru1833NE,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
