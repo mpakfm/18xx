@@ -21,6 +21,24 @@ describe Engine::Game::G1887::Game do
     expect(industries.map(&:cash)).to all(eq(0))
   end
 
+  it 'opens at $60 and accepts a $5 raise' do
+    step = game.round.active_step
+    company = game.auction_industries.first
+    expect(step.min_bid(company)).to eq(60)
+    expect(step.min_increment).to eq(5)
+    [60, 65].each do |price|
+      game.process_action(Engine::Action::Bid.new(game.current_entity, company: company, price: price)).maybe_raise!
+    end
+    expect(step.min_bid(company)).to eq(70)
+  end
+
+  [55, 61].each do |price|
+    it "rejects an opening industry bid of $#{price}" do
+      bid = Engine::Action::Bid.new(game.current_entity, company: game.auction_industries.first, price: price)
+      expect { game.process_action(bid).maybe_raise! }.to raise_error(Engine::GameError, /Minimum bid|multiple/)
+    end
+  end
+
   it 'floats a sold industry without moving its marker and removes an unsold marker' do
     original_order = industries.dup
     buyer = game.current_entity

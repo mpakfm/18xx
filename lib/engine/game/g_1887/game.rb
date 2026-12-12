@@ -7,6 +7,7 @@ require_relative 'map'
 require_relative 'meta'
 require_relative 'round/industry_auction'
 require_relative 'round/stock'
+require_relative 'step/buy_sell_par_shares'
 require_relative 'step/buy_train'
 require_relative 'step/dividend'
 require_relative 'step/track'
@@ -32,8 +33,11 @@ module Engine
         STARTING_CASH = { 3 => 700, 4 => 525, 5 => 420, 6 => 350 }.freeze
 
         # Unlimited bid cubes
-        BIDDING_TOKENS = { '3': 99, '4': 99, '5': 99, '6': 99 }.freeze
+        BIDDING_TOKENS = { '3' => 99, '4' => 99, '5' => 99, '6' => 99 }.freeze
         BIDDING_TOKENS_PER_ACTION = 1
+
+        MIN_BID_INCREMENT = 20
+        MUST_BID_INCREMENT_MULTIPLE = true
 
         BIDDING_BOX_MINOR_COUNT = 3
         BIDDING_BOX_START_MINOR = nil
@@ -269,7 +273,7 @@ module Engine
         def stock_round
           G1887::Round::Stock.new(self, [
             G1822::Step::DiscardTrain,
-            G1822::Step::BuySellParShares,
+            G1887::Step::BuySellParShares,
           ])
         end
 
