@@ -71,6 +71,7 @@ require 'lib/i18n/ru_1822ca'
 require 'lib/i18n/ru_1824'
 require 'lib/i18n/ru_1850'
 require 'lib/i18n/ru_1864'
+require 'lib/i18n/ru_18esp'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -145,6 +146,7 @@ module Lib
       '1824' => Ru1824,
       '1850' => Ru1850,
       '1864: Forty-Niner' => Ru1864,
+      '18ESP' => Ru18ESP,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
