@@ -17,7 +17,11 @@ module Lib
       end
 
       def description(company)
-        @cards[company.id]
+        text = @cards[company.id]
+        return unless text
+
+        selected = company.desc.to_s[/The random corporation in this game is (.+?)\.\z/, 1]
+        selected ? "#{text} В этой партии выбрана #{selected}." : text
       end
 
       def label(text)
