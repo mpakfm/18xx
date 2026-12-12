@@ -76,7 +76,7 @@ module Lib
                  'для установки. После применения приватка закрывается.',
       }.freeze
 
-      LABELS = {
+      SETUP_LABELS = {
         'Starting Packet Variant' => 'Стартовые наборы',
         'Quick start setup for players new to 1822/1822PNW to jump right into operating round action.' =>
           'Готовые стартовые наборы для знакомства с 1822 и 1822PNW. Игра сразу переходит к операционному раунду.',
@@ -89,6 +89,9 @@ module Lib
         'Cannot use L/2 Train Roster Adjustment with the Starting Packet Variant' =>
           'Стартовые наборы несовместимы с сокращением числа поездов L/2.',
         'Cannot use both L/2 Train Roster Adjustment Variants' => 'Выберите один вариант сокращения числа поездов L/2.',
+      }.freeze
+
+      LABELS = {
         'MINOR RAILWAY' => 'МИНОРКА',
         'REGIONAL RAILWAY' => 'РЕГИОНАЛЬНАЯ ДОРОГА',
         'EMPTY BIDBOX' => 'ПУСТОЕ МЕСТО НА ТОРГАХ',
@@ -180,6 +183,10 @@ module Lib
       }.freeze
 
       def self.label(text)
+        SETUP_LABELS[text.strip] || play_label(text)
+      end
+
+      def self.play_label(text)
         exact = LABELS[text.strip]
         return exact if exact
 
@@ -197,7 +204,7 @@ module Lib
           "Выберите номинал новой дороги (суммарная стоимость минорок — #{Regexp.last_match(1)})"
         when /\AChoose number of shares to make up minors value of (.+)\z/
           "Выберите количество акций при обмене минорок стоимостью #{Regexp.last_match(1)}"
-        when /\A(.+) receives (\d+) shares(?: and (pays )?(\$[\d,]+))?\z/
+        when /\A(.+) receives (\d+) shares(?: and (pays )?([£$][\d,]+))?\z/
           owner, count, pays, amount = Regexp.last_match.captures
           value = "#{owner} получает акции (#{count})"
           amount ? "#{value} и #{pays ? 'доплачивает' : 'получает'} #{amount}" : value
@@ -210,11 +217,11 @@ module Lib
           "#{name} — #{position == 'Top' ? 'наверх' : 'вниз'} стопки"
         when /\AChoose (.+)'s dividend \((.+)\) if this is to be different from the other trains\z/
           "Выберите отдельную выплату для поезда #{Regexp.last_match(1)} с доходом #{Regexp.last_match(2)}"
-        when /\A(.+) pays (\$[\d,]+) to the bank\z/
+        when /\A(.+) pays ([£$][\d,]+) to the bank\z/
           "#{Regexp.last_match(1)} платит банку #{Regexp.last_match(2)}"
-        when /\AReceive (\$[\d,]+) from (.+)\z/
+        when /\AReceive ([£$][\d,]+) from (.+)\z/
           "Получить #{Regexp.last_match(1)} от #{Regexp.last_match(2)}"
-        when /\AReceive ([12]) shares?( and pay | and )?(\$[\d,]+)? (?:from|to) (.+)\z/
+        when /\AReceive ([12]) shares?( and pay | and )?([£$][\d,]+)? (?:from|to) (.+)\z/
           count, operation, cash, corp = Regexp.last_match.captures
           shares = count == '1' ? 'одну акцию' : 'две акции'
           return "Получить #{shares} от #{corp}" unless cash

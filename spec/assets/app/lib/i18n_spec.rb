@@ -63,6 +63,22 @@ describe Lib::I18n do
     expect(view.step_label('Nieuw Zealand opens for new IPOs')).to include('Nieuw Zeeland (L9)')
   end
 
+  it 'translates every base and 1822+ card and preserves pounds and named map locations' do
+    game = Engine::Game::G1822::Game
+    view.game = game.allocate
+    cards = game::COMPANIES.to_h do |data|
+      [data[:sym], view.company_description(Engine::Company.new(**data))]
+    end
+    expect(cards.values).to all(match(/[а-яё]/i))
+    expect(cards.fetch('M14')).to include('M38 (London)', '£20')
+    expect(cards.fetch('C1')).to include('10%', 'Manchester')
+    expect(view.step_label('Receive 1 share and pay £20 to LNWR')).to include('одну акцию', '£20', 'LNWR')
+    (game::STATUS_TEXT.values + game::EVENTS_TEXT.values).flatten.each do |label|
+      expect(view.step_label(label)).to match(/[а-яё]/i)
+      expect(view.step_label(label)).not_to include('$')
+    end
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })
