@@ -46,6 +46,7 @@ require 'lib/i18n/ru_18_eu'
 require 'lib/i18n/ru_18_fl'
 require 'lib/i18n/ru_18_ga'
 require 'lib/i18n/ru_18_gb'
+require 'lib/i18n/ru_18_hiawatha'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -95,6 +96,7 @@ module Lib
       '18FL' => Ru18FL,
       '18GA' => Ru18GA,
       '18GB' => Ru18GB,
+      '18 Hiawatha' => Ru18Hiawatha,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
