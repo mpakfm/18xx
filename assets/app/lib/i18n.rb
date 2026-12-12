@@ -38,6 +38,7 @@ require 'lib/i18n/ru_1889'
 require 'lib/i18n/ru_1893'
 require 'lib/i18n/ru_1894'
 require 'lib/i18n/ru_18_al'
+require 'lib/i18n/ru_18_ardennes'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -79,6 +80,7 @@ module Lib
       '1893' => Ru1893,
       '1894' => Ru1894,
       '18AL' => Ru18AL,
+      '18Ardennes' => Ru18Ardennes,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
