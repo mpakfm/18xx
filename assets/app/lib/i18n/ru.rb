@@ -548,6 +548,7 @@ module Lib
       'shorter game on the northern part of the map' => 'Короткая партия на северной части карты.',
       'shorter game on the southern part of the map' => 'Короткая партия на южной части карты.',
       'smaller map and player count' => 'Уменьшенная карта для меньшего числа игроков.',
+      'Select a line for each tram' => 'Выберите линию для каждого трамвая.',
       'Done (%{step})' => 'Готово (%{step})',
       'Skip (%{step})' => 'Пропустить (%{step})',
       'Interest if %{count} more loans taken' => 'Ставка, если взять ещё займов: %{count}',

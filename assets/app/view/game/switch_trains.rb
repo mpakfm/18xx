@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 require 'view/game/alternate_corporations'
 
 module View
   module Game
     class SwitchTrains < Snabberb::Component
+      include Lib::I18n
       include Actionable
       include AlternateCorporations
       include Lib::Settings
@@ -27,8 +29,8 @@ module View
 
         children = []
 
-        children << h(:h3, @step.help_text) if @step.respond_to?(:help_text)
-        children << h('button', props, @step.description)
+        children << h(:h3, step_label(@step.help_text)) if @step.respond_to?(:help_text)
+        children << h('button', props, step_label(@step.description))
 
         @slot_checkboxes = {}
         if @step.respond_to?(:slot_view) && (view = @step.slot_view(@corporation))

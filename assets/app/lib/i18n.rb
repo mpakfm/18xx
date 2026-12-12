@@ -4,6 +4,7 @@
 
 require 'lib/storage'
 require 'lib/i18n/ru'
+require 'lib/i18n/ru_corporation_abilities'
 require 'lib/i18n/ru_18_usa'
 require 'lib/i18n/ru_1817'
 require 'lib/i18n/ru_1817_na'
@@ -95,6 +96,7 @@ require 'lib/i18n/ru_1822africa'
 require 'lib/i18n/ru_1858ch'
 require 'lib/i18n/ru_1866'
 require 'lib/i18n/ru_18norway'
+require 'lib/i18n/ru_18royalgorge'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -193,6 +195,7 @@ module Lib
       '1858Switzerland' => Ru1858CH,
       '1866' => Ru1866,
       '18Norway' => Ru18Norway,
+      '18RoyalGorge' => Ru18RoyalGorge,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
@@ -250,6 +253,14 @@ module Lib
       return exact if exact
 
       case label
+      when /\ADividend per share\. Range: From (.+?) to (.+?)\. Issued shares: (\d+)\. (Market Cap|Stars on share price): (.+)\z/
+        minimum, maximum, issued, metric, value = Regexp.last_match.captures
+        name = metric == 'Market Cap' ? 'Капитализация' : 'Звёзды на клетке курса'
+        "Дивиденды на акцию — от #{minimum} до #{maximum}. Акций в обращении — #{issued}. #{name} — #{value}."
+      when /\AChoose dividend paid to shareholders out of revenue, between (.+?) and (.+?)\. Excess revenue is paid to corporation treasury\.\z/
+        "Выберите выплату акционерам от #{Regexp.last_match(1)} до #{Regexp.last_match(2)}. Остаток выручки поступает в кассу компании."
+      when /\ASelect dividend per share to distribute to shareholders, between (.+?) and (.+?)\.\z/
+        "Выберите дивиденд на акцию от #{Regexp.last_match(1)} до #{Regexp.last_match(2)}."
       when /\AReplace Foreign Investor (.+?) token with (.+?) token\?\s*\z/
         "Заменить жетон иностранного инвестора #{Regexp.last_match(1)} жетоном #{Regexp.last_match(2)}?"
       when /\APayoff loans \(Player cash: (.+)\)\z/
@@ -267,6 +278,12 @@ module Lib
       else
         t(label)
       end
+    end
+
+    def corporation_ability_text(text)
+      return text unless russian? && text.is_a?(String)
+
+      RU_CORPORATION_ABILITIES[text] || step_label(text)
     end
 
     def company_display_name(company)

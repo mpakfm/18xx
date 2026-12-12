@@ -170,7 +170,7 @@ module View
         h(:div,
           [
             h(:h3, { style: { margin: '0.5rem 0 0.2rem 0' } }, t('Pay Dividends')),
-            @step.help_str(max),
+            step_label(@step.help_str(max)),
             h(:div, [
               input,
               h(:button, { on: { click: -> { create_dividend(input) } } }, t('Pay Dividend')),
