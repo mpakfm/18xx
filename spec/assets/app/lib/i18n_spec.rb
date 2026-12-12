@@ -28,6 +28,20 @@ describe Lib::I18n do
     expect(described_class.storage_key(nil)).not_to eq(described_class.storage_key('id' => 3))
   end
 
+  it 'translates every 1817 private and Volatility card and all four game options' do
+    game = Engine::Game::G1817::Game
+    view.game = game.allocate
+    (game::COMPANIES + game::VOLATILITY_COMPANIES).each do |data|
+      card = Engine::Company.new(**data)
+      expect(view.company_description(card)).to match(/[а-яё]/i)
+      expect(card.desc).to eq(data[:desc])
+    end
+    game::OPTIONAL_RULES.each do |rule|
+      expect(view.step_label(rule[:short_name])).to match(/[а-яё]/i)
+      expect(view.step_label(rule[:desc])).to match(/[а-яё]/i)
+    end
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })
