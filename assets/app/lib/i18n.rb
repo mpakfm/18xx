@@ -49,6 +49,7 @@ require 'lib/i18n/ru_18_gb'
 require 'lib/i18n/ru_18_hiawatha'
 require 'lib/i18n/ru_18_ireland'
 require 'lib/i18n/ru_18_jpt'
+require 'lib/i18n/ru_18_la'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -101,14 +102,19 @@ module Lib
       '18 Hiawatha' => Ru18Hiawatha,
       '18Ireland' => Ru18Ireland,
       '18JP-T' => Ru18JPT,
+      '18 Los Angeles 2' => Ru18LA2,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
     }.freeze
 
+    VARIANT_DICTIONARIES = {
+      '18 Los Angeles' => Ru18LA,
+    }.freeze
+
     def game_dictionary(title = nil)
       title ||= @game.class.title if @game && @game.class.respond_to?(:title)
-      GAME_DICTIONARIES[title]
+      GAME_DICTIONARIES[title] || VARIANT_DICTIONARIES[title]
     end
 
     def russian?

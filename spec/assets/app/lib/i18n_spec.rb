@@ -99,6 +99,12 @@ describe Lib::I18n do
     expect(view.step_label('Lease 5 train from the bank (£100)', title: '1825')).to include('поезд 5', '£100')
   end
 
+  it 'uses the citrus destinations printed on each Los Angeles edition' do
+    card = Engine::Company.new(sym: 'LAC', name: 'Los Angeles Citrus', value: 80)
+    expect(view.game_dictionary('18 Los Angeles').description(card)).to include('Riverside (C14)')
+    expect(view.game_dictionary('18 Los Angeles 2').description(card)).to include('Irvine (F15)')
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })
