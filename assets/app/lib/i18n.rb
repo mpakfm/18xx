@@ -51,6 +51,7 @@ require 'lib/i18n/ru_18_ireland'
 require 'lib/i18n/ru_18_jpt'
 require 'lib/i18n/ru_18_la'
 require 'lib/i18n/ru_18_mag'
+require 'lib/i18n/ru_18_mex'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -105,6 +106,7 @@ module Lib
       '18JP-T' => Ru18JPT,
       '18 Los Angeles 2' => Ru18LA2,
       '18Mag' => Ru18Mag,
+      '18MEX' => Ru18MEX,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
