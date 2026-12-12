@@ -20,6 +20,7 @@ require 'lib/i18n/ru_1837'
 require 'lib/i18n/ru_1840'
 require 'lib/i18n/ru_1841'
 require 'lib/i18n/ru_1844'
+require 'lib/i18n/ru_1847_ae'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -43,6 +44,7 @@ module Lib
       '1840' => Ru1840,
       '1841' => Ru1841,
       '1844' => Ru1844,
+      '1847 AE' => Ru1847AE,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
