@@ -92,6 +92,7 @@ require 'lib/i18n/ru_18carolinas'
 require 'lib/i18n/ru_18de'
 require 'lib/i18n/ru_18mt'
 require 'lib/i18n/ru_1822africa'
+require 'lib/i18n/ru_1858ch'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -187,6 +188,7 @@ module Lib
       '18DE' => Ru18DE,
       '18MT: Big Sky Barons' => Ru18MT,
       '1822Africa' => Ru1822Africa,
+      '1858Switzerland' => Ru1858CH,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,

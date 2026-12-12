@@ -4,7 +4,19 @@ require 'lib/i18n/ru_game_text'
 
 module Lib
   module I18n
-    Ru1858 = RuGameText.new(
+    class Ru1858Text < RuGameText
+      def description(company)
+        if (match = /\A(P\d+)\. Home hex(?:es are| is) (.+?)\. Cannot be purchased in this game\.\z/.match(company.desc.to_s))
+          homes = match[2].gsub(' and ', ' и ')
+          label = company.desc.include?('Home hexes') ? 'Домашние гексы' : 'Домашний гекс'
+          return "#{match[1]}. #{label} — #{homes}. В этой партии купить дорогу нельзя."
+        end
+
+        super
+      end
+    end
+
+    Ru1858 = Ru1858Text.new(
       cards: {
         'H&G' => 'P1. Доход — 10, номинал — 30. Не даёт права открыть железнодорожную компанию или обменять приватку на акцию.',
         'B&M' => 'P2. Доход — 23/35, номинал — 115. Домашний гекс — O8. Позволяет открыть железнодорожную компанию в Barcelona.',

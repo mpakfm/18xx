@@ -39,6 +39,15 @@ describe Lib::I18n do
     expect(view.game_dictionary('1862 Solo').description(cert)).to eq('Сертификат на 10% акций Ely & Huntingdon.')
   end
 
+  it 'recognizes unavailable 1858 charters after the random setup' do
+    source = 'P3. Home hexes are H11 and H13. Cannot be purchased in this game.'
+    card = Engine::Company.new(sym: 'M&A', name: 'Madrid', value: 0, desc: source)
+    view.game = Engine.game_by_title('1858').allocate
+    expect(view.company_description(card)).to eq('P3. Домашние гексы — H11 и H13. В этой партии купить дорогу нельзя.')
+    view.store[:ui_language] = 'en'
+    expect(view.company_description(card)).to eq(source)
+  end
+
   it 'scopes browser preferences to the signed-in player' do
     expect(described_class.storage_key('id' => 3)).not_to eq(described_class.storage_key('id' => 5))
     expect(described_class.storage_key(nil)).not_to eq(described_class.storage_key('id' => 3))

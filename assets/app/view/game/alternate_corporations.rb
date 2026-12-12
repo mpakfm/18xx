@@ -567,9 +567,9 @@ module View
         children = [
           h(:div, { style: header_style }, @game.company_header(minor)),
           h(:div, minor.full_name),
-          h(:div, { style: description_style }, @game.private_description(minor)),
-          h(:div, { style: value_style }, "Value: #{@game.private_value(minor)}"),
-          h(:div, { style: revenue_style }, "Revenue: #{@game.private_revenue(minor)}"),
+          h(:div, { style: description_style }, company_description(@game.private_company(minor))),
+          h(:div, { style: value_style }, "#{t('Value')}: #{@game.private_value(minor)}"),
+          h(:div, { style: revenue_style }, "#{t('Revenue')}: #{@game.private_revenue(minor)}"),
         ]
 
         h('div.company.card', props, children)
