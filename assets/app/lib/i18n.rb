@@ -62,6 +62,7 @@ require 'lib/i18n/ru_18_sj'
 require 'lib/i18n/ru_18_texas'
 require 'lib/i18n/ru_18_tn'
 require 'lib/i18n/ru_18_va'
+require 'lib/i18n/ru_18_zoo'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -127,12 +128,19 @@ module Lib
       '18Texas' => Ru18Texas,
       '18TN' => Ru18TN,
       '18VA' => Ru18VA,
+      '18ZOO' => Ru18ZOO,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
     }.freeze
 
     VARIANT_DICTIONARIES = {
+      '18ZOO - Map A' => Ru18ZOO,
+      '18ZOO - Map B' => Ru18ZOO,
+      '18ZOO - Map C' => Ru18ZOO,
+      '18ZOO - Map D' => Ru18ZOO,
+      '18ZOO - Map E' => Ru18ZOO,
+      '18ZOO - Map F' => Ru18ZOO,
       '18 Los Angeles' => Ru18LA,
     }.freeze
 
