@@ -10,6 +10,7 @@ require 'lib/i18n/ru_1817_na'
 require 'lib/i18n/ru_1817_wo'
 require 'lib/i18n/ru_1822_pnw'
 require 'lib/i18n/ru_1822'
+require 'lib/i18n/ru_1822_mx'
 require 'lib/i18n/ru_1862'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
@@ -23,6 +24,7 @@ module Lib
       '1817WO' => Ru1817WO,
       '18USA' => Ru18USA,
       '1822' => Ru1822,
+      '1822MX' => Ru1822MX,
       '1822PNW' => Ru1822PNW,
       '1862' => Ru1862,
       '1830' => Ru1830,

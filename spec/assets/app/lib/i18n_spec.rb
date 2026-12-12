@@ -79,6 +79,16 @@ describe Lib::I18n do
     end
   end
 
+  it 'keeps the FCM package and dollar capitalisation specific to 1822MX' do
+    game = Engine::Game::G1822MX::Game
+    view.game = game.allocate
+    cards = game::COMPANIES.to_h { |c| [c[:sym], view.company_description(Engine::Company.new(**c))] }
+    expect(cards.values).to all(match(/[а-яё]/i))
+    expect(cards.fetch('C1')).to include('M18', '$200')
+    expect(cards.fetch('P3')).to include('3/2P', 'округлите вверх')
+    expect(view.step_label('Minors receive £100 in capital')).to include('$100')
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })
