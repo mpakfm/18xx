@@ -23,6 +23,22 @@ describe Lib::I18n do
     expect(view.t('Profile (%{name})', name: 'Cash')).to eq('Profile (Cash)')
   end
 
+  it 'localizes operating decisions and keeps railway and player data in dynamic prompts' do
+    expect(view.step_label('Run Connection Route')).to eq('Провести рейс по маршруту соединения')
+    expect(view.step_label('Payoff loans (Player cash: $45)')).to include('$45')
+    expect(view.step_label("Replace Foreign Investor XA token with ABC token?\n")).to include('XA', 'ABC')
+    view.store[:ui_language] = 'en'
+    expect(view.step_label('Run Connection Route')).to eq('Run Connection Route')
+  end
+
+  it 'resolves translated cards from the selected scenario and uses its printed location' do
+    expect(view.game_dictionary('18NY 1st Edition')).to eq(view.game_dictionary('18NY'))
+    nrs = Engine.game_by_title('1822NRS').new(%w[A B C D], id: '1', seed: 1)
+    expect(view.game_dictionary('1822NRS').description(nrs.company_by_id('M15'))).to include('Домашняя станция', 'N29')
+    cert = Engine::Company.new(sym: 'E&H_1', name: 'E&H', value: 0, desc: 'Certificate for 10% of Ely & Huntingdon.')
+    expect(view.game_dictionary('1862 Solo').description(cert)).to eq('Сертификат на 10% акций Ely & Huntingdon.')
+  end
+
   it 'scopes browser preferences to the signed-in player' do
     expect(described_class.storage_key('id' => 3)).not_to eq(described_class.storage_key('id' => 5))
     expect(described_class.storage_key(nil)).not_to eq(described_class.storage_key('id' => 3))

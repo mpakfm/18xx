@@ -265,9 +265,11 @@ module Lib
         case company.desc
         when /\AA 50% director’s certificate in this company\. (?:Associated with the (.+?)\. )?Starting location is (.+)\.\z/
           association, location = Regexp.last_match.captures
+          site, linked = location.split('. M9 is purchased along with M7 for a minimum bid of ', 2)
           text = 'Сертификат президента минорки, 50%.'
           text += " Связана с #{association}." if association
-          "#{text} Домашняя станция — #{location}."
+          text += " Домашняя станция — #{site}."
+          linked ? "#{text} M7 и M9 приобретаются вместе. Минимальная ставка — #{linked}." : text
         when /\AOwnership certificate in the (.+?)\. Starting location is (.+)\.\z/
           railway, location = Regexp.last_match.captures
           "Сертификат владельца региональной дороги #{railway}. Домашняя станция — #{location}."

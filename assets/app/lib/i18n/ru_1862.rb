@@ -149,6 +149,10 @@ module Lib
       end
 
       def self.description(company)
+        if (match = /\ACertificate for (\d+%) of (.+?)\.\z/.match(company.desc.to_s))
+          return "Сертификат на #{match[1]} акций #{match[2]}."
+        end
+
         company.desc.sub(/\AParliamentary Obligation for (.+)\z/) { "Парламентское обязательство по запуску #{Regexp.last_match(1)}." }
       end
     end

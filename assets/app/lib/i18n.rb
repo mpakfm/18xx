@@ -91,6 +91,7 @@ require 'lib/i18n/ru_1888'
 require 'lib/i18n/ru_18carolinas'
 require 'lib/i18n/ru_18de'
 require 'lib/i18n/ru_18mt'
+require 'lib/i18n/ru_1822africa'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -185,12 +186,23 @@ module Lib
       '18Carolinas' => Ru18Carolinas,
       '18DE' => Ru18DE,
       '18MT: Big Sky Barons' => Ru18MT,
+      '1822Africa' => Ru1822Africa,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
     }.freeze
 
     VARIANT_DICTIONARIES = {
+      '1822NRS' => Ru1822,
+      '1822MRS' => Ru1822,
+      '1822PNW Short Scenario' => Ru1822PNW,
+      '1822PNW SRS' => Ru1822PNW,
+      '1846 2p Variant' => Ru1846,
+      '1862 Solo' => Ru1862,
+      '18Chesapeake: Off the Rails' => Ru18Chesapeake,
+      '18NewEngland 2: Northern States' => Ru18NewEngland,
+      '18NY 1st Edition' => Ru18NY,
+      'Rolling Stock Stars' => RuRollingStock,
       '18OE UK-France Scenario' => Ru18OE,
       '1824 Cisleithania' => Ru1824,
       '1822CA ERS' => Ru1822CA,
@@ -228,7 +240,16 @@ module Lib
       localized = game_dictionary(title)&.label(label)
       return localized if localized
 
+      exact = RU[label.strip]
+      return exact if exact
+
       case label
+      when /\AReplace Foreign Investor (.+?) token with (.+?) token\?\s*\z/
+        "Заменить жетон иностранного инвестора #{Regexp.last_match(1)} жетоном #{Regexp.last_match(2)}?"
+      when /\APayoff loans \(Player cash: (.+)\)\z/
+        "Погасить займы (деньги игрока — #{Regexp.last_match(1)})"
+      when /\AChoose token to remove in hexes with multiple tokens, and then remove tokens to drop below limit of (\d+) tokens\z/
+        "Уберите лишние жетоны из гексов с несколькими станциями, затем сократите общее число жетонов до #{Regexp.last_match(1)}."
       when /\A(Pass|Done|Skip) \(([^)]+)\)\z/
         verb, step = Regexp.last_match.captures
         t("#{verb} (%{step})", step: t(step))

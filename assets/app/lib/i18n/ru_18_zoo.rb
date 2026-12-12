@@ -4,7 +4,15 @@ require 'lib/i18n/ru_game_text'
 
 module Lib
   module I18n
-    Ru18ZOO = RuGameText.new(
+    class Ru18ZOOText < RuGameText
+      def description(company)
+        return 'Можно обменять на деньги.' if company.desc == 'Exchange it for money'
+
+        super
+      end
+    end
+
+    Ru18ZOO = Ru18ZOOText.new(
       cards: {
         'DAYS_OFF' => 'В фондовом раунде выберите семью (компанию). Её репутация, то есть цена акции, перемещается на одну клетку вправо.',
         'MIDAS' => 'В фондовом раунде вы можете забрать приоритет. Когда порядок определяется количеством денег, вы получаете первое место.',
