@@ -24,6 +24,7 @@ require 'lib/i18n/ru_1847_ae'
 require 'lib/i18n/ru_1848'
 require 'lib/i18n/ru_1849_boot'
 require 'lib/i18n/ru_1850_jr'
+require 'lib/i18n/ru_1856'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -51,6 +52,7 @@ module Lib
       '1848' => Ru1848,
       '1849: Kingdom of the Two Sicilies' => Ru1849Boot,
       '1850Jr' => Ru1850Jr,
+      '1856' => Ru1856,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
