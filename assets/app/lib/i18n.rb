@@ -82,6 +82,7 @@ require 'lib/i18n/ru_1833ne'
 require 'lib/i18n/ru_1862uscanada'
 require 'lib/i18n/ru_18africa'
 require 'lib/i18n/ru_18cuba'
+require 'lib/i18n/ru_18oe'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -167,12 +168,14 @@ module Lib
       '1862UsaCanada' => Ru1862USCanada,
       '18Africa' => Ru18Africa,
       '18Cuba' => Ru18Cuba,
+      '18OE' => Ru18OE,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
     }.freeze
 
     VARIANT_DICTIONARIES = {
+      '18OE UK-France Scenario' => Ru18OE,
       '1824 Cisleithania' => Ru1824,
       '1822CA ERS' => Ru1822CA,
       '1822CA WRS' => Ru1822CA,
