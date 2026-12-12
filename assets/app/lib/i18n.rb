@@ -86,6 +86,7 @@ require 'lib/i18n/ru_18oe'
 require 'lib/i18n/ru_18pa'
 require 'lib/i18n/ru_2038'
 require 'lib/i18n/ru_frost1831'
+require 'lib/i18n/ru_1877venezuela'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -175,6 +176,7 @@ module Lib
       '18PA' => Ru18PA,
       '2038' => Ru2038,
       'Frost 1831' => RuFrost1831,
+      '1877: Venezuela' => Ru1877Venezuela,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
