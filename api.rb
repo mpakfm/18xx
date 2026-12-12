@@ -123,6 +123,10 @@ class Api < Roda
       render_with_games
     end
 
+    r.get 'rules' do
+      render
+    end
+
     r.on STANDARD_ROUTES do
       render_with_games
     end

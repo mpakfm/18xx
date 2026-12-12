@@ -18,9 +18,12 @@ module Lib
     class URLSearchParams
       attr_reader :unsupported
 
-      def initialize
+      def initialize(search = nil)
         @unsupported = `typeof URLSearchParams === 'undefined'`
-        @native = Native(`new URLSearchParams(window.location.search)`) unless @unsupported
+        return if @unsupported
+
+        search ||= `window.location.search`
+        @native = Native(`new URLSearchParams(#{search})`)
       end
 
       def [](key)

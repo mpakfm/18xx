@@ -4,6 +4,7 @@ require 'lib/i18n'
 require 'lib/settings'
 require 'lib/publisher'
 require 'lib/text'
+require 'lib/rules_matrix'
 require 'view/game/game_meta'
 require 'view/game/timeline'
 
@@ -40,6 +41,10 @@ module View
         else
           children = @game.train_power? ? power : trains
           children.concat(discarded_trains)
+        end
+        title = @game.class.title
+        if Lib::RulesMatrix::GAMES.key?(title)
+          children.unshift(h(:p, [h(:a, { attrs: { href: "/rules?game=#{title}" } }, t('Rules comparison'))]))
         end
         if @game.phase_valid?
           children.concat(phases)

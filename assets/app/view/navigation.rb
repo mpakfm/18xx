@@ -12,7 +12,7 @@ module View
     needs :user, default: nil, store: true
 
     def render
-      other_links = [language_button, item('About', '/about')]
+      other_links = [language_button, item('Rules comparison', '/rules'), item('About', '/about')]
 
       if @user
         other_links << item('Admin', '/admin') if @user.dig('settings', 'admin')

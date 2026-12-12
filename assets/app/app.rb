@@ -27,6 +27,7 @@ require 'view/tiles_page'
 require 'view/user'
 require 'view/forgot'
 require 'view/reset'
+require 'view/rules_matrix'
 
 class App < Snabberb::Component
   include GameManager
@@ -80,6 +81,8 @@ class App < Snabberb::Component
 
     page =
       case @app_route
+      when %r{\A/rules(?:[?#]|\z)}
+        h(View::RulesMatrix)
       when /new_game/
         h(View::CreateGame, title: @title, production: @production, keywords: @keywords)
       when /[^?](game|hotseat|tutorial|fixture)/

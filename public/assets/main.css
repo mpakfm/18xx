@@ -490,3 +490,69 @@ div#game:focus {
   line-height: 1;
   margin-right: 0.15rem;
 }
+
+.rules-matrix {
+  max-width: 76rem;
+  margin: 2rem auto 4rem;
+  --rm-line: color-mix(in srgb, currentColor 28%, transparent);
+  --rm-tint: color-mix(in srgb, currentColor 6%, transparent);
+}
+.rules-matrix h1 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin: 0 0 1.1rem; }
+.rules-matrix button, .rules-matrix input { font: inherit; margin: 0; }
+.rm-modes, .rm-games, .rm-tools, .rm-count { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.rm-modes { gap: 1.25rem; border-bottom: 1px solid var(--rm-line); }
+.rm-modes button {
+  background: transparent; color: inherit; border: 0; border-radius: 0;
+  border-bottom: 3px solid transparent; padding: .5rem 0;
+}
+.rm-modes button[aria-pressed=true] { border-bottom-color: #ba8800; font-weight: bold; }
+.rm-games { padding: 1.1rem 0; gap: .6rem; }
+.rm-games button { background: transparent; color: inherit; padding: .45rem .9rem; border: 1px solid var(--rm-line); border-radius: .4rem; }
+.rm-games button[aria-pressed=true] { background: #ffe075; border-color: #a77c00; color: #242015; font-weight: bold; }
+.rm-tools { align-items: flex-end; gap: .8rem 1.3rem; padding: .8rem 0; }
+.rm-search { display: grid; gap: .3rem; flex: 0 1 23rem; min-width: 0; }
+.rm-search input { width: 100%; padding: .45rem .65rem; border: 1px solid var(--rm-line); border-radius: .35rem; background: transparent; color: inherit; }
+.rm-picker > summary, .rm-diff { cursor: pointer; padding: .45rem 0; }
+.rm-picker[open] { flex-basis: 100%; }
+.rm-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap: .3rem 1rem; padding: .65rem; background: var(--rm-tint); }
+.rm-options button { justify-self: start; grid-column: 1/-1; }
+.rm-options label, .rm-diff { display: flex; align-items: baseline; gap: .5rem; }
+.rm-count { min-height: 2rem; justify-content: space-between; margin: .2rem 0 .65rem; }
+.rm-reset { text-decoration: underline; border: 0; background: transparent; color: inherit; }
+.rm-topic { border-top: 1px solid var(--rm-line); padding: .8rem 0; }
+.rm-topic > summary { cursor: pointer; font-size: 1.25rem; font-weight: bold; margin-bottom: .45rem; }
+.rm-topic table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.rm-topic th, .rm-topic td { text-align: left; vertical-align: top; padding: .65rem .75rem; overflow-wrap: anywhere; }
+.rm-topic thead { background: var(--rm-tint); }
+.rm-topic th[scope=row] { font-weight: 600; }
+.rm-topic tbody tr + tr { border-top: 1px solid var(--rm-line); }
+.rm-topic small, .rm-mobile-game { display: block; font-size: .85em; font-weight: normal; }
+.rm-answer summary { cursor: pointer; }
+.rm-answer p { margin: .55rem 0; }
+.rm-sources { display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
+.rm-answer a { font-size: .9em; }
+.rm-mobile-game { display: none; }
+.rm-na { font-style: italic; }
+@media (max-width: 700px) {
+  .rules-matrix { margin-top: 1.2rem; }
+  .rm-topic table, .rm-topic tbody, .rm-topic tr, .rm-topic th[scope=row], .rm-topic td { display: block; }
+  .rm-topic thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rm-topic th[scope=row] { padding: .7rem .4rem; background: var(--rm-tint); }
+  .rm-topic td { padding: .45rem .4rem; }
+  .rm-mobile-game { display: block; margin-bottom: .1rem; }
+  .rm-tools { gap: .2rem 1rem; }
+  .rm-search { flex-basis: 100%; }
+}
+#rules-search { cursor: text; box-sizing: border-box; height: auto; margin: 0; padding: .5rem .65rem; background: transparent; color: inherit; }
+.rules-matrix :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.rm-focus { border-top: 1px solid var(--rm-line); }
+.rm-focus h2 { font-size: 1.3rem; }
+.rm-answer-group { padding: .75rem; background: var(--rm-tint); margin: .5rem 0; }
+.rm-answer-group h3 { margin: 0 0 .4rem; }
+.rm-answer-group details + details { margin-top: .5rem; }
+.rm-answer-group > span { display: block; }
+@media (max-width: 700px) {
+  #nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .3rem .6rem; }
+  #nav a { white-space: nowrap; }
+  #nav #ui_language { margin: 0; }
+}
