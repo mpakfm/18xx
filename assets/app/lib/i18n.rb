@@ -83,6 +83,7 @@ require 'lib/i18n/ru_1862uscanada'
 require 'lib/i18n/ru_18africa'
 require 'lib/i18n/ru_18cuba'
 require 'lib/i18n/ru_18oe'
+require 'lib/i18n/ru_18pa'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -169,6 +170,7 @@ module Lib
       '18Africa' => Ru18Africa,
       '18Cuba' => Ru18Cuba,
       '18OE' => Ru18OE,
+      '18PA' => Ru18PA,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
