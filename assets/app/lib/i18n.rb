@@ -31,6 +31,7 @@ require 'lib/i18n/ru_1861'
 require 'lib/i18n/ru_1867'
 require 'lib/i18n/ru_1868_wy'
 require 'lib/i18n/ru_1870'
+require 'lib/i18n/ru_1877_st'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -65,6 +66,7 @@ module Lib
       '1867' => Ru1867,
       '1868 Wyoming' => Ru1868WY,
       '1870' => Ru1870,
+      '1877: Stockholm Tramways' => Ru1877ST,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
