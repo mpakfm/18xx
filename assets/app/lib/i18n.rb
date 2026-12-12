@@ -41,6 +41,7 @@ require 'lib/i18n/ru_18_al'
 require 'lib/i18n/ru_18_ardennes'
 require 'lib/i18n/ru_18_chesapeake'
 require 'lib/i18n/ru_18_co'
+require 'lib/i18n/ru_18_cz'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -85,6 +86,7 @@ module Lib
       '18Ardennes' => Ru18Ardennes,
       '18Chesapeake' => Ru18Chesapeake,
       '18CO' => Ru18CO,
+      '18CZ' => Ru18CZ,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
