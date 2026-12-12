@@ -32,4 +32,16 @@ describe View::Game::Corporation do
     expect(rendered).to include('I1')
     expect(rendered).not_to include('SC')
   end
+
+  it 'shows the compact Russian last-run label with the full formatted revenue' do
+    corporation.operating_history[[1, 1]] = instance_double(
+      Engine::OperatingInfo, routes: { 'train' => [] }, revenue: 1234, dividend_kind: 'half'
+    )
+    allow(component).to receive(:store).and_return({ ui_language: 'ru' })
+
+    _, props, children = component.render_revenue_history
+
+    expect(props[:attrs][:title]).to eq('Доход за последний рейс')
+    expect(strings(children)).to include('За рейс: ', '¦$1234¦')
+  end
 end

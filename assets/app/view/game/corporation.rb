@@ -107,8 +107,12 @@ module View
         if @corporation.owner
           props = {
             style: {
-              grid: '1fr / repeat(2, max-content)',
-              justifyContent: 'center',
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-evenly',
+              columnGap: '0.35rem',
+              padding: '0 0.25rem',
+              whiteSpace: 'nowrap',
               backgroundColor: color_for(:bg2),
               color: color_for(:font2),
             },
@@ -116,7 +120,7 @@ module View
 
           subchildren = render_operating_order
           subchildren << render_revenue_history if @game.render_revenue_history?(@corporation)
-          children << h(:div, props, subchildren)
+          children << h('div.corp__operating-summary', props, subchildren)
         end
 
         status_props = {
@@ -610,7 +614,7 @@ module View
             [revenue, 'paid out']
           end
 
-        h(:div, { style: { display: 'inline', marginLeft: '2rem' } }, [
+        h(:span, { attrs: { title: t('Revenue from the last run') } }, [
           t('Last Run') + ': ',
           h('span.bold', { attrs: { title: type } }, text),
         ])
@@ -628,7 +632,7 @@ module View
         if order
           m = round.entities.index(round.current_entity) if round.operating?
           span_class = '.bold' if order && m && order >= m
-          [h(:div, { style: { display: 'inline' } }, [
+          [h(:span, [
             t('Order') + ': ',
             h("span#{span_class}", order + 1),
           ])]
