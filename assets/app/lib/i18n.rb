@@ -104,6 +104,7 @@ require 'lib/i18n/ru_1852missouri'
 require 'lib/i18n/ru_1858india'
 require 'lib/i18n/ru_18junta'
 require 'lib/i18n/ru_1871pei'
+require 'lib/i18n/ru_18christmaseve'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -210,6 +211,7 @@ module Lib
       '1858India' => Ru1858India,
       '18Junta' => Ru18Junta,
       'The Old Prince 1871' => Ru1871PEI,
+      'Uncle Lachlan\'s 18 Christmas Eve' => Ru18ChristmasEve,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
