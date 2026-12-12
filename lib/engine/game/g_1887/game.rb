@@ -277,6 +277,12 @@ module Engine
           ])
         end
 
+        def minor_float_share_price(bid)
+          return super if phase.name.to_i >= 3
+
+          stock_market.par_prices.find { |space| space.price == self.class::MINOR_START_PAR_PRICE }
+        end
+
         def remove_unbid_private!(company)
           return if company.owner
 
