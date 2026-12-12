@@ -14,6 +14,7 @@ require 'lib/i18n/ru_1822_mx'
 require 'lib/i18n/ru_1862'
 require 'lib/i18n/ru_1825'
 require 'lib/i18n/ru_1828'
+require 'lib/i18n/ru_1836_jr30'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -31,6 +32,7 @@ module Lib
       '1862' => Ru1862,
       '1825' => Ru1825,
       '1828.Games' => Ru1828,
+      '1836Jr30' => Ru1836Jr30,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
