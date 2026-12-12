@@ -90,6 +90,7 @@ require 'lib/i18n/ru_1877venezuela'
 require 'lib/i18n/ru_1888'
 require 'lib/i18n/ru_18carolinas'
 require 'lib/i18n/ru_18de'
+require 'lib/i18n/ru_18mt'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -183,6 +184,7 @@ module Lib
       '1888' => Ru1888,
       '18Carolinas' => Ru18Carolinas,
       '18DE' => Ru18DE,
+      '18MT: Big Sky Barons' => Ru18MT,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
