@@ -89,6 +89,16 @@ describe Lib::I18n do
     expect(view.step_label('Minors receive £100 in capital')).to include('$100')
   end
 
+  it 'uses the 1825 setup messages for units and preserves train lease prices' do
+    game = Engine::Game::G1825::Game
+    game::OPTIONAL_RULES.filter_map { |r| r[:desc] }.each do |desc|
+      expect(view.step_label(desc, title: '1825')).to match(/[а-яё]/i)
+    end
+    options = game.meta.check_options([:r1], 3, 3)
+    expect(view.step_label(options[:error], title: '1825')).to include('базовый модуль')
+    expect(view.step_label('Lease 5 train from the bank (£100)', title: '1825')).to include('поезд 5', '£100')
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })

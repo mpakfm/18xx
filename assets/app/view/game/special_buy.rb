@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
+require 'lib/i18n'
 require 'view/game/actionable'
 
 module View
   module Game
     class SpecialBuy < Snabberb::Component
       include Actionable
+      include Lib::I18n
       needs :entity, default: nil
 
       def render
@@ -31,7 +33,7 @@ module View
                else
                  "Buy #{item.description} (#{@game.format_currency(item.cost)})"
                end
-        h(:button, { on: { click: block } }, text)
+        h(:button, { on: { click: block } }, step_label(text))
       end
     end
   end
