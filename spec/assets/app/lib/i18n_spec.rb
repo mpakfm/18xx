@@ -42,6 +42,16 @@ describe Lib::I18n do
     end
   end
 
+  it 'uses the North American map for the 1817NA mill and bridges' do
+    view.game = Engine::Game::G1817NA::Game.allocate
+    cards = Engine::Game::G1817NA::Game::COMPANIES.to_h do |data|
+      [data[:sym], view.company_description(Engine::Company.new(**data))]
+    end
+    expect(cards.values).to all(match(/[а-яё]/i))
+    expect(cards.fetch('DTC')).to include('Denver (F14)')
+    expect(cards.fetch('UBC')).to include('Winnipeg', 'New Orleans')
+  end
+
   it 'has a Russian card for every private in 18USA' do
     privates = Engine::Game::G18USA::Entities::COMPANIES
     expect(Lib::I18n::Ru18USA::COMPANIES.keys).to match_array(privates.map { |private| private[:sym] })
