@@ -101,6 +101,7 @@ require 'lib/i18n/ru_18tokaido'
 require 'lib/i18n/ru_18uruguay'
 require 'lib/i18n/ru_system18'
 require 'lib/i18n/ru_1852missouri'
+require 'lib/i18n/ru_1858india'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -204,6 +205,7 @@ module Lib
       '18Uruguay' => Ru18Uruguay,
       'System18' => RuSystem18,
       '1852: Missouri' => Ru1852Missouri,
+      '1858India' => Ru1858India,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
