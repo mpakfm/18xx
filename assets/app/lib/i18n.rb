@@ -98,6 +98,7 @@ require 'lib/i18n/ru_1866'
 require 'lib/i18n/ru_18norway'
 require 'lib/i18n/ru_18royalgorge'
 require 'lib/i18n/ru_18tokaido'
+require 'lib/i18n/ru_18uruguay'
 require 'lib/i18n/ru_1830'
 require 'lib/i18n/ru_1846'
 require 'lib/i18n/ru_1849'
@@ -198,6 +199,7 @@ module Lib
       '18Norway' => Ru18Norway,
       '18RoyalGorge' => Ru18RoyalGorge,
       '18Tokaido' => Ru18Tokaido,
+      '18Uruguay' => Ru18Uruguay,
       '1830' => Ru1830,
       '1846' => Ru1846,
       '1849' => Ru1849,
