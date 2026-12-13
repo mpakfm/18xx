@@ -42,6 +42,15 @@ describe View::RulesMatrix do
     expect(answers).to eq([3, 3, 3, 1])
   end
 
+  it 'names float in both languages and finds the common Russian spellings' do
+    question = catalog::QUESTIONS.find { |q| q.id == 'float' }
+    expect(question.label.first).to match(/\bfloat\b/i)
+    expect(question.label.last).to include('флоат', 'float')
+    %w[float floating флоат флоата флотация запуск].each do |word|
+      expect(visible_ids(search: word)).to include('float')
+    end
+  end
+
   it 'compares only selected games and retains conditional differences' do
     expect(visible_ids(games: %w[1830 1846], ids: %w[short score], differences: true)).to be_empty
     expect(visible_ids(games: %w[1846 18USA], ids: %w[short half-pay score], differences: true)).to eq(%w[short half-pay])

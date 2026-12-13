@@ -42,8 +42,8 @@ module Lib
                                                 'Каждый начинает с $400 при любом штатном числе игроков.'], 2, '§ 2.2'),
         '18USA' => answer(315, ['$315', '$315'], ['Use the four-player column in the setup table.', 'Берите столбец для четырёх игроков.'], 4, '§ 2'),
       }),
-      Question.new('float', 'stock', ['What starts a corporation?', 'Что нужно для запуска корпорации?'],
-                   'float floating запуск флот флотация открыть компанию', {
+      Question.new('float', 'stock', ['What does a corporation need to float?', 'Что нужно для флоата корпорации (float)?'],
+                   'float floating flotation флоат флот флотация флотирование запуск корпорации открыть компанию', {
         '1830' => answer(:sixty, ['60% from the initial offering', '60% из первичного предложения'],
                          ['Shares sold back to the market still count towards the 60%.', 'Акции, проданные затем в рынок, засчитываются в порог 60%.'], 15, '§ 6.3'),
         '1846' => answer(:president, ['Buy the 20% president’s certificate', 'Купить президентский сертификат 20%'],
