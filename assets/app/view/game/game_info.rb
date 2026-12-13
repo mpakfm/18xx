@@ -4,7 +4,7 @@ require 'lib/i18n'
 require 'lib/settings'
 require 'lib/publisher'
 require 'lib/text'
-require 'lib/rules_matrix'
+require 'lib/params'
 require 'view/game/game_meta'
 require 'view/game/timeline'
 
@@ -43,8 +43,10 @@ module View
           children.concat(discarded_trains)
         end
         title = @game.class.title
-        if Lib::RulesMatrix::GAMES.key?(title)
-          children.unshift(h(:p, [h(:a, { attrs: { href: "/rules?game=#{title}" } }, t('Rules comparison'))]))
+        if Engine::GAME_META_BY_TITLE.key?(title)
+          query = Lib::Params::URLSearchParams.new('')
+          query['game'] = title
+          children.unshift(h(:p, [h(:a, { attrs: { href: "/rules?#{query.to_query_string}" } }, t('Rules comparison'))]))
         end
         if @game.phase_valid?
           children.concat(phases)

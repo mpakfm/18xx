@@ -556,3 +556,13 @@ div#game:focus {
   #nav a { white-space: nowrap; }
   #nav #ui_language { margin: 0; }
 }
+.rm-select { display: grid; gap: .3rem; max-width: 100%; }
+.rm-select select { font: inherit; max-width: 100%; padding: .35rem; }
+.rm-answer p { white-space: pre-line; overflow-wrap: anywhere; }
+.rm-topic { overflow-x: auto; }
+.rm-reference { display: block; width: fit-content; margin-top: .2rem; font-size: .78em; font-weight: normal; }
+.rm-answer summary { white-space: pre-line; }
+.rm-coverage { font-size: .9em; }
+@media (min-width: 701px) {
+  .rm-topic table { min-width: var(--rm-table-width); }
+}

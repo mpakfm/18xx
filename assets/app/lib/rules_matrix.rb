@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require 'lib/rules_matrix_topics'
+require 'lib/rules_matrix_books'
+
 module Lib
   module RulesMatrix
     # Rulebook PDF pages use the printed numbers, except that the 18USA link
@@ -10,14 +13,13 @@ module Lib
       '18USA' => ['All-Aboard Games 2022', 'https://boardgamegeek.com/filepage/238949/18usa-rules-all-aboard-games-2022'],
     }.freeze
 
-    TOPICS = {
-      'setup' => ['Setup', 'Подготовка'],
-      'stock' => ['Stock round', 'Фондовый раунд'],
-      'or' => ['Operating round', 'Операционный раунд'],
-      'privates' => ['Private companies', 'Приватки'],
-      'end' => ['Final scoring', 'Итог партии'],
-    }.freeze
-
+    BOOKS = GAMES.merge(
+      '1862' => ['GMT 2019', 'https://gmtwebsiteassets.s3-us-west-2.amazonaws.com/1862/1862_TRAIN_RULES-Final.pdf'],
+      '1822PNW' => ['All-Aboard Games 2023', 'https://boardgamegeek.com/filepage/269597/1822pnw-rules'],
+    ).freeze
+    TOPICS = INDEX.transform_values(&:first).freeze
+    SECTIONS = INDEX.values.flat_map(&:last).to_h { |number, id, *| [id, number] }.freeze
+    SOURCE_ROOT = 'https://github.com/mpakfm/18xx/blob/88413cee999f6fbb9e63aac70e2fba3f79ef718b/'
     RURAL_JUNCTION_CARD = 'https://github.com/mpakfm/18xx/blob/88413cee999f6fbb9e63aac70e2fba3f79ef718b/lib/engine/game/g_18_usa/entities.rb#L526-L550'
 
     Answer = Struct.new(:value, :short, :detail, :page, :section, :card_url)
@@ -34,7 +36,7 @@ module Lib
       { '1830' => NOT_APPLICABLE, '1846' => NOT_APPLICABLE, '18USA' => usa_answer }
     end
 
-    QUESTIONS = [
+    BOOK_QUESTIONS = [
       Question.new('cash', 'setup', ['How much cash per player with four players?', 'Сколько денег у каждого при игре вчетвером?'],
                    'starting capital стартовый капитал деньги кэш наличные', {
         '1830' => answer(600, ['$600', '$600'], ['Paid before buying private companies.', 'Выдаются до покупки приваток.'], 8, '§ 1.2'),
@@ -83,7 +85,7 @@ module Lib
                           ['At most one ordinary upgrade. A tile laid this turn cannot also be upgraded this turn.',
                            'Из двух обычных действий только одно может быть улучшением. Только что уложенный тайл в этот же ход улучшить нельзя.'], 11, '§ 12.2'),
       }),
-      Question.new('half-pay', 'or', ['Can a corporation pay half dividends?', 'Можно ли выплатить половину дохода?'],
+      Question.new('half-pay', 'or', ['Can a corporation pay partial dividends, such as half pay?', 'Можно ли выплатить часть дохода, например половину?'],
                    'half-pay half pay half payout dividend полувыплата полудивиденд дивиденды половинная выплата', {
         '1830' => answer(:no, ['No', 'Нет'], ['Choose full dividends or withhold the run revenue.', 'Либо распределите выручку целиком, либо оставьте её в кассе.'], 22, '§ 7.5'),
         '1846' => answer(:half_1846, ['Yes', 'Да'], ['Round the half retained down to a multiple of $10 and distribute the rest. On $250, retain $120 and pay $13 per share.',
@@ -126,5 +128,19 @@ module Lib
                                                'К личным деньгам прибавляют стоимость обычных акций и вычитают стоимость шортов по текущему курсу.'], 19, '§ 16'),
       }),
     ].freeze
+
+    EXTRA = { 'setup' => %w[cash], 'stock' => %w[short], 'privates' => %w[p26-supply p26-uses p27-supply p27-uses],
+              'end' => %w[score] }.freeze
+    PAPER_ANSWERS = PRINT_ENTRIES.each_with_object({}) do |(game, entries), rows|
+      entries.each do |id, page, section, en, ru, detail_en, detail_ru|
+        (rows[id] ||= {})[game] = answer([en, detail_en], [en, ru], [detail_en, detail_ru], page, section)
+      end
+    end.freeze
+    QUESTIONS = INDEX.flat_map do |topic, (_, entries)|
+      (entries + EXTRA.fetch(topic, []).map { |id| [nil, id] }).map do |number, id, en, ru|
+        book = BOOK_QUESTIONS.find { |q| q.id == id }
+        Question.new(id, topic, book ? book.label : [en, ru], [number, book&.aliases].compact.join(' '), (book&.answers || {}).merge(PAPER_ANSWERS.fetch(id, {})))
+      end
+    end.freeze
   end
 end
