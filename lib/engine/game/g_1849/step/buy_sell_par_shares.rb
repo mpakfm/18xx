@@ -64,22 +64,17 @@ module Engine
           end
 
           def should_stop_applying_program(entity, program, share_to_buy)
-            # The automatic program should stop if the 20% share is acquireable
-            if !share_to_buy || !share_to_buy.last_cert
-              @game.corporations.each do |corporation|
-                share = corporation.ipo_shares.find(&:last_cert)
-                if share && @game.last_cert_last?(share.to_bundle) &&
-                  corporation.holding_ok?(entity, share.percent) &&
-                  !@round.players_sold[entity][corporation]
-                  return "20% double cert for #{corporation.name} is currently available from the treasury"
-                end
+            return super if share_to_buy&.last_cert
 
-                share ||= @game.share_pool.shares_by_corporation[corporation].find(&:last_cert)
-                if share && @game.last_cert_last?(share.to_bundle) &&
-                  corporation.holding_ok?(entity, share.percent)
-                  return "20% double cert for #{corporation.name} is currently available from the bank pool"
-                end
-              end
+            @game.corporations.each do |corporation|
+              next unless corporation.ipoed
+
+              share = corporation.ipo_shares.find(&:last_cert) ||
+                      @game.share_pool.shares_of(corporation).find(&:last_cert)
+              next unless share && can_buy?(entity, share.to_bundle)
+
+              source = share.owner == @game.share_pool ? 'bank pool' : 'treasury'
+              return "20% double cert for #{corporation.name} is currently available from the #{source}"
             end
             super
           end
