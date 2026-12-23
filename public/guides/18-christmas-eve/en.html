@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uncle Lachlan’s 18 Christmas Eve · First play · 1887</title>
+  <meta name="description" content="A first play of the Christmas twist on 18Chesapeake. Learn how to gift shares, budget for a railroad and survive the train rush, with a four-player example.">
+  <link rel="canonical" href="https://1887.mpakfm.ru/guides/18-christmas-eve/en.html">
+  <link rel="alternate" hreflang="ru" href="https://1887.mpakfm.ru/guides/18-christmas-eve/ru.html">
+  <link rel="alternate" hreflang="en" href="https://1887.mpakfm.ru/guides/18-christmas-eve/en.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="guide.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Uncle Lachlan’s 18 Christmas Eve · First play · 1887">
+  <meta property="og:description" content="A first play of the Christmas twist on 18Chesapeake. Learn how to gift shares, budget for a railroad and survive the train rush, with a four-player example.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://1887.mpakfm.ru/guides/18-christmas-eve/en.html">
+  <meta property="og:image" content="https://1887.mpakfm.ru/guides/18-christmas-eve/train.webp">
+  <meta property="og:image:alt" content="A red and green toy steam engine pulls a wagon of presents under a Christmas tree.">
+</head>
+<body id="top">
+  <header class="masthead">
+    <a class="club" href="/"><img src="/apple-touch-icon.png" width="34" height="34" alt="">1887 Club</a>
+    <nav class="languages" aria-label="Language">
+      <a lang="ru" href="ru.html" hreflang="ru">Русский</a>
+      <strong aria-current="page">English</strong>
+    </nav>
+  </header>
+  <main>
+    <header class="cover">
+      <div>
+        <p class="kicker">First play  ·  2–6 players  ·  Alpha</p>
+        <h1 lang="en"><span>Uncle Lachlan’s</span> 18 Christmas Eve</h1>
+        <p class="lead">The kids have laid a toy railway around the Christmas tree. The adults have opened a stock exchange. By morning you could be president of a railroad you never invested in.</p>
+        <p class="byline">Game design by Lachlan Kingsford</p>
+      </div>
+      <img src="train.webp" width="1536" height="1024" alt="A red and green toy steam engine pulls a wagon of presents under a Christmas tree.">
+    </header>
+    <div class="body">
+      <nav class="contents" aria-label="In this guide">
+        <b>In this guide</b>
+        <a href="#game"><span>01</span>The game</a>
+        <a href="#gifts"><span>02</span>Gifts</a>
+        <a href="#opening"><span>03</span>Opening bids</a>
+        <a href="#trains"><span>04</span>Trains</a>
+        <a href="#privates"><span>05</span>Privates</a>
+        <a href="#sources"><span>06</span>Verdict &amp; links</a>
+      </nav>
+      <article>
+        <section id="game">
+          <h2 id="game-title">What’s in the box?</h2>
+          <p><strong>Played 1830 or 18Chesapeake? Pull up a chair.</strong> Lachlan Kingsford has given 18Chesapeake a festive map and a wicked new way to dump a company on a friend. The club engine <a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/lib/engine/game/g_18_christmas_eve/game.rb#L12">inherits directly from 18Chesapeake</a>. On this map, the $80 mountain you have to build through is the staircase.</p>
+          <p>Start with a waterfall auction for the privates. In a stock round (SR), you trade shares in eight railroads. Once sales are allowed, you can sell, buy, then sell again. In an operating round (OR), the railroads lay track, place station tokens, run trains, decide whether to pay dividends and buy trains.</p>
+          <p>The richest player wins. Add up your cash, the market value of your shares and the face value of any privates you still hold. Leave the railroad’s treasury out of your total.</p>
+        </section>
+
+        <section id="gifts">
+          <h2 id="gifts-title">Merry Christmas! You’re the president.</h2>
+          <p>I own 30% of a railroad. You own nothing in it and the other players each hold 10%. The company has $50 and a single 3-train. The first 6 is just around the corner. I give you the 20% president’s certificate and keep my remaining 10%. You can’t turn it down.</p>
+          <p>When the 6 arrives, the 3 rusts. If the railroad has a route, it has to buy a train. If the treasury comes up short, you may have to reach into your own pocket.</p>
+          <ul>
+            <li>From the second SR on, the president can give a certificate in their railroad only to a player who owns <strong>no shares</strong> in it.</li>
+            <li>With 3–6 players, the game offers the president’s certificate as a gift if the president holds at most 40% and no other player holds more than 20%.</li>
+            <li>A railroad’s president’s certificate can be gifted only once per SR. If there’s a tie, check who will end up in charge.</li>
+          </ul>
+          <aside class="evidence">
+            <small>Four-player game · Actions 212–216</small>
+            <h3>A gift for Player 4 puts Player 2 in charge</h3>
+            <p>B&amp;O has $0 in its treasury, two 2-trains and two 3-trains. Player 1 sells 30% for $255. The share price drops from $85 to $80 and Player 1’s holding falls from 60% to 30%.</p>
+            <p>Player 1 gives the 20% president’s certificate to Player 4. Player 2 already has 20% and wins the tie on seating order. Player 4 gets two ordinary shares. Player 1 immediately opens LV at $95 par, paying $190 for the president’s certificate.</p>
+            <p class="fine"><a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/public/fixtures/18ChristmasEve/18ChristmasEve_game_end_final_phase.json">Game record</a> · <a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/lib/engine/game/g_18_christmas_eve/step/buy_sell_par_gift_shares.rb#L37-L84">Gift eligibility</a> · <a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/lib/engine/share_pool.rb#L253-L274">Presidency rules</a></p>
+          </aside>
+          <p><strong>Why buy 10% of a struggling railroad?</strong> Even one share takes you off its gift list. You still need to watch out for the usual changes of presidency when shares are sold.</p>
+        </section>
+
+        <section id="opening">
+          <h2 id="opening-title">How much to save for the float</h2>
+          <p>Railroads are fully capitalized. When players buy 60% of a company, the bank pays it the value of all ten shares at par. Shares then trade on a two-dimensional stock market.</p>
+          <p>In a four-player game you start with $600. Here’s how much you can spend at auction if you plan to buy all 60% yourself, assuming no free shares from privates.</p>
+          <table class="opening" aria-labelledby="opening-title">
+            <thead>
+              <tr><th scope="col">Par</th><th scope="col">Your 60%</th><th scope="col">Bid budget</th><th scope="col">Treasury</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">$70</th><td>$420</td><td>$180</td><td>$700</td></tr>
+              <tr><th scope="row">$80</th><td>$480</td><td>$120</td><td>$800</td></tr>
+              <tr><th scope="row">$95</th><td>$570</td><td>$30</td><td>$950</td></tr>
+            </tbody>
+          </table>
+          <p>I’d look at B&amp;O. In two game records, its first pair of 2-trains earned a combined $90 in an OR. J5 to K6 paid $20 + $20 and J5 to H3 paid $20 + $30. Dad’s Intervention comes with 10% of B&amp;O, so at $80 par you’d need just $400 after the auction for the other 50%.</p>
+          <p class="fine">Playing with two? Every railroad except the one tied to “Santa” has a 30% president’s certificate. The gift example above is for 3–6 players.</p>
+        </section>
+
+        <section id="trains">
+          <h2 id="trains-title">When to replace your trains</h2>
+          <p>At the end of each set of ORs, the next train in the depot is exported if it’s a 2, 3 or 4. An export triggers a phase change just as a purchase would. Everyone can sit on their hands and your 2s can still rust.</p>
+          <table class="trains" aria-labelledby="trains-title">
+            <thead>
+              <tr><th scope="col">Train</th><th scope="col">Price</th><th scope="col">Supply</th><th scope="col">Rusts on</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2</th><td>$80</td><td>7</td><td>4</td></tr>
+              <tr><th scope="row">3</th><td>$180</td><td>6</td><td>6</td></tr>
+              <tr><th scope="row">4</th><td>$300</td><td>5</td><td>D</td></tr>
+              <tr><th scope="row">5</th><td>$500</td><td>3</td><td>Permanent</td></tr>
+              <tr><th scope="row">6</th><td>$630</td><td>2</td><td>Permanent</td></tr>
+              <tr><th scope="row">D</th><td>$900</td><td>∞</td><td>Permanent</td></tr>
+            </tbody>
+          </table>
+          <p>The first 5 closes the privates. Diesels become available in phase 6. Trade in a 4, 5 or 6 to pay $700 for a diesel instead of $900.</p>
+          <p>After the first D purchase, finish the current set of ORs, play another SR and one more full set of ORs. If the $12,000 bank breaks first, finish the set of ORs. A player going bankrupt ends the game immediately.</p>
+        </section>
+
+        <section id="privates">
+          <h2 id="privates-title">Six private companies</h2>
+          <p>The two figures are face value and income per OR. Route bonuses apply once a railroad owns the private.</p>
+          <table class="privates" aria-labelledby="privates-title">
+            <thead>
+              <tr><th scope="col">Private</th><th scope="col">Cost / income</th><th scope="col">Ability</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Stair Case Cleanup Co</th><td>$20 / $5</td><td>Blocks the staircase hex H9 while player-owned.</td></tr>
+              <tr><th scope="row">Conductor’s Hat</th><td>$40 / $10</td><td>One train earns $10 per distinct room where it stops. Use the run with the most rooms. Red off-board areas don’t count.</td></tr>
+              <tr><th scope="row">Dumbwaiter Excavation</th><td>$50 / $10</td><td>Blocks a station placement at F3 while player-owned.</td></tr>
+              <tr><th scope="row">Egg Nog Express</th><td>$80 / $15</td><td>Every run that stops at both the Bar (F7) and DC (C10) earns an extra $40.</td></tr>
+              <tr><th scope="row">Dad’s Intervention</th><td>$100 / $0</td><td>The buyer receives a 10% share of B&amp;O.</td></tr>
+              <tr><th scope="row">“Santa”?</th><td>$200 / $30</td><td>Comes with the presidency of a randomly chosen railroad. Closes when that railroad buys its first train. Corporations cannot buy “Santa”.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="sources">
+          <h2 id="sources-title">Worth a seat?</h2>
+          <p>I’d play for the stock rounds alone. I’d give it 3 out of 10 for rules complexity and a solid 10 for mischief. Before each SR, look at the other treasuries and check whose last train is about to rust. The most suspicious present under the tree is a free 20% stake in a railroad.</p>
+          <p class="fine">The club version is in alpha. The examples were checked against the engine and three <a href="https://github.com/mpakfm/18xx/tree/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/public/fixtures/18ChristmasEve">game records</a>. For tabletop play, you’ll need components from 18Chesapeake.</p>
+          <ul>
+            <li><a href="https://nerdygentleman.itch.io/uncle-lachlans-18-christmas-eve">Designer’s print-and-play files</a></li>
+            <li><a href="https://github.com/tobymao/18xx/wiki/Uncle-Lachlan%27s-18-Christmas-Eve">Design and rules notes</a></li>
+            <li><a href="https://github.com/mpakfm/18xx/tree/master/lib/engine/game/g_18_christmas_eve">Game code</a> · <code>class Game &lt; G18Chesapeake::Game</code></li>
+            <li><a href="/rules?game=Uncle%20Lachlan%27s%2018%20Christmas%20Eve">Club rules comparison</a></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <a href="/new_game">← Game selection</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

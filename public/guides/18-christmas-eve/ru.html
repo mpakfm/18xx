@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uncle Lachlan’s 18 Christmas Eve · Первая партия · 1887</title>
+  <meta name="description" content="Как освоить рождественскую версию 18Chesapeake. Разбираем подарки акциями, бюджет на старте и смену поездов на примере партии вчетвером.">
+  <link rel="canonical" href="https://1887.mpakfm.ru/guides/18-christmas-eve/ru.html">
+  <link rel="alternate" hreflang="ru" href="https://1887.mpakfm.ru/guides/18-christmas-eve/ru.html">
+  <link rel="alternate" hreflang="en" href="https://1887.mpakfm.ru/guides/18-christmas-eve/en.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="guide.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Uncle Lachlan’s 18 Christmas Eve · Первая партия · 1887">
+  <meta property="og:description" content="Как освоить рождественскую версию 18Chesapeake. Разбираем подарки акциями, бюджет на старте и смену поездов на примере партии вчетвером.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://1887.mpakfm.ru/guides/18-christmas-eve/ru.html">
+  <meta property="og:image" content="https://1887.mpakfm.ru/guides/18-christmas-eve/train.webp">
+  <meta property="og:image:alt" content="Красный с зелёным игрушечный паровоз везёт подарки под ёлкой.">
+</head>
+<body id="top">
+  <header class="masthead">
+    <a class="club" href="/"><img src="/apple-touch-icon.png" width="34" height="34" alt="">Клуб 1887</a>
+    <nav class="languages" aria-label="Язык">
+      <strong aria-current="page">Русский</strong>
+      <a lang="en" href="en.html" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main>
+    <header class="cover">
+      <div>
+        <p class="kicker">Первая партия  ·  2–6 игроков  ·  Alpha</p>
+        <h1 lang="en"><span>Uncle Lachlan’s</span> 18 Christmas Eve</h1>
+        <p class="lead">Дети пустили игрушечные поезда вокруг ёлки. Взрослые открыли биржу. К утру ты можешь стать президентом железной дороги, хотя не купил ни одной её акции.</p>
+        <p class="byline">Игру придумал Lachlan Kingsford</p>
+      </div>
+      <img src="train.webp" width="1536" height="1024" alt="Красный с зелёным игрушечный паровоз везёт подарки под ёлкой.">
+    </header>
+    <div class="body">
+      <nav class="contents" aria-label="В этом обзоре">
+        <b>В этом обзоре</b>
+        <a href="#game"><span>01</span>Что за зверь</a>
+        <a href="#gifts"><span>02</span>Подарки</a>
+        <a href="#opening"><span>03</span>Первый ход</a>
+        <a href="#trains"><span>04</span>Поезда</a>
+        <a href="#privates"><span>05</span>Приватки</a>
+        <a href="#sources"><span>06</span>Итог и ссылки</a>
+      </nav>
+      <article>
+        <section id="game">
+          <h2 id="game-title">Что за зверь</h2>
+          <p><strong>Если ты играл в 1830 или 18Chesapeake, смело садись.</strong> У Лаклана Кингсфорда получился рождественский 18Chesapeake с дополнительной возможностью подставить ближнего. Код игры <a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/lib/engine/game/g_18_christmas_eve/game.rb#L12">наследует правила 18Chesapeake</a>. А вот на карте вместо гор придётся заплатить $80 за прокладку пути по лестнице.</p>
+          <p>Начинаете с аукциона приваток по принципу водопада. В фондовом раунде (SR) покупаете и продаёте акции восьми железных дорог. Когда продажи разрешены, можно продать акции, купить и снова продать. В операционном раунде (OR) компании строят пути, ставят станции, проводят поезда, решают, платить ли дивиденды, и покупают поезда.</p>
+          <p>Побеждает самый богатый игрок. В конце партии сложи личные деньги, рыночную стоимость акций и номинал оставшихся у тебя приваток. Деньги из кассы дороги в твой счёт не входят.</p>
+        </section>
+
+        <section id="gifts">
+          <h2 id="gifts-title">С Рождеством, ты президент!</h2>
+          <p>У меня 30% компании, у тебя 0%, у остальных по 10%. В кассе дороги $50, а её единственный поезд — тройка. До первой шестёрки один шаг. Я дарю тебе президентский сертификат на 20% и оставляю себе 10%. Отказаться от подарка нельзя.</p>
+          <p>Когда выйдет шестёрка, тройка заржавеет. Если у дороги есть маршрут, придётся купить поезд. Если денег в кассе не хватит, тебе, возможно, придётся доплатить из своего кармана.</p>
+          <ul>
+            <li>Со второго SR президент может подарить сертификат своей дороги только игроку с <strong>нулевой долей</strong> в ней.</li>
+            <li>В партии на 3–6 игроков движок предлагает подарить президентский сертификат, когда у дарителя до 40% включительно, а у каждого из остальных не больше 20%.</li>
+            <li>Президентский сертификат одной дороги можно подарить лишь раз за SR. При равенстве долей проверь, кто получит управление.</li>
+          </ul>
+          <aside class="evidence">
+            <small>Из партии вчетвером · действия 212–216</small>
+            <h3>Подарок для №4, президентство для №2</h3>
+            <p>У B&amp;O две двойки, две тройки и $0 в кассе. Игрок №1 продаёт 30% за $255. Курс падает с $85 до $80, а доля игрока — с 60% до 30%.</p>
+            <p>Он дарит 20% игроку №4. У №2 тоже 20%, а после дарителя он ходит раньше №4. Поэтому президентом становится №2. У №4 остаются две обычные акции. Игрок №1 тут же открывает LV по $95, заплатив за президентский пакет $190.</p>
+            <p class="fine"><a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/public/fixtures/18ChristmasEve/18ChristmasEve_game_end_final_phase.json">Запись партии</a> · <a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/lib/engine/game/g_18_christmas_eve/step/buy_sell_par_gift_shares.rb#L37-L84">Условия подарка</a> · <a href="https://github.com/mpakfm/18xx/blob/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/lib/engine/share_pool.rb#L253-L274">Как выбирают президента</a></p>
+          </aside>
+          <p><strong>Зачем покупать 10% слабой дороги?</strong> Даже одна акция исключает тебя из списка получателей подарка этой компании. Следи и за обычной сменой президента при продаже акций.</p>
+        </section>
+
+        <section id="opening">
+          <h2 id="opening-title">Сколько оставить на запуск</h2>
+          <p>У дороги полная капитализация. Когда игроки выкупят 60% акций, банк выдаст ей деньги за все десять акций по номиналу. Биржа двумерная. Для запуска важен выбранный номинал (пар).</p>
+          <p>В партии на четверых у каждого есть $600. Вот сколько можно потратить на аукционе, если хочешь сам выкупить все 60% и при этом не рассчитываешь на акцию от приватки.</p>
+          <table class="opening" aria-labelledby="opening-title">
+            <thead>
+              <tr><th scope="col">Пар</th><th scope="col">Твои 60%</th><th scope="col">На торги</th><th scope="col">В кассу дороги</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">$70</th><td>$420</td><td>$180</td><td>$700</td></tr>
+              <tr><th scope="row">$80</th><td>$480</td><td>$120</td><td>$800</td></tr>
+              <tr><th scope="row">$95</th><td>$570</td><td>$30</td><td>$950</td></tr>
+            </tbody>
+          </table>
+          <p>Я бы присмотрелся к B&amp;O. В двух записях партий её первые две двойки вместе принесли $90 за OR. Из J5 в K6 получилось $20 + $20, из J5 в H3 — $20 + $30. Приватка Dad’s Intervention даёт 10% B&amp;O, поэтому при паре $80 после аукциона на остальные 50% хватит $400.</p>
+          <p class="fine">Играете вдвоём? У всех дорог, кроме связанной с «Сантой», президентский сертификат даёт 30%. Пример с подарком выше рассчитан на 3–6 игроков.</p>
+        </section>
+
+        <section id="trains">
+          <h2 id="trains-title">Когда менять поезда</h2>
+          <p>В конце каждой серии OR из депо уходит ближайший поезд, если это двойка, тройка или четвёрка. Такой экспорт меняет фазу так же, как покупка. За столом могут перестать покупать поезда, а твои двойки всё равно заржавеют.</p>
+          <table class="trains" aria-labelledby="trains-title">
+            <thead>
+              <tr><th scope="col">Поезд</th><th scope="col">Цена</th><th scope="col">В депо</th><th scope="col">Ржавеет при выходе</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2</th><td>$80</td><td>7</td><td>4</td></tr>
+              <tr><th scope="row">3</th><td>$180</td><td>6</td><td>6</td></tr>
+              <tr><th scope="row">4</th><td>$300</td><td>5</td><td>D</td></tr>
+              <tr><th scope="row">5</th><td>$500</td><td>3</td><td>Постоянный</td></tr>
+              <tr><th scope="row">6</th><td>$630</td><td>2</td><td>Постоянный</td></tr>
+              <tr><th scope="row">D</th><td>$900</td><td>∞</td><td>Постоянный</td></tr>
+            </tbody>
+          </table>
+          <p>Первая пятёрка закрывает приватки. С фазы 6 доступен дизель. Если сдать 4, 5 или 6, он обойдётся в $700 вместо $900.</p>
+          <p>После покупки первого D доиграйте текущую серию OR и ещё одну полную серию после следующего SR. Если в банке закончатся все $12&thinsp;000, партия завершится в конце серии OR. Банкротство игрока завершает партию сразу.</p>
+        </section>
+
+        <section id="privates">
+          <h2 id="privates-title">Шесть приваток</h2>
+          <p>Рядом с названием указаны номинал и доход за один OR. Маршрутные бонусы работают, когда приваткой владеет железная дорога.</p>
+          <table class="privates" aria-labelledby="privates-title">
+            <thead>
+              <tr><th scope="col">Приватка</th><th scope="col">Цена / доход</th><th scope="col">Что даёт</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Stair Case Cleanup Co</th><td>$20 / $5</td><td>Пока у игрока, блокирует гекс H9 на лестнице.</td></tr>
+              <tr><th scope="row">Conductor’s Hat</th><td>$40 / $10</td><td>Один поезд приносит по $10 за каждую разную комнату, в которой остановился. Считается рейс с наибольшим числом комнат. Красные зоны не в счёт.</td></tr>
+              <tr><th scope="row">Dumbwaiter Excavation</th><td>$50 / $10</td><td>Пока у игрока, мешает поставить станцию в F3.</td></tr>
+              <tr><th scope="row">Egg Nog Express</th><td>$80 / $15</td><td>Каждый рейс с остановками и в баре (F7), и в DC (C10) приносит ещё $40.</td></tr>
+              <tr><th scope="row">Dad’s Intervention</th><td>$100 / $0</td><td>Покупатель получает 10% B&amp;O.</td></tr>
+              <tr><th scope="row">“Santa”?</th><td>$200 / $30</td><td>Даёт президентство в случайно выбранной компании. Закрывается, когда та покупает первый поезд. Продать «Санту» корпорации нельзя.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="sources">
+          <h2 id="sources-title">Стоит ли садиться?</h2>
+          <p>Я бы сел ради фондовых раундов. По моей шкале сложность правил здесь на 3 из 10, а потенциал для подлянок на все 10. Перед каждым SR загляни в чужие кассы и проверь, у кого вот-вот заржавеет последний поезд. Самый подозрительный подарок под ёлкой — бесплатные 20% железной дороги.</p>
+          <p class="fine">Клубная версия имеет статус альфа. Примеры сверены с движком и тремя <a href="https://github.com/mpakfm/18xx/tree/a66bbc1f71bd6cd4c418800df05e8db8e6fe47e0/public/fixtures/18ChristmasEve">записями партий</a>. Для игры за столом понадобятся компоненты 18Chesapeake.</p>
+          <ul>
+            <li><a href="https://nerdygentleman.itch.io/uncle-lachlans-18-christmas-eve">Материалы автора</a></li>
+            <li><a href="https://github.com/tobymao/18xx/wiki/Uncle-Lachlan%27s-18-Christmas-Eve">Заметки о правилах</a></li>
+            <li><a href="https://github.com/mpakfm/18xx/tree/master/lib/engine/game/g_18_christmas_eve">Код игры</a> · <code>class Game &lt; G18Chesapeake::Game</code></li>
+            <li><a href="/rules?game=Uncle%20Lachlan%27s%2018%20Christmas%20Eve">Сравнение правил в клубе</a></li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <a href="/new_game">← К выбору игры</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+</body>
+</html>
